@@ -1,0 +1,157 @@
+import { cartFingerprint, getCartProducts, type CartLine } from "./cart";
+import { formatRupees, subtotalPaise } from "./money";
+import { normalizeMobile, type CheckoutDetails } from "./validate";
+
+export interface CustomerDetails {
+  name: string;
+  mobile: string;
+  address: string;
+  city: string;
+  state: string;
+  pin: string;
+}
+
+export interface OrderDraft {
+  reference: string;
+  cartFingerprint: string;
+  items: CartLine[];
+  customer: CustomerDetails;
+}
+
+export const ORDER_SESSION_KEY = "cott.order.v1";
+export const CHECKOUT_SESSION_KEY = "cott.checkout.v1";
+
+const REFERENCE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+export function createOrderReference(
+  now: Date = new Date(),
+  randomBytes: Uint8Array = crypto.getRandomValues(new Uint8Array(4)),
+): string {
+  const date = [
+    String(now.getFullYear()).slice(-2),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("");
+  const suffix = Array.from(randomBytes.slice(0, 4))
+    .map((byte) => REFERENCE_ALPHABET[byte % REFERENCE_ALPHABET.length])
+    .join("");
+  return `COTT-${date}-${suffix}`;
+}
+
+export function createOrderDraft(
+  cart: CartLine[],
+  details: CheckoutDetails,
+  previous?: OrderDraft | null,
+  now?: Date,
+  randomBytes?: Uint8Array,
+): OrderDraft {
+  const fingerprint = cartFingerprint(cart);
+  const reference =
+    previous?.cartFingerprint === fingerprint
+      ? previous.reference
+      : createOrderReference(now, randomBytes);
+
+  return {
+    reference,
+    cartFingerprint: fingerprint,
+    items: cart.map(({ id, qty }) => ({ id, qty })),
+    customer: {
+      name: details.name.trim(),
+      mobile: normalizeMobile(details.mobile),
+      address: details.address.trim(),
+      city: details.city.trim(),
+      state: details.state.trim(),
+      pin: details.pin.trim(),
+    },
+  };
+}
+
+export function buildOrderMessage(order: OrderDraft): string {
+  const items = getCartProducts(order.items);
+  const lines = items.map(({ product, qty }, index) => {
+    const linePaise = product.pricePaise * qty;
+    return `${index + 1}. ${product.name} [${product.id}]\n   ${qty} x ${formatRupees(product.pricePaise)} = ${formatRupees(linePaise)}`;
+  });
+  const subtotal = subtotalPaise(items.map(({ product, qty }) => ({ pricePaise: product.pricePaise, qty })));
+  const { customer } = order;
+
+  return [
+    "Hello Cott, I'd like to order.",
+    `Ref: ${order.reference}`,
+    "",
+    ...lines,
+    "",
+    `Subtotal: ${formatRupees(subtotal)}`,
+    "Shipping: to be confirmed",
+    "",
+    `Name: ${customer.name}`,
+    `Mobile: ${customer.mobile}`,
+    `Address: ${customer.address}, ${customer.city}, ${customer.state} - ${customer.pin}`,
+    "",
+    "Please confirm availability, shipping charge and payment.",
+  ].join("\n");
+}
+
+export function buildWhatsAppUrl(sellerNumber: string, message: string): string {
+  if (!/^91[6-9]\d{9}$/.test(sellerNumber)) {
+    throw new Error("Seller WhatsApp number is not configured correctly.");
+  }
+  return `https://wa.me/${sellerNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function saveOrderDraft(order: OrderDraft): void {
+  try {
+    sessionStorage.setItem(ORDER_SESSION_KEY, JSON.stringify(order));
+  } catch {
+    // Keep the handoff page usable in-memory when session storage is unavailable.
+  }
+}
+
+export function readOrderDraft(): OrderDraft | null {
+  try {
+    const value = sessionStorage.getItem(ORDER_SESSION_KEY);
+    if (!value) return null;
+    const parsed: unknown = JSON.parse(value);
+    if (
+      typeof parsed !== "object" ||
+      parsed === null ||
+      !("reference" in parsed) ||
+      !("cartFingerprint" in parsed) ||
+      !("items" in parsed) ||
+      !("customer" in parsed)
+    ) {
+      return null;
+    }
+    return parsed as OrderDraft;
+  } catch {
+    return null;
+  }
+}
+
+export function readCheckoutDetails(): CheckoutDetails {
+  const empty: CheckoutDetails = {
+    name: "",
+    mobile: "",
+    address: "",
+    city: "",
+    state: "",
+    pin: "",
+    consent: false,
+  };
+  try {
+    const value = sessionStorage.getItem(CHECKOUT_SESSION_KEY);
+    if (!value) return empty;
+    const parsed = JSON.parse(value) as Partial<CheckoutDetails>;
+    return { ...empty, ...parsed, consent: Boolean(parsed.consent) };
+  } catch {
+    return empty;
+  }
+}
+
+export function saveCheckoutDetails(details: CheckoutDetails): void {
+  try {
+    sessionStorage.setItem(CHECKOUT_SESSION_KEY, JSON.stringify(details));
+  } catch {
+    // Checkout can still proceed for the current page if storage is unavailable.
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+/.openchamber/
+/.playwright-mcp/
+/artifacts/
+/cott-final.zip

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "c01",
+    "name": "Cott Edit 01",
+    "sourcePricePaise": 69900,
+    "colour": "Blue",
+    "swatch": "#274969",
+    "image": "/images/c01-photo.webp"
+  },
+  {
+    "id": "c02",
+    "name": "Cott Edit 02",
+    "sourcePricePaise": 79900,
+    "colour": "Pink",
+    "swatch": "#963D5E",
+    "image": "/images/c02-photo.webp"
+  },
+  {
+    "id": "c03",
+    "name": "Cott Edit 03",
+    "sourcePricePaise": 79900,
+    "colour": "Yellow",
+    "swatch": "#9B6F19",
+    "image": "/images/c03-photo.webp"
+  },
+  {
+    "id": "c04",
+    "name": "Cott Edit 04",
+    "sourcePricePaise": 74900,
+    "colour": "Green",
+    "swatch": "#3D604C",
+    "image": "/images/c04-photo.webp"
+  },
+  {
+    "id": "c05",
+    "name": "Cott Edit 05",
+    "sourcePricePaise": 59900,
+    "colour": "Purple",
+    "swatch": "#604A78",
+    "image": "/images/c05-photo.webp"
+  },
+  {
+    "id": "c06",
+    "name": "Cott Edit 06",
+    "sourcePricePaise": 59900,
+    "colour": "Maroon",
+    "swatch": "#6E1F2A"
+  },
+  {
+    "id": "c07",
+    "name": "Cott Edit 07",
+    "sourcePricePaise": 89900,
+    "colour": "Blue",
+    "swatch": "#405D83"
+  },
+  {
+    "id": "c08",
+    "name": "Cott Edit 08",
+    "sourcePricePaise": 69900,
+    "colour": "Brown",
+    "swatch": "#785444"
+  },
+  {
+    "id": "c09",
+    "name": "Cott Edit 09",
+    "sourcePricePaise": 199900,
+    "colour": "Orange",
+    "swatch": "#A84F2C"
+  },
+  {
+    "id": "c10",
+    "name": "Cott Edit 10",
+    "sourcePricePaise": 89900,
+    "colour": "Red",
+    "swatch": "#8C3433"
+  }
+]
