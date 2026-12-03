@@ -46,7 +46,7 @@ export function Product() {
           </dl>
           <p className="availability-note">
             {product.image
-              ? "Illustrative image only; it may not match the actual saree. Product details, availability, shipping and payment are confirmed with you on WhatsApp before payment."
+              ? "Illustrative stock photo only; it may not match the actual saree. Product details, availability, shipping and payment are confirmed with you on WhatsApp before payment."
               : "Product photo pending. Availability, shipping and payment are confirmed with you on WhatsApp before payment."}
           </p>
           <button className="button button-primary add-button" onClick={addToBag} type="button">

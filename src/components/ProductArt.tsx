@@ -5,12 +5,12 @@ export function ProductArt({ product }: { product: Product }) {
   if (product.image) {
     return (
       <div
-        aria-label={`Illustrative generated image for ${product.name}: a model wearing a ${product.colour} saree. Not a photograph of the actual item.`}
+        aria-label={`Illustrative stock photo for ${product.name}: a model wearing a ${product.colour} saree. Not a photograph of the actual item.`}
         className="product-art product-art-photo"
         role="img"
       >
         <img alt="" className="product-art-image" decoding="async" loading="lazy" src={product.image} />
-        <span aria-hidden="true" className="photo-disclaimer">Illustrative image</span>
+        <span aria-hidden="true" className="photo-disclaimer">Illustrative stock photo</span>
       </div>
     );
   }

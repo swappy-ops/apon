@@ -43,7 +43,7 @@ The script builds the app and deploys `dist/` to the `cott-prototype` Pages proj
 - Prices are calculated as source price × 1.01 and rounded to integer paise.
 - Shipping, availability and payment are confirmed on WhatsApp; no payment is collected here.
 - The bag is stored in `localStorage`; checkout details and the order preview are stored in `sessionStorage`.
-- Product imagery for Cott Edits 01–05 is AI-generated illustrative styling, not a photograph of the listed saree; Edits 06–10 remain colour-block placeholders. The generated images are labelled as illustrative in the storefront. Replace them with actual product photos only when the owner has permission to use those photos and has confirmed that they accurately represent the items.
+- Product imagery uses distinct, colour-matched Pexels stock photos as illustrative styling, not photographs of the listed sarees. The storefront labels them as illustrative; sources and creators are recorded in [`public/images/SOURCES.md`](public/images/SOURCES.md). Replace them with actual product photos only when the owner has permission to use those photos and has confirmed that they accurately represent the items.
 - Missing policy details are described on the site as “Confirmed on WhatsApp before payment.”
 
 ## Before going live
@@ -52,7 +52,7 @@ The owner must confirm:
 
 - Supply/resale permission and that the listed source prices/products are still valid.
 - Product availability and final product details.
-- Licensed product photography (the current artwork is placeholder-only).
+- Confirm that illustrative stock photography is appropriate for the live storefront; replace it with licensed, accurate product photos when available.
 - Shipping destinations, dispatch process, delivery estimates and charges.
 - Return, exchange and refund eligibility and process.
 - Payment method and timing.
