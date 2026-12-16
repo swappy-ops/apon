@@ -1,1135 +1,1135 @@
 {
- "pricing": {
-  "sellingPricePaise": 165000,
-  "confirmed": false,
-  "note": "The requested selling price is ₹1,650 per saree and is confirmed with the seller before payment."
- },
- "patterns": [
-  {
-   "id": "p01",
-   "name": "Plain-ground Santipuri",
-   "kind": "researched",
-   "group": "Everyday",
-   "slug": "plain-ground-santipuri",
-   "summary": "Plain-ground Santipuri is our editorial label rather than a historic style name — Santipuri names the handloom tradition of Santipur in Nadia. The registered specification allows a plain body and a plain border on fine, even cotton, and that quiet cloth is what this concept draws on.",
-   "story": "Plain-ground Santipuri is our editorial label rather than a historic style name — Santipuri names the handloom tradition of Santipur in Nadia. The registered specification allows a plain body and a plain border on fine, even cotton, and that quiet cloth is what this concept draws on.",
-   "artNote": "A plain body and border are allowed by the registered specification; the cloth in the image is AI-generated, not this concept.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c01",
-     "name": "Lavender",
-     "colour": "Lavender",
-     "swatch": "#B9A6D9",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-023",
-       "src": "/images/apon/plain-ground-santipuri.webp",
-       "alt": "AI-generated catalogue image of a model in a lavender saree with thin green border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    }
-   ]
+  "pricing": {
+    "sellingPricePaise": 165000,
+    "confirmed": false,
+    "note": "The requested selling price is ₹1,650 per saree and is confirmed with the seller before payment."
   },
-  {
-   "id": "p02",
-   "name": "Dure",
-   "kind": "researched",
-   "group": "Everyday",
-   "slug": "dure",
-   "summary": "Dure is a Santipur product name, also recorded in the GI dossier as the Matha Saree. The Handloom Export Promotion Council describes Dure as using ten different coloured threads, and this concept lets colour come from threads rather than heavy ornament.",
-   "story": "Dure is a Santipur product name, also recorded in the GI dossier as the Matha Saree. The Handloom Export Promotion Council describes Dure as using ten different coloured threads, and this concept lets colour come from threads rather than heavy ornament.",
-   "artNote": "Sources record coloured threads but not their placement, so the thread bands shown here are our interpretation.",
-   "storySourceLabel": "Handloom Export Promotion Council — Santipore Saree",
-   "storySourceUrl": "https://hepcindia.com/gihandloom_products/West%20Bengal.html",
-   "colourways": [
+  "patterns": [
     {
-     "id": "c02",
-     "name": "Pink",
-     "colour": "Pink",
-     "swatch": "#E8A0B4",
-     "sourcePricePaise": 79900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-048",
-       "src": "/images/apon/dure.webp",
-       "alt": "AI-generated catalogue image of a model in a pink saree with pink body green border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      },
-      {
-       "key": "IMG-054",
-       "src": "/images/apon/dure-2.webp",
-       "alt": "AI-generated catalogue image of the same pink saree, second view. Not a photograph of the listed saree.",
-       "kind": "ai"
-      }
-     ]
+      "id": "p01",
+      "name": "Plain-ground Santipuri",
+      "kind": "researched",
+      "group": "Everyday",
+      "slug": "plain-ground-santipuri",
+      "summary": "Plain-ground Santipuri is our editorial label rather than a historic style name — Santipuri names the handloom tradition of Santipur in Nadia. The registered specification allows a plain body and a plain border on fine, even cotton, and that quiet cloth is what this concept draws on.",
+      "story": "Plain-ground Santipuri is our editorial label rather than a historic style name — Santipuri names the handloom tradition of Santipur in Nadia. The registered specification allows a plain body and a plain border on fine, even cotton, and that quiet cloth is what this concept draws on.",
+      "artNote": "A plain body and border are allowed by the registered specification; the cloth in the image is AI-generated, not this concept.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c01",
+          "name": "Lavender",
+          "colour": "Lavender",
+          "swatch": "#857980",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-023",
+              "src": "/images/apon/plain-ground-santipuri.webp",
+              "alt": "AI-generated catalogue image of a model in a lavender saree with thin green border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "name": "Dure",
+      "kind": "researched",
+      "group": "Everyday",
+      "slug": "dure",
+      "summary": "Dure is a Santipur product name, also recorded in the GI dossier as the Matha Saree. The Handloom Export Promotion Council describes Dure as using ten different coloured threads, and this concept lets colour come from threads rather than heavy ornament.",
+      "story": "Dure is a Santipur product name, also recorded in the GI dossier as the Matha Saree. The Handloom Export Promotion Council describes Dure as using ten different coloured threads, and this concept lets colour come from threads rather than heavy ornament.",
+      "artNote": "Sources record coloured threads but not their placement, so the thread bands shown here are our interpretation.",
+      "storySourceLabel": "Handloom Export Promotion Council — Santipore Saree",
+      "storySourceUrl": "https://hepcindia.com/gihandloom_products/West%20Bengal.html",
+      "colourways": [
+        {
+          "id": "c02",
+          "name": "Pink",
+          "colour": "Pink",
+          "swatch": "#55A980",
+          "sourcePricePaise": 79900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-048",
+              "src": "/images/apon/dure.webp",
+              "alt": "AI-generated catalogue image of a model in a pink saree with pink body green border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            },
+            {
+              "key": "IMG-054",
+              "src": "/images/apon/dure-2.webp",
+              "alt": "AI-generated catalogue image of the same pink saree, second view. Not a photograph of the listed saree.",
+              "kind": "ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "name": "Bhomra par",
+      "kind": "researched",
+      "group": "Everyday",
+      "slug": "bhomra-par",
+      "summary": "Bhomra is a traditional Santipur border name that the state Directorate glosses as ‘bumble bee’. The name is documented; no historic graph of the motif was published, so the small repeat along this border is newly drawn.",
+      "story": "Bhomra is a traditional Santipur border name that the state Directorate glosses as ‘bumble bee’. The name is documented; no historic graph of the motif was published, so the small repeat along this border is newly drawn.",
+      "artNote": "The border name is documented; the bee-like repeat is our illustration, not a recovered historic pattern.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c03",
+          "name": "Yellow",
+          "colour": "Yellow",
+          "swatch": "#25D980",
+          "sourcePricePaise": 79900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "REAL-yellow-flat",
+              "src": "/images/apon/bhomra-par.webp",
+              "alt": "Supplier catalogue photograph of a yellow saree with a magenta and orange border. Product details are unverified.",
+              "kind": "photo"
+            },
+            {
+              "key": "IMG-028",
+              "src": "/images/apon/bhomra-par-2.webp",
+              "alt": "Supplier catalogue photograph of the same yellow saree, second view. Product details are unverified.",
+              "kind": "photo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "name": "Benki par",
+      "kind": "researched",
+      "group": "Everyday",
+      "slug": "benki-par",
+      "summary": "Benki is a traditional Santipur border name, glossed by the Directorate as ‘spiral’. That word is the whole documented story — no original chart was found — so this concept turns the spiral cue into a fine, repeating edge on light cotton.",
+      "story": "Benki is a traditional Santipur border name, glossed by the Directorate as ‘spiral’. That word is the whole documented story — no original chart was found — so this concept turns the spiral cue into a fine, repeating edge on light cotton.",
+      "artNote": "The ‘spiral’ gloss is the source’s; the repeat shown is a new interpretation.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c04",
+          "name": "Green",
+          "colour": "Green",
+          "swatch": "#3AC480",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-003",
+              "src": "/images/apon/benki-par.webp",
+              "alt": "Supplier catalogue photograph of a green saree with orange top stripe. Product details are unverified.",
+              "kind": "photo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "name": "Nilambari",
+      "kind": "researched",
+      "group": "Festive",
+      "slug": "nilambari",
+      "summary": "Nilambari is a named Santipuri variety that government and tourism sources gloss as ‘blue sky’. Descriptions give it a deep-blue body, a contrasting border and stripes of varying widths across the pallu — the loose end of the saree. Some examples add silver-coloured stars; they are not part of every version.",
+      "story": "Nilambari is a named Santipuri variety that government and tourism sources gloss as ‘blue sky’. Descriptions give it a deep-blue body, a contrasting border and stripes of varying widths across the pallu — the loose end of the saree. Some examples add silver-coloured stars; they are not part of every version.",
+      "artNote": "Silver stars appear on some examples only; this layout is an interpretation, not an archival reconstruction.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c05",
+          "name": "Deep blue",
+          "colour": "Deep blue",
+          "swatch": "#748A80",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-057",
+              "src": "/images/apon/nilambari.webp",
+              "alt": "AI-generated catalogue image of a model in a deep blue saree with monochromatic blue. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "name": "Ganga-Jamuna",
+      "kind": "researched",
+      "group": "Festive",
+      "slug": "ganga-jamuna",
+      "summary": "Ganga-Jamuna is recorded as a Santipuri design with two differently coloured sides, taking its name from the Ganga and Jamuna rivers. The sources list the design but fix no colour pairing, so the maroon-and-ivory sides in this concept are an illustration choice.",
+      "story": "Ganga-Jamuna is recorded as a Santipuri design with two differently coloured sides, taking its name from the Ganga and Jamuna rivers. The sources list the design but fix no colour pairing, so the maroon-and-ivory sides in this concept are an illustration choice.",
+      "artNote": "No fixed traditional colour pairing is documented; the two sides shown are our choice.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c06",
+          "name": "Maroon",
+          "colour": "Maroon",
+          "swatch": "#7F7F80",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-036",
+              "src": "/images/apon/ganga-jamuna.webp",
+              "alt": "AI-generated catalogue image of a model in a maroon saree with white chevron motifs. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "name": "Chandmala",
+      "kind": "researched",
+      "group": "Festive",
+      "slug": "chandmala",
+      "summary": "Chandmala is a border name glossed as ‘garland of moons’, and sources associate it with circular, moon-like border forms. No canonical diagram was found, so the small repeated shapes here are our reading of that clue.",
+      "story": "Chandmala is a border name glossed as ‘garland of moons’, and sources associate it with circular, moon-like border forms. No canonical diagram was found, so the small repeated shapes here are our reading of that clue.",
+      "artNote": "The gloss is the source’s; the placement and geometry shown are not claimed as a historic layout.",
+      "storySourceLabel": "Asia InCH — Handloom weaving of Santipur",
+      "storySourceUrl": "https://asiainch.org/craft/handloom-weaving-of-santipur-west-bengal/",
+      "colourways": [
+        {
+          "id": "c07",
+          "name": "Sky blue",
+          "colour": "Sky blue",
+          "swatch": "#857980",
+          "sourcePricePaise": 89900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-001",
+              "src": "/images/apon/chandmala.webp",
+              "alt": "Supplier catalogue photograph of a sky blue saree with magenta side border. Product details are unverified.",
+              "kind": "photo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p08",
+      "name": "Anshpar",
+      "kind": "researched",
+      "group": "Festive",
+      "slug": "anshpar",
+      "summary": "Anshpar — also listed as Anspar — is a named Santipur border. Government textile material glosses ‘ansh’ as ‘fish scale’, pointing to a scaled edge. No scale count or weave chart is documented, so the repeating edge drawn here interprets that clue.",
+      "story": "Anshpar — also listed as Anspar — is a named Santipur border. Government textile material glosses ‘ansh’ as ‘fish scale’, pointing to a scaled edge. No scale count or weave chart is documented, so the repeating edge drawn here interprets that clue.",
+      "artNote": "The fish-scale gloss is documented; the exact repeat shown is an interpretation.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c08",
+          "name": "Beige",
+          "colour": "Beige",
+          "swatch": "#35C980",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "REAL-beige-flat",
+              "src": "/images/apon/anshpar.webp",
+              "alt": "Supplier catalogue photograph of a beige saree with a magenta and orange border. Product details are unverified.",
+              "kind": "photo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p09",
+      "name": "Apon Edit 09",
+      "kind": "researched",
+      "group": "Everyday",
+      "slug": "apon-edit-09",
+      "summary": "Apon Edit 09 is an editorial colourway, not a historic Santipur name. The orange palette is a present-day styling choice for this prototype; the Santipuri tradition it sits beside is documented separately by the state Directorate.",
+      "story": "Apon Edit 09 is an editorial colourway, not a historic Santipur name. The orange palette is a present-day styling choice for this prototype; the Santipuri tradition it sits beside is documented separately by the state Directorate.",
+      "artNote": "No historic name or pattern is claimed for this colourway; the image is AI-generated catalogue imagery.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c09",
+          "name": "Orange",
+          "colour": "Orange",
+          "swatch": "#15E980",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-033",
+              "src": "/images/apon/apon-edit-09.webp",
+              "alt": "AI-generated catalogue image of a model in a orange saree with potted plant left. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            },
+            {
+              "key": "IMG-039",
+              "src": "/images/apon/apon-edit-09-2.webp",
+              "alt": "AI-generated catalogue image of the same orange saree, second view. Not a photograph of the listed saree.",
+              "kind": "ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "name": "Apon Edit 10",
+      "kind": "researched",
+      "group": "Festive",
+      "slug": "apon-edit-10",
+      "summary": "Apon Edit 10 is an editorial colourway, not a historic Santipur name. Its red-and-white pairing is a present-day styling choice for this prototype; the Santipuri tradition it sits beside is documented separately by the state Directorate.",
+      "story": "Apon Edit 10 is an editorial colourway, not a historic Santipur name. Its red-and-white pairing is a present-day styling choice for this prototype; the Santipuri tradition it sits beside is documented separately by the state Directorate.",
+      "artNote": "No historic name or pattern is claimed for this colourway; the image is AI-generated catalogue imagery.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c10",
+          "name": "White",
+          "colour": "White",
+          "swatch": "#AC5280",
+          "sourcePricePaise": 89900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-005",
+              "src": "/images/apon/apon-edit-10.webp",
+              "alt": "Supplier catalogue photograph of a white saree with pink side border. Product details are unverified.",
+              "kind": "photo"
+            },
+            {
+              "key": "REAL-white-model",
+              "src": "/images/apon/apon-edit-10-2.webp",
+              "alt": "Supplier catalogue photograph of the same white saree, second view. Product details are unverified.",
+              "kind": "photo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p11",
+      "name": "Buti Field",
+      "kind": "provisional",
+      "group": "Everyday",
+      "slug": "buti-magenta-border",
+      "summary": "Small scattered buti on a plain body, a magenta selvedge on one side and an orange border on the other, with a striped and zigzag pallu and tasselled edge.",
+      "story": "Small scattered buti on a plain body, a magenta selvedge on one side and an orange border on the other, with a striped and zigzag pallu and tasselled edge.",
+      "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c11",
+          "name": "Grey",
+          "colour": "Grey",
+          "swatch": "#8D7180",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-030",
+              "src": "/images/apon/buti-magenta-border-01.webp",
+              "alt": "Supplier catalogue photograph of a grey saree with folded stack behind. Product details are unverified.",
+              "kind": "photo"
+            },
+            {
+              "key": "REAL-grey-model",
+              "src": "/images/apon/buti-magenta-border-01-2.webp",
+              "alt": "Supplier catalogue photograph of the same grey saree, second view. Product details are unverified.",
+              "kind": "photo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p12",
+      "name": "Diamond Pallu",
+      "kind": "provisional",
+      "group": "Everyday",
+      "slug": "buti-contrast-border",
+      "summary": "Small buti across a plain body, a contrasting border in a second colour, and a pallu filled with a diamond grid.",
+      "story": "Small buti across a plain body, a contrasting border in a second colour, and a pallu filled with a diamond grid.",
+      "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c12",
+          "name": "Blue · white zigzag border",
+          "colour": "Blue",
+          "swatch": "#44BA80",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-002",
+              "src": "/images/apon/buti-contrast-border-01.webp",
+              "alt": "AI-generated catalogue image of a model in a blue saree with white zigzag border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c13",
+          "name": "Magenta · black pallu",
+          "colour": "Magenta",
+          "swatch": "#B02A6A",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-008",
+              "src": "/images/apon/buti-contrast-border-02.webp",
+              "alt": "AI-generated catalogue image of a model in a magenta saree with black pallu panel. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c14",
+          "name": "Pale green · purple border",
+          "colour": "Pale green",
+          "swatch": "#C9D8B4",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-010",
+              "src": "/images/apon/buti-contrast-border-03.webp",
+              "alt": "AI-generated catalogue image of a model in a pale green saree with purple dotted pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c15",
+          "name": "Red · blue border",
+          "colour": "Red",
+          "swatch": "#C41E2A",
+          "sourcePricePaise": 79900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-011",
+              "src": "/images/apon/buti-contrast-border-04.webp",
+              "alt": "AI-generated catalogue image of a model in a red saree with blue diamond border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            },
+            {
+              "key": "IMG-050",
+              "src": "/images/apon/buti-contrast-border-04-2.webp",
+              "alt": "AI-generated catalogue image of the same red saree, second view. Not a photograph of the listed saree.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c16",
+          "name": "Cream · red border",
+          "colour": "Cream",
+          "swatch": "#E8DCC4",
+          "sourcePricePaise": 89900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-012",
+              "src": "/images/apon/buti-contrast-border-05.webp",
+              "alt": "AI-generated catalogue image of a model in a cream saree with white dotted pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c17",
+          "name": "Blue · diamond-grid pallu",
+          "colour": "Blue",
+          "swatch": "#2A4FA8",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-013",
+              "src": "/images/apon/buti-contrast-border-06.webp",
+              "alt": "AI-generated catalogue image of a model in a blue saree with white tree motifs. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c18",
+          "name": "Blue · green border",
+          "colour": "Blue",
+          "swatch": "#2A4FA8",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-019",
+              "src": "/images/apon/buti-contrast-border-07.webp",
+              "alt": "AI-generated catalogue image of a model in a blue saree with green bordered blue. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            },
+            {
+              "key": "IMG-056",
+              "src": "/images/apon/buti-contrast-border-07-2.webp",
+              "alt": "AI-generated catalogue image of the same blue saree, second view. Not a photograph of the listed saree.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c19",
+          "name": "Yellow · magenta border",
+          "colour": "Yellow",
+          "swatch": "#E8A21C",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-020",
+              "src": "/images/apon/buti-contrast-border-08.webp",
+              "alt": "AI-generated catalogue image of a model in a yellow saree with pink bordered yellow. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c20",
+          "name": "Orange · blue border",
+          "colour": "Orange",
+          "swatch": "#E2661F",
+          "sourcePricePaise": 79900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-027",
+              "src": "/images/apon/buti-contrast-border-09.webp",
+              "alt": "AI-generated catalogue image of a model in a orange saree with diamond grid border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            },
+            {
+              "key": "IMG-046",
+              "src": "/images/apon/buti-contrast-border-09-2.webp",
+              "alt": "AI-generated catalogue image of the same orange saree, second view. Not a photograph of the listed saree.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c21",
+          "name": "Green · purple border",
+          "colour": "Green",
+          "swatch": "#2F6B3E",
+          "sourcePricePaise": 89900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-029",
+              "src": "/images/apon/buti-contrast-border-10.webp",
+              "alt": "AI-generated catalogue image of a model in a green saree with purple diamond border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            },
+            {
+              "key": "IMG-049",
+              "src": "/images/apon/buti-contrast-border-10-2.webp",
+              "alt": "AI-generated catalogue image of the same green saree, second view. Not a photograph of the listed saree.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c22",
+          "name": "Yellow · green border",
+          "colour": "Yellow",
+          "swatch": "#E8A21C",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-032",
+              "src": "/images/apon/buti-contrast-border-11.webp",
+              "alt": "AI-generated catalogue image of a model in a yellow saree with diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c23",
+          "name": "Magenta · green border",
+          "colour": "Magenta",
+          "swatch": "#B02A6A",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-035",
+              "src": "/images/apon/buti-contrast-border-12.webp",
+              "alt": "AI-generated catalogue image of a model in a magenta saree with green diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c24",
+          "name": "Brown · brown pallu",
+          "colour": "Brown",
+          "swatch": "#7A4B32",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-037",
+              "src": "/images/apon/buti-contrast-border-13.webp",
+              "alt": "AI-generated catalogue image of a model in a brown saree with pale border stripes. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c25",
+          "name": "Blue · purple border",
+          "colour": "Blue",
+          "swatch": "#2A4FA8",
+          "sourcePricePaise": 79900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-038",
+              "src": "/images/apon/buti-contrast-border-14.webp",
+              "alt": "AI-generated catalogue image of a model in a blue saree with purple diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c26",
+          "name": "Blue · striped pallu",
+          "colour": "Blue",
+          "swatch": "#2A4FA8",
+          "sourcePricePaise": 89900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-040",
+              "src": "/images/apon/buti-contrast-border-15.webp",
+              "alt": "AI-generated catalogue image of a model in a blue saree with diagonal stripe pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c27",
+          "name": "White · red border",
+          "colour": "White",
+          "swatch": "#F2EDE4",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-041",
+              "src": "/images/apon/buti-contrast-border-16.webp",
+              "alt": "AI-generated catalogue image of a model in a white saree with white diamond grid border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c28",
+          "name": "Yellow-green · blue border",
+          "colour": "Yellow-green",
+          "swatch": "#A8B02A",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-044",
+              "src": "/images/apon/buti-contrast-border-17.webp",
+              "alt": "AI-generated catalogue image of a model in a yellow-green saree with yellow body white motifs. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c29",
+          "name": "Yellow · blue border",
+          "colour": "Yellow",
+          "swatch": "#E8A21C",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-045",
+              "src": "/images/apon/buti-contrast-border-18.webp",
+              "alt": "AI-generated catalogue image of a model in a yellow saree with blue zigzag bottom border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            },
+            {
+              "key": "IMG-055",
+              "src": "/images/apon/buti-contrast-border-18-2.webp",
+              "alt": "AI-generated catalogue image of the same yellow saree, second view. Not a photograph of the listed saree.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c30",
+          "name": "Magenta · blue border",
+          "colour": "Magenta",
+          "swatch": "#B02A6A",
+          "sourcePricePaise": 79900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-053",
+              "src": "/images/apon/buti-contrast-border-19.webp",
+              "alt": "AI-generated catalogue image of a model in a magenta saree with gold-edged pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c31",
+          "name": "Purple · purple pallu",
+          "colour": "Purple",
+          "swatch": "#6B3FA0",
+          "sourcePricePaise": 89900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-058",
+              "src": "/images/apon/buti-contrast-border-20.webp",
+              "alt": "AI-generated catalogue image of a model in a purple saree with purple geometric border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c32",
+          "name": "Green · blue border",
+          "colour": "Green",
+          "swatch": "#2F6B3E",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-059",
+              "src": "/images/apon/buti-contrast-border-21.webp",
+              "alt": "AI-generated catalogue image of a model in a green saree with green blue border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c33",
+          "name": "Blue · yellow pallu",
+          "colour": "Blue",
+          "swatch": "#2A4FA8",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "REAL-blueyellow",
+              "src": "/images/apon/buti-contrast-border-22.webp",
+              "alt": "Supplier catalogue photograph of a blue saree with a yellow pallu. Product details are unverified.",
+              "kind": "photo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p13",
+      "name": "Ikat Diamond",
+      "kind": "provisional",
+      "group": "Everyday",
+      "slug": "ikat-diamond-grid",
+      "summary": "An all-over diamond or ikat grid running across body and pallu, with a plain contrast border.",
+      "story": "An all-over diamond or ikat grid running across body and pallu, with a plain contrast border.",
+      "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c34",
+          "name": "Brown",
+          "colour": "Brown",
+          "swatch": "#6A9480",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-004",
+              "src": "/images/apon/ikat-diamond-grid-01.webp",
+              "alt": "AI-generated catalogue image of a model in a brown saree with diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c35",
+          "name": "Black and white",
+          "colour": "Black and white",
+          "swatch": "#2A2726",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-006",
+              "src": "/images/apon/ikat-diamond-grid-02.webp",
+              "alt": "AI-generated catalogue image of a model in a black and white saree with black body field. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c36",
+          "name": "Magenta",
+          "colour": "Magenta",
+          "swatch": "#B02A6A",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-009",
+              "src": "/images/apon/ikat-diamond-grid-03.webp",
+              "alt": "AI-generated catalogue image of a model in a magenta saree with white tree border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c37",
+          "name": "Blue · purple-yellow pallu",
+          "colour": "Blue",
+          "swatch": "#2A4FA8",
+          "sourcePricePaise": 79900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-016",
+              "src": "/images/apon/ikat-diamond-grid-04.webp",
+              "alt": "AI-generated catalogue image of a model in a blue saree with purple yellow panels. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c38",
+          "name": "Blue · white grid",
+          "colour": "Blue",
+          "swatch": "#2A4FA8",
+          "sourcePricePaise": 89900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-017",
+              "src": "/images/apon/ikat-diamond-grid-05.webp",
+              "alt": "AI-generated catalogue image of a model in a blue saree with white square motifs. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c39",
+          "name": "Blue-lavender",
+          "colour": "Blue-lavender",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-034",
+              "src": "/images/apon/ikat-diamond-grid-06.webp",
+              "alt": "AI-generated catalogue image of a model in a blue-lavender saree with blue diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c40",
+          "name": "White and blue",
+          "colour": "White and blue",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-051",
+              "src": "/images/apon/ikat-diamond-grid-07.webp",
+              "alt": "AI-generated catalogue image of a model in a white and blue saree with diamond grid border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p14",
+      "name": "Square Grid",
+      "kind": "provisional",
+      "group": "Festive",
+      "slug": "square-grid",
+      "summary": "A square or check grid across the body, closed by a contrast border and a patterned pallu.",
+      "story": "A square or check grid across the body, closed by a contrast border and a patterned pallu.",
+      "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c41",
+          "name": "Black and red",
+          "colour": "Black and red",
+          "swatch": "#4DB180",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-018",
+              "src": "/images/apon/square-grid-01.webp",
+              "alt": "AI-generated catalogue image of a model in a black and red saree with red white checks. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c42",
+          "name": "Olive · blue border",
+          "colour": "Olive",
+          "swatch": "#6E7040",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-042",
+              "src": "/images/apon/square-grid-02.webp",
+              "alt": "AI-generated catalogue image of a model in a olive saree with blue border white squares. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c43",
+          "name": "Black · red pallu",
+          "colour": "Black",
+          "swatch": "#1E1B1A",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-047",
+              "src": "/images/apon/square-grid-03.webp",
+              "alt": "AI-generated catalogue image of a model in a black saree with black body red pallu. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p15",
+      "name": "Chevron",
+      "kind": "provisional",
+      "group": "Festive",
+      "slug": "chevron",
+      "summary": "An all-over chevron or zigzag across the body, with a plain contrast border.",
+      "story": "An all-over chevron or zigzag across the body, with a plain contrast border.",
+      "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c44",
+          "name": "Red",
+          "colour": "Red",
+          "swatch": "#7F7F80",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-014",
+              "src": "/images/apon/chevron-01.webp",
+              "alt": "AI-generated catalogue image of a model in a red saree with white zigzag motifs. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c45",
+          "name": "Pink",
+          "colour": "Pink",
+          "swatch": "#E8A0B4",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-022",
+              "src": "/images/apon/chevron-02.webp",
+              "alt": "AI-generated catalogue image of a model in a pink saree with pink chevron zigzags. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c46",
+          "name": "Purple",
+          "colour": "Purple",
+          "swatch": "#6B3FA0",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-026",
+              "src": "/images/apon/chevron-03.webp",
+              "alt": "AI-generated catalogue image of a model in a purple saree with white chevron motifs. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p16",
+      "name": "Temple Border",
+      "kind": "provisional",
+      "group": "Everyday",
+      "slug": "buti-temple-border",
+      "summary": "Small buti across a plain body, closed by a triangular temple border and a contrast pallu.",
+      "story": "Small buti across a plain body, closed by a triangular temple border and a contrast pallu.",
+      "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
+      "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
+      "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
+      "colourways": [
+        {
+          "id": "c47",
+          "name": "White · green border",
+          "colour": "White",
+          "swatch": "#26D880",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-007",
+              "src": "/images/apon/buti-temple-border-01.webp",
+              "alt": "AI-generated catalogue image of a model in a white saree with green temple border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c48",
+          "name": "White · red border",
+          "colour": "White",
+          "swatch": "#F2EDE4",
+          "sourcePricePaise": 69900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-015",
+              "src": "/images/apon/buti-temple-border-02.webp",
+              "alt": "AI-generated catalogue image of a model in a white saree with triangle border motifs. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            },
+            {
+              "key": "IMG-043",
+              "src": "/images/apon/buti-temple-border-02-2.webp",
+              "alt": "AI-generated catalogue image of the same white saree, second view. Not a photograph of the listed saree.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c49",
+          "name": "Green · white border",
+          "colour": "Green",
+          "swatch": "#2F6B3E",
+          "sourcePricePaise": 74900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-021",
+              "src": "/images/apon/buti-temple-border-03.webp",
+              "alt": "AI-generated catalogue image of a model in a green saree with white zigzag motifs. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c50",
+          "name": "White · multicolour border",
+          "colour": "White",
+          "swatch": "#F2EDE4",
+          "sourcePricePaise": 79900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-024",
+              "src": "/images/apon/buti-temple-border-04.webp",
+              "alt": "AI-generated catalogue image of a model in a white saree with multicolour temple border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c51",
+          "name": "Teal · white border",
+          "colour": "Teal",
+          "swatch": "#1F7A72",
+          "sourcePricePaise": 89900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-025",
+              "src": "/images/apon/buti-temple-border-05.webp",
+              "alt": "AI-generated catalogue image of a model in a teal saree with white scattered motifs. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            },
+            {
+              "key": "IMG-052",
+              "src": "/images/apon/buti-temple-border-05-2.webp",
+              "alt": "AI-generated catalogue image of the same teal saree, second view. Not a photograph of the listed saree.",
+              "kind": "ai"
+            }
+          ]
+        },
+        {
+          "id": "c52",
+          "name": "Red · green border",
+          "colour": "Red",
+          "swatch": "#C41E2A",
+          "sourcePricePaise": 59900,
+          "availability": "awaiting-supplier-confirmation",
+          "images": [
+            {
+              "key": "IMG-031",
+              "src": "/images/apon/buti-temple-border-06.webp",
+              "alt": "AI-generated catalogue image of a model in a red saree with white zigzag border. Not a photograph of the listed saree; product details are unverified.",
+              "kind": "ai"
+            }
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "p03",
-   "name": "Bhomra par",
-   "kind": "researched",
-   "group": "Everyday",
-   "slug": "bhomra-par",
-   "summary": "Bhomra is a traditional Santipur border name that the state Directorate glosses as ‘bumble bee’. The name is documented; no historic graph of the motif was published, so the small repeat along this border is newly drawn.",
-   "story": "Bhomra is a traditional Santipur border name that the state Directorate glosses as ‘bumble bee’. The name is documented; no historic graph of the motif was published, so the small repeat along this border is newly drawn.",
-   "artNote": "The border name is documented; the bee-like repeat is our illustration, not a recovered historic pattern.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c03",
-     "name": "Yellow",
-     "colour": "Yellow",
-     "swatch": "#E8A21C",
-     "sourcePricePaise": 79900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "REAL-yellow-flat",
-       "src": "/images/apon/bhomra-par.webp",
-       "alt": "Supplier catalogue photograph of a yellow saree with a magenta and orange border. Product details are unverified.",
-       "kind": "photo"
-      },
-      {
-       "key": "IMG-028",
-       "src": "/images/apon/bhomra-par-2.webp",
-       "alt": "Supplier catalogue photograph of the same yellow saree, second view. Product details are unverified.",
-       "kind": "photo"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p04",
-   "name": "Benki par",
-   "kind": "researched",
-   "group": "Everyday",
-   "slug": "benki-par",
-   "summary": "Benki is a traditional Santipur border name, glossed by the Directorate as ‘spiral’. That word is the whole documented story — no original chart was found — so this concept turns the spiral cue into a fine, repeating edge on light cotton.",
-   "story": "Benki is a traditional Santipur border name, glossed by the Directorate as ‘spiral’. That word is the whole documented story — no original chart was found — so this concept turns the spiral cue into a fine, repeating edge on light cotton.",
-   "artNote": "The ‘spiral’ gloss is the source’s; the repeat shown is a new interpretation.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c04",
-     "name": "Green",
-     "colour": "Green",
-     "swatch": "#2F6B3E",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-003",
-       "src": "/images/apon/benki-par.webp",
-       "alt": "Supplier catalogue photograph of a green saree with orange top stripe. Product details are unverified.",
-       "kind": "photo"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p05",
-   "name": "Nilambari",
-   "kind": "researched",
-   "group": "Festive",
-   "slug": "nilambari",
-   "summary": "Nilambari is a named Santipuri variety that government and tourism sources gloss as ‘blue sky’. Descriptions give it a deep-blue body, a contrasting border and stripes of varying widths across the pallu — the loose end of the saree. Some examples add silver-coloured stars; they are not part of every version.",
-   "story": "Nilambari is a named Santipuri variety that government and tourism sources gloss as ‘blue sky’. Descriptions give it a deep-blue body, a contrasting border and stripes of varying widths across the pallu — the loose end of the saree. Some examples add silver-coloured stars; they are not part of every version.",
-   "artNote": "Silver stars appear on some examples only; this layout is an interpretation, not an archival reconstruction.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c05",
-     "name": "Deep blue",
-     "colour": "Deep blue",
-     "swatch": "#1F3FA8",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-057",
-       "src": "/images/apon/nilambari.webp",
-       "alt": "AI-generated catalogue image of a model in a deep blue saree with monochromatic blue. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p06",
-   "name": "Ganga-Jamuna",
-   "kind": "researched",
-   "group": "Festive",
-   "slug": "ganga-jamuna",
-   "summary": "Ganga-Jamuna is recorded as a Santipuri design with two differently coloured sides, taking its name from the Ganga and Jamuna rivers. The sources list the design but fix no colour pairing, so the maroon-and-ivory sides in this concept are an illustration choice.",
-   "story": "Ganga-Jamuna is recorded as a Santipuri design with two differently coloured sides, taking its name from the Ganga and Jamuna rivers. The sources list the design but fix no colour pairing, so the maroon-and-ivory sides in this concept are an illustration choice.",
-   "artNote": "No fixed traditional colour pairing is documented; the two sides shown are our choice.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c06",
-     "name": "Maroon",
-     "colour": "Maroon",
-     "swatch": "#7A1F2B",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-036",
-       "src": "/images/apon/ganga-jamuna.webp",
-       "alt": "AI-generated catalogue image of a model in a maroon saree with white chevron motifs. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p07",
-   "name": "Chandmala",
-   "kind": "researched",
-   "group": "Festive",
-   "slug": "chandmala",
-   "summary": "Chandmala is a border name glossed as ‘garland of moons’, and sources associate it with circular, moon-like border forms. No canonical diagram was found, so the small repeated shapes here are our reading of that clue.",
-   "story": "Chandmala is a border name glossed as ‘garland of moons’, and sources associate it with circular, moon-like border forms. No canonical diagram was found, so the small repeated shapes here are our reading of that clue.",
-   "artNote": "The gloss is the source’s; the placement and geometry shown are not claimed as a historic layout.",
-   "storySourceLabel": "Asia InCH — Handloom weaving of Santipur",
-   "storySourceUrl": "https://asiainch.org/craft/handloom-weaving-of-santipur-west-bengal/",
-   "colourways": [
-    {
-     "id": "c07",
-     "name": "Sky blue",
-     "colour": "Sky blue",
-     "swatch": "#5796BA",
-     "sourcePricePaise": 89900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-001",
-       "src": "/images/apon/chandmala.webp",
-       "alt": "Supplier catalogue photograph of a sky blue saree with magenta side border. Product details are unverified.",
-       "kind": "photo"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p08",
-   "name": "Anshpar",
-   "kind": "researched",
-   "group": "Festive",
-   "slug": "anshpar",
-   "summary": "Anshpar — also listed as Anspar — is a named Santipur border. Government textile material glosses ‘ansh’ as ‘fish scale’, pointing to a scaled edge. No scale count or weave chart is documented, so the repeating edge drawn here interprets that clue.",
-   "story": "Anshpar — also listed as Anspar — is a named Santipur border. Government textile material glosses ‘ansh’ as ‘fish scale’, pointing to a scaled edge. No scale count or weave chart is documented, so the repeating edge drawn here interprets that clue.",
-   "artNote": "The fish-scale gloss is documented; the exact repeat shown is an interpretation.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c08",
-     "name": "Beige",
-     "colour": "Beige",
-     "swatch": "#D9C7A8",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "REAL-beige-flat",
-       "src": "/images/apon/anshpar.webp",
-       "alt": "Supplier catalogue photograph of a beige saree with a magenta and orange border. Product details are unverified.",
-       "kind": "photo"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p09",
-   "name": "Apon Edit 09",
-   "kind": "researched",
-   "group": "Everyday",
-   "slug": "apon-edit-09",
-   "summary": "Apon Edit 09 is an editorial colourway, not a historic Santipur name. The orange palette is a present-day styling choice for this prototype; the Santipuri tradition it sits beside is documented separately by the state Directorate.",
-   "story": "Apon Edit 09 is an editorial colourway, not a historic Santipur name. The orange palette is a present-day styling choice for this prototype; the Santipuri tradition it sits beside is documented separately by the state Directorate.",
-   "artNote": "No historic name or pattern is claimed for this colourway; the image is AI-generated catalogue imagery.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c09",
-     "name": "Orange",
-     "colour": "Orange",
-     "swatch": "#E2661F",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-033",
-       "src": "/images/apon/apon-edit-09.webp",
-       "alt": "AI-generated catalogue image of a model in a orange saree with potted plant left. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      },
-      {
-       "key": "IMG-039",
-       "src": "/images/apon/apon-edit-09-2.webp",
-       "alt": "AI-generated catalogue image of the same orange saree, second view. Not a photograph of the listed saree.",
-       "kind": "ai"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p10",
-   "name": "Apon Edit 10",
-   "kind": "researched",
-   "group": "Festive",
-   "slug": "apon-edit-10",
-   "summary": "Apon Edit 10 is an editorial colourway, not a historic Santipur name. Its red-and-white pairing is a present-day styling choice for this prototype; the Santipuri tradition it sits beside is documented separately by the state Directorate.",
-   "story": "Apon Edit 10 is an editorial colourway, not a historic Santipur name. Its red-and-white pairing is a present-day styling choice for this prototype; the Santipuri tradition it sits beside is documented separately by the state Directorate.",
-   "artNote": "No historic name or pattern is claimed for this colourway; the image is AI-generated catalogue imagery.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c10",
-     "name": "White",
-     "colour": "White",
-     "swatch": "#F2EDE4",
-     "sourcePricePaise": 89900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-005",
-       "src": "/images/apon/apon-edit-10.webp",
-       "alt": "Supplier catalogue photograph of a white saree with pink side border. Product details are unverified.",
-       "kind": "photo"
-      },
-      {
-       "key": "REAL-white-model",
-       "src": "/images/apon/apon-edit-10-2.webp",
-       "alt": "Supplier catalogue photograph of the same white saree, second view. Product details are unverified.",
-       "kind": "photo"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p11",
-   "name": "Buti Field",
-   "kind": "provisional",
-   "group": "Everyday",
-   "slug": "buti-magenta-border",
-   "summary": "Small scattered buti on a plain body, a magenta selvedge on one side and an orange border on the other, with a striped and zigzag pallu and tasselled edge.",
-   "story": "Small scattered buti on a plain body, a magenta selvedge on one side and an orange border on the other, with a striped and zigzag pallu and tasselled edge.",
-   "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c11",
-     "name": "Grey",
-     "colour": "Grey",
-     "swatch": "#9A9A96",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-030",
-       "src": "/images/apon/buti-magenta-border-01.webp",
-       "alt": "Supplier catalogue photograph of a grey saree with folded stack behind. Product details are unverified.",
-       "kind": "photo"
-      },
-      {
-       "key": "REAL-grey-model",
-       "src": "/images/apon/buti-magenta-border-01-2.webp",
-       "alt": "Supplier catalogue photograph of the same grey saree, second view. Product details are unverified.",
-       "kind": "photo"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p12",
-   "name": "Diamond Pallu",
-   "kind": "provisional",
-   "group": "Everyday",
-   "slug": "buti-contrast-border",
-   "summary": "Small buti across a plain body, a contrasting border in a second colour, and a pallu filled with a diamond grid.",
-   "story": "Small buti across a plain body, a contrasting border in a second colour, and a pallu filled with a diamond grid.",
-   "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c12",
-     "name": "Blue · white zigzag border",
-     "colour": "Blue",
-     "swatch": "#2A4FA8",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-002",
-       "src": "/images/apon/buti-contrast-border-01.webp",
-       "alt": "AI-generated catalogue image of a model in a blue saree with white zigzag border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c13",
-     "name": "Magenta · black pallu",
-     "colour": "Magenta",
-     "swatch": "#B02A6A",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-008",
-       "src": "/images/apon/buti-contrast-border-02.webp",
-       "alt": "AI-generated catalogue image of a model in a magenta saree with black pallu panel. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c14",
-     "name": "Pale green · purple border",
-     "colour": "Pale green",
-     "swatch": "#C9D8B4",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-010",
-       "src": "/images/apon/buti-contrast-border-03.webp",
-       "alt": "AI-generated catalogue image of a model in a pale green saree with purple dotted pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c15",
-     "name": "Red · blue border",
-     "colour": "Red",
-     "swatch": "#C41E2A",
-     "sourcePricePaise": 79900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-011",
-       "src": "/images/apon/buti-contrast-border-04.webp",
-       "alt": "AI-generated catalogue image of a model in a red saree with blue diamond border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      },
-      {
-       "key": "IMG-050",
-       "src": "/images/apon/buti-contrast-border-04-2.webp",
-       "alt": "AI-generated catalogue image of the same red saree, second view. Not a photograph of the listed saree.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c16",
-     "name": "Cream · red border",
-     "colour": "Cream",
-     "swatch": "#E8DCC4",
-     "sourcePricePaise": 89900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-012",
-       "src": "/images/apon/buti-contrast-border-05.webp",
-       "alt": "AI-generated catalogue image of a model in a cream saree with white dotted pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c17",
-     "name": "Blue · diamond-grid pallu",
-     "colour": "Blue",
-     "swatch": "#2A4FA8",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-013",
-       "src": "/images/apon/buti-contrast-border-06.webp",
-       "alt": "AI-generated catalogue image of a model in a blue saree with white tree motifs. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c18",
-     "name": "Blue · green border",
-     "colour": "Blue",
-     "swatch": "#2A4FA8",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-019",
-       "src": "/images/apon/buti-contrast-border-07.webp",
-       "alt": "AI-generated catalogue image of a model in a blue saree with green bordered blue. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      },
-      {
-       "key": "IMG-056",
-       "src": "/images/apon/buti-contrast-border-07-2.webp",
-       "alt": "AI-generated catalogue image of the same blue saree, second view. Not a photograph of the listed saree.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c19",
-     "name": "Yellow · magenta border",
-     "colour": "Yellow",
-     "swatch": "#E8A21C",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-020",
-       "src": "/images/apon/buti-contrast-border-08.webp",
-       "alt": "AI-generated catalogue image of a model in a yellow saree with pink bordered yellow. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c20",
-     "name": "Orange · blue border",
-     "colour": "Orange",
-     "swatch": "#E2661F",
-     "sourcePricePaise": 79900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-027",
-       "src": "/images/apon/buti-contrast-border-09.webp",
-       "alt": "AI-generated catalogue image of a model in a orange saree with diamond grid border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      },
-      {
-       "key": "IMG-046",
-       "src": "/images/apon/buti-contrast-border-09-2.webp",
-       "alt": "AI-generated catalogue image of the same orange saree, second view. Not a photograph of the listed saree.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c21",
-     "name": "Green · purple border",
-     "colour": "Green",
-     "swatch": "#2F6B3E",
-     "sourcePricePaise": 89900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-029",
-       "src": "/images/apon/buti-contrast-border-10.webp",
-       "alt": "AI-generated catalogue image of a model in a green saree with purple diamond border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      },
-      {
-       "key": "IMG-049",
-       "src": "/images/apon/buti-contrast-border-10-2.webp",
-       "alt": "AI-generated catalogue image of the same green saree, second view. Not a photograph of the listed saree.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c22",
-     "name": "Yellow · green border",
-     "colour": "Yellow",
-     "swatch": "#E8A21C",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-032",
-       "src": "/images/apon/buti-contrast-border-11.webp",
-       "alt": "AI-generated catalogue image of a model in a yellow saree with diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c23",
-     "name": "Magenta · green border",
-     "colour": "Magenta",
-     "swatch": "#B02A6A",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-035",
-       "src": "/images/apon/buti-contrast-border-12.webp",
-       "alt": "AI-generated catalogue image of a model in a magenta saree with green diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c24",
-     "name": "Brown · brown pallu",
-     "colour": "Brown",
-     "swatch": "#7A4B32",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-037",
-       "src": "/images/apon/buti-contrast-border-13.webp",
-       "alt": "AI-generated catalogue image of a model in a brown saree with pale border stripes. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c25",
-     "name": "Blue · purple border",
-     "colour": "Blue",
-     "swatch": "#2A4FA8",
-     "sourcePricePaise": 79900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-038",
-       "src": "/images/apon/buti-contrast-border-14.webp",
-       "alt": "AI-generated catalogue image of a model in a blue saree with purple diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c26",
-     "name": "Blue · striped pallu",
-     "colour": "Blue",
-     "swatch": "#2A4FA8",
-     "sourcePricePaise": 89900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-040",
-       "src": "/images/apon/buti-contrast-border-15.webp",
-       "alt": "AI-generated catalogue image of a model in a blue saree with diagonal stripe pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c27",
-     "name": "White · red border",
-     "colour": "White",
-     "swatch": "#F2EDE4",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-041",
-       "src": "/images/apon/buti-contrast-border-16.webp",
-       "alt": "AI-generated catalogue image of a model in a white saree with white diamond grid border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c28",
-     "name": "Yellow-green · blue border",
-     "colour": "Yellow-green",
-     "swatch": "#A8B02A",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-044",
-       "src": "/images/apon/buti-contrast-border-17.webp",
-       "alt": "AI-generated catalogue image of a model in a yellow-green saree with yellow body white motifs. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c29",
-     "name": "Yellow · blue border",
-     "colour": "Yellow",
-     "swatch": "#E8A21C",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-045",
-       "src": "/images/apon/buti-contrast-border-18.webp",
-       "alt": "AI-generated catalogue image of a model in a yellow saree with blue zigzag bottom border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      },
-      {
-       "key": "IMG-055",
-       "src": "/images/apon/buti-contrast-border-18-2.webp",
-       "alt": "AI-generated catalogue image of the same yellow saree, second view. Not a photograph of the listed saree.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c30",
-     "name": "Magenta · blue border",
-     "colour": "Magenta",
-     "swatch": "#B02A6A",
-     "sourcePricePaise": 79900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-053",
-       "src": "/images/apon/buti-contrast-border-19.webp",
-       "alt": "AI-generated catalogue image of a model in a magenta saree with gold-edged pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c31",
-     "name": "Purple · purple pallu",
-     "colour": "Purple",
-     "swatch": "#6B3FA0",
-     "sourcePricePaise": 89900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-058",
-       "src": "/images/apon/buti-contrast-border-20.webp",
-       "alt": "AI-generated catalogue image of a model in a purple saree with purple geometric border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c32",
-     "name": "Green · blue border",
-     "colour": "Green",
-     "swatch": "#2F6B3E",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-059",
-       "src": "/images/apon/buti-contrast-border-21.webp",
-       "alt": "AI-generated catalogue image of a model in a green saree with green blue border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c33",
-     "name": "Blue · yellow pallu",
-     "colour": "Blue",
-     "swatch": "#2A4FA8",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "REAL-blueyellow",
-       "src": "/images/apon/buti-contrast-border-22.webp",
-       "alt": "Supplier catalogue photograph of a blue saree with a yellow pallu. Product details are unverified.",
-       "kind": "photo"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p13",
-   "name": "Ikat Diamond",
-   "kind": "provisional",
-   "group": "Everyday",
-   "slug": "ikat-diamond-grid",
-   "summary": "An all-over diamond or ikat grid running across body and pallu, with a plain contrast border.",
-   "story": "An all-over diamond or ikat grid running across body and pallu, with a plain contrast border.",
-   "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c34",
-     "name": "Brown",
-     "colour": "Brown",
-     "swatch": "#7A4B32",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-004",
-       "src": "/images/apon/ikat-diamond-grid-01.webp",
-       "alt": "AI-generated catalogue image of a model in a brown saree with diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c35",
-     "name": "Black and white",
-     "colour": "Black and white",
-     "swatch": "#2A2726",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-006",
-       "src": "/images/apon/ikat-diamond-grid-02.webp",
-       "alt": "AI-generated catalogue image of a model in a black and white saree with black body field. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c36",
-     "name": "Magenta",
-     "colour": "Magenta",
-     "swatch": "#B02A6A",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-009",
-       "src": "/images/apon/ikat-diamond-grid-03.webp",
-       "alt": "AI-generated catalogue image of a model in a magenta saree with white tree border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c37",
-     "name": "Blue · purple-yellow pallu",
-     "colour": "Blue",
-     "swatch": "#2A4FA8",
-     "sourcePricePaise": 79900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-016",
-       "src": "/images/apon/ikat-diamond-grid-04.webp",
-       "alt": "AI-generated catalogue image of a model in a blue saree with purple yellow panels. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c38",
-     "name": "Blue · white grid",
-     "colour": "Blue",
-     "swatch": "#2A4FA8",
-     "sourcePricePaise": 89900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-017",
-       "src": "/images/apon/ikat-diamond-grid-05.webp",
-       "alt": "AI-generated catalogue image of a model in a blue saree with white square motifs. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c39",
-     "name": "Blue-lavender",
-     "colour": "Blue-lavender",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-034",
-       "src": "/images/apon/ikat-diamond-grid-06.webp",
-       "alt": "AI-generated catalogue image of a model in a blue-lavender saree with blue diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c40",
-     "name": "White and blue",
-     "colour": "White and blue",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-051",
-       "src": "/images/apon/ikat-diamond-grid-07.webp",
-       "alt": "AI-generated catalogue image of a model in a white and blue saree with diamond grid border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p14",
-   "name": "Square Grid",
-   "kind": "provisional",
-   "group": "Festive",
-   "slug": "square-grid",
-   "summary": "A square or check grid across the body, closed by a contrast border and a patterned pallu.",
-   "story": "A square or check grid across the body, closed by a contrast border and a patterned pallu.",
-   "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c41",
-     "name": "Black and red",
-     "colour": "Black and red",
-     "swatch": "#3A1A1C",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-018",
-       "src": "/images/apon/square-grid-01.webp",
-       "alt": "AI-generated catalogue image of a model in a black and red saree with red white checks. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c42",
-     "name": "Olive · blue border",
-     "colour": "Olive",
-     "swatch": "#6E7040",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-042",
-       "src": "/images/apon/square-grid-02.webp",
-       "alt": "AI-generated catalogue image of a model in a olive saree with blue border white squares. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c43",
-     "name": "Black · red pallu",
-     "colour": "Black",
-     "swatch": "#1E1B1A",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-047",
-       "src": "/images/apon/square-grid-03.webp",
-       "alt": "AI-generated catalogue image of a model in a black saree with black body red pallu. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p15",
-   "name": "Chevron",
-   "kind": "provisional",
-   "group": "Festive",
-   "slug": "chevron",
-   "summary": "An all-over chevron or zigzag across the body, with a plain contrast border.",
-   "story": "An all-over chevron or zigzag across the body, with a plain contrast border.",
-   "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c44",
-     "name": "Red",
-     "colour": "Red",
-     "swatch": "#C41E2A",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-014",
-       "src": "/images/apon/chevron-01.webp",
-       "alt": "AI-generated catalogue image of a model in a red saree with white zigzag motifs. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c45",
-     "name": "Pink",
-     "colour": "Pink",
-     "swatch": "#E8A0B4",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-022",
-       "src": "/images/apon/chevron-02.webp",
-       "alt": "AI-generated catalogue image of a model in a pink saree with pink chevron zigzags. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c46",
-     "name": "Purple",
-     "colour": "Purple",
-     "swatch": "#6B3FA0",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-026",
-       "src": "/images/apon/chevron-03.webp",
-       "alt": "AI-generated catalogue image of a model in a purple saree with white chevron motifs. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "p16",
-   "name": "Temple Border",
-   "kind": "provisional",
-   "group": "Everyday",
-   "slug": "buti-temple-border",
-   "summary": "Small buti across a plain body, closed by a triangular temple border and a contrast pallu.",
-   "story": "Small buti across a plain body, closed by a triangular temple border and a contrast pallu.",
-   "artNote": "Provisional pattern name. No historic or regional identity is claimed; the grouping follows visible construction only.",
-   "storySourceLabel": "West Bengal Directorate of Textiles — Santipuri",
-   "storySourceUrl": "https://textilesdirectorate.wb.gov.in/h_santipuri",
-   "colourways": [
-    {
-     "id": "c47",
-     "name": "White · green border",
-     "colour": "White",
-     "swatch": "#F2EDE4",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-007",
-       "src": "/images/apon/buti-temple-border-01.webp",
-       "alt": "AI-generated catalogue image of a model in a white saree with green temple border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c48",
-     "name": "White · red border",
-     "colour": "White",
-     "swatch": "#F2EDE4",
-     "sourcePricePaise": 69900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-015",
-       "src": "/images/apon/buti-temple-border-02.webp",
-       "alt": "AI-generated catalogue image of a model in a white saree with triangle border motifs. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      },
-      {
-       "key": "IMG-043",
-       "src": "/images/apon/buti-temple-border-02-2.webp",
-       "alt": "AI-generated catalogue image of the same white saree, second view. Not a photograph of the listed saree.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c49",
-     "name": "Green · white border",
-     "colour": "Green",
-     "swatch": "#2F6B3E",
-     "sourcePricePaise": 74900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-021",
-       "src": "/images/apon/buti-temple-border-03.webp",
-       "alt": "AI-generated catalogue image of a model in a green saree with white zigzag motifs. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c50",
-     "name": "White · multicolour border",
-     "colour": "White",
-     "swatch": "#F2EDE4",
-     "sourcePricePaise": 79900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-024",
-       "src": "/images/apon/buti-temple-border-04.webp",
-       "alt": "AI-generated catalogue image of a model in a white saree with multicolour temple border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c51",
-     "name": "Teal · white border",
-     "colour": "Teal",
-     "swatch": "#1F7A72",
-     "sourcePricePaise": 89900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-025",
-       "src": "/images/apon/buti-temple-border-05.webp",
-       "alt": "AI-generated catalogue image of a model in a teal saree with white scattered motifs. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      },
-      {
-       "key": "IMG-052",
-       "src": "/images/apon/buti-temple-border-05-2.webp",
-       "alt": "AI-generated catalogue image of the same teal saree, second view. Not a photograph of the listed saree.",
-       "kind": "ai"
-      }
-     ]
-    },
-    {
-     "id": "c52",
-     "name": "Red · green border",
-     "colour": "Red",
-     "swatch": "#C41E2A",
-     "sourcePricePaise": 59900,
-     "availability": "awaiting-supplier-confirmation",
-     "images": [
-      {
-       "key": "IMG-031",
-       "src": "/images/apon/buti-temple-border-06.webp",
-       "alt": "AI-generated catalogue image of a model in a red saree with white zigzag border. Not a photograph of the listed saree; product details are unverified.",
-       "kind": "ai"
-      }
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }
