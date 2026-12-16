@@ -718,7 +718,7 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
 .hero-star-field {
   position: absolute;
   z-index: -1;
-  inset: 0;
+  inset: -8%;
   opacity: 0.42;
   background-image:
     radial-gradient(circle, var(--silver) 0 1px, transparent 1.5px),
@@ -729,6 +729,42 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
   background-size: 173px 139px, 227px 199px, 251px 163px, 191px 241px;
   background-repeat: repeat;
   pointer-events: none;
+  animation: star-drift 42s ease-in-out infinite alternate;
+}
+
+/* A second, finer star layer drifting on its own path gives the field the
+   parallax of a shaken snowglobe instead of one flat sheet. */
+.hero-star-field::after {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, var(--silver) 0 1px, transparent 1.4px),
+    radial-gradient(circle, var(--silver) 0 1px, transparent 1.5px);
+  background-position: 31% 44%, 77% 61%;
+  background-size: 211px 173px, 157px 229px;
+  background-repeat: repeat;
+  opacity: 0.7;
+  content: "";
+  animation: star-drift-alt 31s ease-in-out infinite alternate;
+}
+
+@keyframes star-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  17% { transform: translate3d(-1.8%, 1.2%, 0); }
+  34% { transform: translate3d(1.4%, -1.7%, 0); }
+  52% { transform: translate3d(-1.1%, -0.9%, 0); }
+  71% { transform: translate3d(2%, 1.5%, 0); }
+  86% { transform: translate3d(0.6%, -0.6%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes star-drift-alt {
+  0% { transform: translate3d(0, 0, 0); }
+  22% { transform: translate3d(1.6%, -1.3%, 0); }
+  41% { transform: translate3d(-1.9%, 0.8%, 0); }
+  63% { transform: translate3d(0.9%, 1.6%, 0); }
+  81% { transform: translate3d(-1.2%, -1.4%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 .shantipur-hero .hero-copy {
@@ -856,22 +892,13 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
 
 .hero-dot {
   position: absolute;
-  top: var(--y);
-  left: var(--x);
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
   background: var(--dot-color, var(--silver));
   box-shadow: 0 0 7px var(--dot-color, var(--silver));
   opacity: 0.72;
-  animation: dot-drift var(--duration) ease-in-out var(--delay) infinite alternate;
   will-change: transform, opacity;
-}
-
-@keyframes dot-drift {
-  0% { transform: translate3d(0, 0, 0); opacity: 0.32; }
-  45% { opacity: 0.62; }
-  100% { transform: translate3d(var(--drift), calc(var(--drift) * -0.55), 0); opacity: 0.44; }
 }
 
 .hero-medallion-wrap {
