@@ -48,7 +48,9 @@ export function Product() {
   return (
     <main className="product-page" id="main-content" tabIndex={-1}>
       <nav aria-label="Breadcrumb" className="breadcrumbs">
-        <Link to="/">Collection</Link><span aria-hidden="true">/</span><span>{pattern.name}</span>
+        <Link to="/sarees">Shop all</Link><span aria-hidden="true">/</span>
+        <Link to={pattern.group === "Everyday" ? "/everyday" : "/festive"}>{pattern.group}</Link>
+        <span aria-hidden="true">/</span><span>{pattern.name}</span>
       </nav>
       <div className="product-detail">
         <div className="product-detail-media">

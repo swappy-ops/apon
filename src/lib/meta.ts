@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getPatternFor } from "../../shared/catalogue";
+import { getPatternFor, patterns } from "../../shared/catalogue";
 import { assetUrl } from "./asset";
 
 /**
@@ -54,6 +54,27 @@ function metaFor(pathname: string): RouteMeta {
       return {
         title: `${SITE_NAME} — Sarees, considered`,
         description: DEFAULT_DESCRIPTION,
+        type: "website",
+        canonical: true,
+      };
+    case "/sarees":
+      return {
+        title: `Shop all sarees — ${SITE_NAME}`,
+        description: `Every pattern in the Apon collection: ${patterns.length} patterns and ${patterns.reduce((total, pattern) => total + pattern.colourways.length, 0)} colourways, filterable by colour.`,
+        type: "website",
+        canonical: true,
+      };
+    case "/everyday":
+      return {
+        title: `Everyday sarees — ${SITE_NAME}`,
+        description: `The Everyday grouping: ${patterns.filter((pattern) => pattern.group === "Everyday").length} low-ornament patterns, browsable by colour.`,
+        type: "website",
+        canonical: true,
+      };
+    case "/festive":
+      return {
+        title: `Festive sarees — ${SITE_NAME}`,
+        description: `The Festive grouping: ${patterns.filter((pattern) => pattern.group === "Festive").length} border-and-body patterns, browsable by colour.`,
         type: "website",
         canonical: true,
       };

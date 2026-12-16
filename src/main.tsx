@@ -7,6 +7,7 @@ import { MobileBagBar } from "./components/MobileBagBar";
 import { useDocumentMeta } from "./lib/meta";
 import { routerBasename } from "./lib/asset";
 import { Bag } from "./pages/Bag";
+import { Collection } from "./pages/Collection";
 import { Checkout } from "./pages/Checkout";
 import { Confirm } from "./pages/Confirm";
 import { Home } from "./pages/Home";
@@ -15,6 +16,7 @@ import { Policies } from "./pages/Policies";
 import { Product } from "./pages/Product";
 import { Track } from "./pages/Track";
 import "./styles.css";
+import "./collection.css";
 
 function StoreLayout() {
   const { cart, toast } = useCart();
@@ -46,6 +48,9 @@ function StoreLayout() {
       <Header />
       <Routes>
         <Route element={<Home />} path="/" />
+        <Route element={<Collection />} path="/sarees" />
+        <Route element={<Collection group="Everyday" />} path="/everyday" />
+        <Route element={<Collection group="Festive" />} path="/festive" />
         <Route element={<Product />} path="/saree/:id" />
         <Route element={<Bag />} path="/bag" />
         <Route element={<Checkout />} path="/checkout" />

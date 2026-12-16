@@ -14,15 +14,17 @@ export function Header() {
         <span className="wordmark-bn" lang="bn">আপন</span>
       </Link>
       <nav aria-label="Main navigation" className="main-nav">
-        <NavLink to="/"><LoomIcon className="nav-icon" />Sarees</NavLink>
-        <NavLink to="/policies"><SpindleIcon className="nav-icon" />Policies</NavLink>
+        <NavLink to="/sarees"><LoomIcon className="nav-icon" />Shop all</NavLink>
+        <NavLink to="/everyday"><ShuttleIcon className="nav-icon" />Everyday</NavLink>
+        <NavLink to="/festive"><SpindleIcon className="nav-icon" />Festive</NavLink>
+        <NavLink to="/policies">Policies</NavLink>
         <Link
           aria-current={pathname === "/bag" ? "page" : undefined}
           aria-label={`Bag${count ? `, ${count} ${count === 1 ? "item" : "items"}` : ""}`}
           className="bag-link"
           to="/bag"
         >
-          <ShuttleIcon className="nav-icon" />Bag <span className="bag-count" key={count}>{count}</span>
+          Bag <span className="bag-count" key={count}>{count}</span>
         </Link>
       </nav>
     </header>
