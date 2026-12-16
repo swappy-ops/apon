@@ -96,10 +96,10 @@ describe("order reference and WhatsApp message", () => {
       new Uint8Array([0, 1, 2, 3]),
     );
     const message = buildOrderMessage(order);
-    const url = new URL(buildWhatsAppUrl("917982523582", message));
+    const url = new URL(buildWhatsAppUrl("919876543210", message));
 
     expect(url.hostname).toBe("wa.me");
-    expect(url.pathname).toBe("/917982523582");
+    expect(url.pathname).toBe("/919876543210");
     expect(url.searchParams.get("text")).toBe(message);
     expect(message).toContain("Hello Apon, I'd like to order.");
     expect(message).not.toContain("Cott");
