@@ -1,0 +1,42 @@
+<footer class="site-footer">
+  <a class="footer-wordmark" href="{{ routes.root_url }}">
+    {{ settings.brand_name | escape }}<span class="wordmark-period">.</span>
+  </a>
+
+  <p>{{ section.settings.note | escape }}</p>
+
+  {%- if section.settings.menu != blank -%}
+    {%- assign footer_menu = linklists[section.settings.menu] -%}
+    {%- if footer_menu.links.size > 0 -%}
+      <ul class="site-footer__links">
+        {%- for link in footer_menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  {%- endif -%}
+
+  {% render 'social-icons' %}
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "div",
+  "class": "footer-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note",
+      "default": "A design tribute to Shantipur, Nadia."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer menu",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

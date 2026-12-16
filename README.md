@@ -1,4 +1,4 @@
-# Cott
+# Apon (আপন)
 
 Phase 1 storefront MVP for a single-seller saree store. The app is static: no database, accounts, payment collection or server functions. Customers build a bag, enter fulfilment details and choose whether to send a prefilled WhatsApp message. An order is not placed until the customer presses Send in WhatsApp.
 
@@ -35,7 +35,19 @@ This project is configured for a direct Pages upload. Authenticate Wrangler with
 npm run deploy:pages
 ```
 
-The script builds the app and deploys `dist/` to the `cott-prototype` Pages project on the `main` production branch. The first deployment creates the project if it does not exist. Change the project name or branch in `package.json` if needed. The Pages URL is public to anyone who has it.
+The script builds the app and deploys `dist/` to the `apon-prototype` Pages project on the `main` production branch. The first deployment creates the project if it does not exist. Change the project name or branch in `package.json` if needed. The Pages URL is public to anyone who has it.
+
+## GitHub Pages
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds with `VITE_BASE=/apon/` and publishes `dist/` to GitHub Pages at <https://swappy-ops.github.io/apon/>. The workflow copies `dist/index.html` to `dist/404.html` so deep links such as `/apon/saree/c01` still load the app.
+
+The seller number is compiled into the client, so it is a public contact value rather than a secret. The workflow falls back to the placeholder `919999999999` until the owner adds the repository secret `VITE_SELLER_WHATSAPP` (Settings → Secrets and variables → Actions) with the verified number; the next run picks it up. Never commit `.env`.
+
+To build the same sub-path output locally:
+
+```powershell
+$env:VITE_BASE="/apon/"; $env:VITE_SELLER_WHATSAPP="919999999999"; npm run build
+```
 
 ## Phase 1 boundaries
 
@@ -43,8 +55,13 @@ The script builds the app and deploys `dist/` to the `cott-prototype` Pages proj
 - Prices are calculated as source price × 1.01 and rounded to integer paise.
 - Shipping, availability and payment are confirmed on WhatsApp; no payment is collected here.
 - The bag is stored in `localStorage`; checkout details and the order preview are stored in `sessionStorage`.
-- Product imagery uses distinct, colour-matched Pexels stock photos as illustrative styling, not photographs of the listed sarees. The storefront labels them as illustrative; sources and creators are recorded in [`public/images/SOURCES.md`](public/images/SOURCES.md). Replace them with actual product photos only when the owner has permission to use those photos and has confirmed that they accurately represent the items.
+- Product imagery uses distinct, colour-matched Pexels stock photos as illustrative styling, not photographs of the listed sarees. The storefront labels them as illustrative; sources and creators are recorded in [`public/images/SOURCES.md`](public/images/SOURCES.md). Each photo ships as 600/900/1200-wide WebP variants used through `srcset`/`sizes`; the untouched Pexels originals live in `docs/originals/` and are not part of the build. Replace the imagery with actual product photos only when the owner has permission to use those photos and has confirmed that they accurately represent the items.
 - Missing policy details are described on the site as “Confirmed on WhatsApp before payment.”
+
+## Catalogue exports
+
+- `catalogue.html` at the repo root is a standalone, self-contained catalogue of all ten SKUs with search, a group filter and a print layout. It opens directly from disk (images resolve through `public/images/...`) and is copied to `dist/catalogue.html` at build time, so it is also served at `/catalogue.html`.
+- `catalogue.csv` uses Shopify's product-import columns and is generated from `src/data/products.json` with `node scripts/build-catalogue-csv.mjs`. Rows are drafts (`Published = FALSE`, `Status = draft`) and `Image Src` holds a site-relative path; replace it with a public URL before importing images.
 
 ## Before going live
 
@@ -64,7 +81,7 @@ This MVP does not include a payment gateway, backend, or shipping-carrier integr
 
 ## Shantipur visual layer
 
-- The palette is explicitly a visual interpretation “inspired by Shantipur weaving.” The ten Cott products are not represented as Shantipuri, handloom or GI-certified products.
+- The palette is explicitly a visual interpretation “inspired by Shantipur weaving.” The ten Apon products are not represented as Shantipuri, handloom or GI-certified products.
 - The home page keeps the collection and a brief palette note; it does not include a map, map API, or interactive regional guide.
 - The woven-border pattern and navigation icons are original project artwork. Bengali type uses [Noto Serif Bengali from Google Fonts](https://fonts.google.com/specimen/Noto+Serif+Bengali).
 - The landing-page footer reads “A design tribute to Shantipur, Nadia.”

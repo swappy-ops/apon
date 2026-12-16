@@ -9,4 +9,14 @@ coverage/
 /.openchamber/
 /.playwright-mcp/
 /artifacts/
-/cott-final.zip
+
+# tokenade — per-project cache / scaffold flag / dedup refs
+.tokenade/
+
+# tokenade — legacy per-project embedding model cache (now global)
+.fastembed_cache/
+
+# agent tooling, not site source
+/.agents/
+/.opencode/
+/skills-lock.json

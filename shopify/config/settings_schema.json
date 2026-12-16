@@ -1,0 +1,196 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Apon",
+    "theme_version": "1.0.0",
+    "theme_author": "Apon",
+    "theme_documentation_url": "https://shopify.dev/docs/themes",
+    "theme_support_url": "https://shopify.dev/docs/themes"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Wordmark",
+        "default": "Apon"
+      },
+      {
+        "type": "text",
+        "id": "brand_bengali",
+        "label": "Bengali wordmark",
+        "info": "Shown beside the wordmark. Leave blank to hide.",
+        "default": "আপন"
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Tagline",
+        "default": "A saree collection, ready to explore."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 × 32 px PNG."
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Surfaces and text"
+      },
+      {
+        "type": "color",
+        "id": "color_ivory",
+        "label": "Ivory surface",
+        "default": "#FAF7F2"
+      },
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Paper surface",
+        "default": "#F3EEE6"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink text",
+        "default": "#1F1B18"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#716A63"
+      },
+      {
+        "type": "color",
+        "id": "color_line",
+        "label": "Hairline border",
+        "default": "#D9D0C4"
+      },
+      {
+        "type": "header",
+        "content": "Accents"
+      },
+      {
+        "type": "color",
+        "id": "color_indigo",
+        "label": "Indigo structure",
+        "default": "#1B2350"
+      },
+      {
+        "type": "color",
+        "id": "color_sindoor",
+        "label": "Sindoor primary action",
+        "default": "#A8232F"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Gold decoration",
+        "info": "Decoration only. Never use gold for small text or essential icons on pale surfaces.",
+        "default": "#B08D57"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1420
+      },
+      {
+        "type": "range",
+        "id": "products_per_row",
+        "label": "Products per row on desktop",
+        "min": 2,
+        "max": 4,
+        "step": 1,
+        "default": 4
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart behaviour",
+        "options": [
+          { "value": "drawer", "label": "Open a cart drawer" },
+          { "value": "page", "label": "Go to the cart page" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_note",
+        "label": "Show the cart note field",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_demo_note",
+        "label": "Show the demo-amount note under prices",
+        "info": "Keep this on while the catalogue holds prototype items with demo amounts.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Prototype",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "prototype_mode",
+        "label": "Prototype mode",
+        "info": "Disables add-to-cart and checkout so the theme can be deployed before prices and inventory are verified. Turn this off only when the catalogue is real.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "YouTube"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "X (Twitter)"
+      }
+    ]
+  }
+]

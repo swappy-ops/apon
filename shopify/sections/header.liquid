@@ -1,0 +1,122 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign cart_is_drawer = false
+  if settings.cart_type == 'drawer'
+    assign cart_is_drawer = true
+  endif
+-%}
+
+<header class="site-header">
+  <a class="wordmark" href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | escape }} home">
+    {{ settings.brand_name | escape }}<span class="wordmark-period">.</span>
+    {%- if settings.brand_bengali != blank -%}
+      <span class="wordmark-bn" lang="bn">{{ settings.brand_bengali }}</span>
+    {%- endif -%}
+  </a>
+
+  <nav class="main-nav" aria-label="{{ 'general.main_navigation' | t }}">
+    {%- if menu != blank and menu.links.size > 0 -%}
+      {%- for link in menu.links -%}
+        <a
+          href="{{ link.url }}"
+          class="{% if link.active %}active{% endif %}"
+          {% if link.active %}aria-current="page"{% endif %}
+        >
+          {%- case forloop.index -%}
+            {%- when 1 -%}{% render 'icon', name: 'loom', class: 'nav-icon' %}
+            {%- when 2 -%}{% render 'icon', name: 'spindle', class: 'nav-icon' %}
+            {%- else -%}{% render 'icon', name: 'star', class: 'nav-icon' %}
+          {%- endcase -%}
+          <span class="nav-label">{{ link.title }}</span>
+        </a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}">
+        {% render 'icon', name: 'loom', class: 'nav-icon' %}
+        <span class="nav-label">{{ 'general.sarees' | t }}</span>
+      </a>
+      <a href="{{ routes.collections_url }}">
+        {% render 'icon', name: 'spindle', class: 'nav-icon' %}
+        <span class="nav-label">{{ 'general.collections' | t }}</span>
+      </a>
+    {%- endif -%}
+
+    <details class="header-disclosure header-search">
+      <summary aria-label="{{ 'general.search' | t }}">
+        {% render 'icon', name: 'search', class: 'nav-icon' %}
+        <span class="nav-label">{{ 'general.search' | t }}</span>
+      </summary>
+      <div class="header-search-panel">
+        <div class="predictive-search">
+          <form action="{{ routes.search_url }}" method="get" role="search">
+            <label class="sr-only" for="HeaderSearchInput">{{ 'general.search' | t }}</label>
+            <input
+              id="HeaderSearchInput"
+              class="search-form__input"
+              type="search"
+              name="q"
+              placeholder="{{ 'general.search_placeholder' | t }}"
+              autocomplete="off"
+              data-predictive-input
+            >
+            <button class="button button-primary" type="submit">{{ 'general.search' | t }}</button>
+          </form>
+          <ul class="predictive-search__results" data-predictive-results hidden></ul>
+          <p class="predictive-search__empty" data-predictive-empty hidden>{{ 'general.search_no_results' | t }}</p>
+        </div>
+      </div>
+    </details>
+
+    {%- comment -%}
+      Always a link, so the cart page is reachable without JavaScript. When the
+      cart drawer is enabled, theme.js intercepts the click and opens the drawer.
+    {%- endcomment -%}
+    <a
+      class="bag-link"
+      href="{{ routes.cart_url }}"
+      data-cart-link
+      {% if cart_is_drawer %}data-cart-drawer-open{% endif %}
+      aria-label="{% if cart.item_count > 0 %}{{ 'general.bag_items' | t: count: cart.item_count }}{% else %}{{ 'general.bag_empty' | t }}{% endif %}"
+    >
+      {% render 'icon', name: 'shuttle', class: 'nav-icon' %}
+      <span class="nav-label">{{ 'general.bag' | t }}</span>
+      <span class="bag-count" data-cart-count>{{ cart.item_count }}</span>
+    </a>
+
+    <details class="header-disclosure header-menu-toggle">
+      <summary aria-label="{{ 'general.menu' | t }}">
+        {% render 'icon', name: 'menu', class: 'nav-icon' %}
+      </summary>
+      <div class="mobile-nav-panel">
+        <ul>
+          {%- if menu != blank and menu.links.size > 0 -%}
+            {%- for link in menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><a href="{{ routes.all_products_collection_url }}">{{ 'general.sarees' | t }}</a></li>
+            <li><a href="{{ routes.collections_url }}">{{ 'general.collections' | t }}</a></li>
+          {%- endif -%}
+          <li><a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a></li>
+          <li><a href="{{ routes.cart_url }}">{{ 'general.bag' | t }}</a></li>
+        </ul>
+      </div>
+    </details>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "div",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

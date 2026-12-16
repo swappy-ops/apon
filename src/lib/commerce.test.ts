@@ -5,21 +5,31 @@ import { formatRupees, subtotalPaise } from "./money";
 import { buildOrderMessage, buildWhatsAppUrl, createOrderDraft, createOrderReference } from "./order";
 import { validateMobile, validatePin, type CheckoutDetails } from "./validate";
 
-describe("Cott catalogue prices", () => {
-  it("keeps all ten listed prices as integer paise", () => {
+describe("Apon catalogue prices", () => {
+  it("keeps the ten demo amounts as integer paise", () => {
     expect(catalogue.map((product) => product.pricePaise)).toEqual([
-      70599, 80699, 80699, 75649, 60499, 60499, 90799, 70599, 201899, 90799,
+      70599, 80699, 80699, 75649, 60499, 60499, 90799, 70599, 75649, 90799,
     ]);
     expect(catalogue).toHaveLength(10);
     expect(catalogue.every((product) => Number.isSafeInteger(product.pricePaise))).toBe(true);
-    expect([69900, 79900, 79900, 74900, 59900, 59900, 89900, 69900, 199900, 89900].map(priceWithMarkup))
+    expect([69900, 79900, 79900, 74900, 59900, 59900, 89900, 69900, 74900, 89900].map(priceWithMarkup))
       .toEqual(catalogue.map((product) => product.pricePaise));
+  });
+
+  it("groups five Everyday and five Festive prototype concepts with sourced stories", () => {
+    expect(catalogue.filter((product) => product.group === "Everyday")).toHaveLength(5);
+    expect(catalogue.filter((product) => product.group === "Festive")).toHaveLength(5);
+    expect(catalogue.every((product) => product.prototype)).toBe(true);
+    expect(catalogue.every((product) => product.story.length > 0 && product.artNote.length > 0)).toBe(true);
+    expect(catalogue.every((product) => product.storySourceUrl.startsWith("https://"))).toBe(true);
+    expect(catalogue.every((product) => product.image !== undefined)).toBe(true);
+    expect(catalogue.every((product) => (product.imageAlt ?? "").length > 0)).toBe(true);
   });
 
   it("calculates subtotals in paise and formats rupees", () => {
     const products = [
       { pricePaise: catalogue[0].pricePaise, qty: 2 },
-      { pricePaise: catalogue[9].pricePaise, qty: 1 },
+      { pricePaise: catalogue[6].pricePaise, qty: 1 },
     ];
     expect(subtotalPaise(products)).toBe(231997);
     expect(formatRupees(231997)).toBe("₹2,319.97");
@@ -65,8 +75,8 @@ describe("order reference and WhatsApp message", () => {
 
   it("creates the dated reference format with safe random characters", () => {
     const reference = createOrderReference(new Date(2026, 11, 3), new Uint8Array([0, 1, 2, 3]));
-    expect(reference).toMatch(/^COTT-261203-[A-HJ-NP-Z2-9]{4}$/);
-    expect(reference).toBe("COTT-261203-ABCD");
+    expect(reference).toMatch(/^APON-261203-[A-HJ-NP-Z2-9]{4}$/);
+    expect(reference).toBe("APON-261203-ABCD");
     expect(reference.slice(-4)).not.toMatch(/[01IO]/);
   });
 
@@ -91,6 +101,8 @@ describe("order reference and WhatsApp message", () => {
     expect(url.hostname).toBe("wa.me");
     expect(url.pathname).toBe("/917982523582");
     expect(url.searchParams.get("text")).toBe(message);
+    expect(message).toContain("Hello Apon, I'd like to order.");
+    expect(message).not.toContain("Cott");
     expect(message).toContain("12 & 4 # Road\nWing ₹");
     expect(message).toContain("1 x ₹705.99 = ₹705.99");
   });

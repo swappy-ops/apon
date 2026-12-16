@@ -1,0 +1,125 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "page": "Page",
+    "home": "Home",
+    "main_navigation": "Main navigation",
+    "sarees": "Sarees",
+    "collections": "Collections",
+    "search": "Search",
+    "search_placeholder": "Search the collection",
+    "search_no_results": "No matches yet.",
+    "bag": "Bag",
+    "bag_items": "Bag, {{ count }} items",
+    "bag_empty": "Bag, empty",
+    "menu": "Menu",
+    "breadcrumb": "Breadcrumb",
+    "browse_collection": "Browse the collection",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "sections": {
+    "announcement": "Announcement",
+    "image_pending": "Image pending"
+  },
+  "products": {
+    "price_from": "From {{ price }}",
+    "demo_amount": "Demo amount, not a sale price",
+    "illustrative_styling": "Illustrative styling",
+    "illustrative_styling_badge": "Illustrative styling · prototype",
+    "illustrative_styling_pending": "Illustrative styling pending",
+    "illustrative_styling_alt": "Illustrative stock styling for {{ name }} in {{ colour }}. A stock photo used as styling, not a photograph of the listed saree.",
+    "illustrative_styling_pending_alt": "Illustrative styling pending for {{ name }}. Colour reference: {{ colour }}.",
+    "illustrative_styling_caption": "Apon · {{ colour }}",
+    "view_product": "View {{ name }}",
+    "colour_reference": "Colour reference: {{ colour }}",
+    "colour_reference_label": "Colour reference",
+    "group_label": "Group",
+    "group_note": "storefront grouping, not a historic category",
+    "artwork_label": "Artwork",
+    "artwork_value": "Illustrative stock styling — not a photograph of the listed saree",
+    "story_trigger": "The story behind {{ name }}",
+    "quantity": "Quantity",
+    "quantity_decrease": "Decrease quantity",
+    "quantity_increase": "Increase quantity",
+    "add_to_bag": "Add to bag",
+    "sold_out": "Sold out",
+    "unit_price_separator": "per"
+  },
+  "prototype": {
+    "badge": "Prototype",
+    "checkout_disabled": "Checkout disabled",
+    "product_note": "Checkout is disabled. The amount shown is a demo value and inventory is not verified, so this store cannot take payment yet.",
+    "cart_note": "Prototype — checkout is disabled. This bag cannot be paid for until prices and inventory are verified."
+  },
+  "collections": {
+    "product_count": {
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
+    },
+    "collection_count": {
+      "one": "{{ count }} collection",
+      "other": "{{ count }} collections"
+    },
+    "empty": "Nothing here yet.",
+    "view_all": "View all",
+    "filters": "Filters",
+    "sort_by": "Sort by",
+    "apply_filters": "Apply filters",
+    "clear_all": "Clear all",
+    "active_filters": "Active filters",
+    "remove_filter": "Remove filter",
+    "price_from": "From",
+    "price_to": "To",
+    "none_selected": "No collections selected yet."
+  },
+  "cart": {
+    "kicker": "Your selection",
+    "title": "Your bag",
+    "empty": "Your bag is waiting for something lovely.",
+    "items": "Bag items",
+    "remove": "Remove",
+    "summary": "Summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "shipping_note": "Calculated at checkout",
+    "note_label": "Order note",
+    "note_placeholder": "Anything we should know?",
+    "taxes_note": "Taxes and shipping are calculated at checkout.",
+    "checkout": "Checkout",
+    "update": "Update bag",
+    "continue": "Continue browsing",
+    "close": "Close bag",
+    "view_bag": "View bag"
+  },
+  "search": {
+    "kicker": "Search",
+    "title": "Search the collection",
+    "results_for": "Results for “{{ terms }}”",
+    "result_count": {
+      "one": "{{ count }} result",
+      "other": "{{ count }} results"
+    },
+    "no_results": "No matches. Try a shorter word."
+  },
+  "newsletter": {
+    "email": "Email address",
+    "email_placeholder": "you@example.com",
+    "submit": "Subscribe",
+    "success": "Thank you — you are on the list."
+  },
+  "password": {
+    "label": "Store password",
+    "submit": "Enter",
+    "owner": "Are you the store owner? Log in here."
+  },
+  "not_found": {
+    "kicker": "Not found",
+    "title": "This page isn’t in the collection.",
+    "text": "The link may be old, or the page may have moved.",
+    "home": "Return to the collection"
+  }
+}

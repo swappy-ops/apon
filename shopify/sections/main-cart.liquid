@@ -1,0 +1,126 @@
+<div class="page-main">
+  <div class="page-title">
+    <p class="intro-kicker">{{ 'cart.kicker' | t }}</p>
+    <h1>{{ 'cart.title' | t }}</h1>
+  </div>
+
+  {%- if cart.item_count == 0 -%}
+    <section class="empty-state">
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="button button-primary" href="{{ routes.all_products_collection_url }}">
+        {{ 'general.browse_collection' | t }}
+      </a>
+    </section>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="bag-layout" data-cart-form>
+      <section class="bag-items" aria-label="{{ 'cart.items' | t }}">
+        {%- for item in cart.items -%}
+          <article class="bag-item">
+            <a class="bag-item-image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {% render 'product-art', product: item.product, image: item.image, sizes: '112px', note: false %}
+            </a>
+
+            <div class="bag-item-copy">
+              <a class="bag-item-title" href="{{ item.url }}">{{ item.product.title }}</a>
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="bag-item-variant">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              <p>{{ item.original_price | money }}</p>
+
+              <div class="qty-stepper">
+                <button type="button" data-qty-step="down" aria-label="{{ 'products.quantity_decrease' | t }}">&minus;</button>
+                <label class="sr-only" for="CartQty-{{ forloop.index }}">{{ 'products.quantity' | t }}</label>
+                <input
+                  id="CartQty-{{ forloop.index }}"
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  inputmode="numeric"
+                  data-cart-qty="{{ forloop.index }}"
+                >
+                <button type="button" data-qty-step="up" aria-label="{{ 'products.quantity_increase' | t }}">+</button>
+              </div>
+            </div>
+
+            <div class="bag-item-end">
+              <strong>{{ item.final_line_price | money }}</strong>
+              <button
+                class="remove-button"
+                type="submit"
+                form="CartRemove-{{ forloop.index }}"
+                data-cart-remove="{{ forloop.index }}"
+              >
+                {{ 'cart.remove' | t }}
+              </button>
+            </div>
+          </article>
+        {%- endfor -%}
+      </section>
+
+      <aside class="summary" aria-labelledby="CartSummaryTitle">
+        <h2 id="CartSummaryTitle">{{ 'cart.summary' | t }}</h2>
+
+        <div class="summary-row">
+          <span>{{ 'cart.subtotal' | t }}</span>
+          <strong>{{ cart.total_price | money }}</strong>
+        </div>
+        <div class="summary-row summary-shipping">
+          <span>{{ 'cart.shipping' | t }}</span>
+          <span>{{ 'cart.shipping_note' | t }}</span>
+        </div>
+
+        {%- if settings.show_cart_note -%}
+          <div class="cart-note">
+            <label for="CartNote">{{ 'cart.note_label' | t }}</label>
+            <textarea id="CartNote" name="note" placeholder="{{ 'cart.note_placeholder' | t }}">{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+
+        <p class="summary-note">{{ 'cart.taxes_note' | t }}</p>
+
+        <div class="cart-actions">
+          {%- if settings.prototype_mode -%}
+            <button class="button button-primary summary-action" type="button" disabled>
+              {{ 'prototype.checkout_disabled' | t }}
+            </button>
+          {%- else -%}
+            <button class="button button-primary summary-action" type="submit" name="checkout">
+              {{ 'cart.checkout' | t }}
+            </button>
+          {%- endif -%}
+          <button class="button button-secondary" type="submit" name="update">
+            {{ 'cart.update' | t }}
+          </button>
+        </div>
+
+        {%- if settings.prototype_mode -%}
+          <p class="prototype-note" role="note">{{ 'prototype.cart_note' | t }}</p>
+        {%- endif -%}
+
+        <a class="back-link" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+      </aside>
+    </form>
+
+    {%- comment -%}
+      One POST form per line so Remove works without JavaScript. The button in
+      the item above submits it through its form attribute, which keeps the
+      markup valid inside the main cart form.
+    {%- endcomment -%}
+    {%- for item in cart.items -%}
+      <form id="CartRemove-{{ forloop.index }}" action="{{ routes.cart_change_url }}" method="post" hidden>
+        <input type="hidden" name="line" value="{{ forloop.index }}">
+        <input type="hidden" name="quantity" value="0">
+      </form>
+    {%- endfor -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "class": "main-cart-section",
+  "settings": []
+}
+{% endschema %}

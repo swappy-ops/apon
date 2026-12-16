@@ -1,21 +1,37 @@
 import productData from "../src/data/products.json";
 
+export type MerchandisingGroup = "Everyday" | "Festive";
+
 interface ProductSource {
   id: string;
   name: string;
+  group: MerchandisingGroup;
+  story: string;
+  artNote: string;
+  storySourceLabel: string;
+  storySourceUrl: string;
+  prototype: boolean;
   sourcePricePaise: number;
   colour: string;
   swatch: string;
   image?: string;
+  imageAlt?: string;
 }
 
 export interface Product {
   id: string;
   name: string;
+  group: MerchandisingGroup;
+  story: string;
+  artNote: string;
+  storySourceLabel: string;
+  storySourceUrl: string;
+  prototype: boolean;
   pricePaise: number;
   colour: string;
   swatch: string;
   image?: string;
+  imageAlt?: string;
 }
 
 export function priceWithMarkup(sourcePricePaise: number): number {

@@ -11,7 +11,7 @@ export function Bag() {
   const products = getCartProducts(cart);
 
   return (
-    <main className="page-main">
+    <main className="page-main" id="main-content" tabIndex={-1}>
       <div className="page-title">
         <p className="intro-kicker">Your selection</p>
         <h1>Your bag</h1>
@@ -26,13 +26,13 @@ export function Bag() {
           <section aria-label="Bag items" className="bag-items">
             {products.map(({ product, qty }) => (
               <article className="bag-item" key={product.id}>
-                <Link className="bag-item-image" to={`/saree/${product.id}`}>
-                  <ProductArt product={product} />
+                <Link aria-label={`View ${product.name}`} className="bag-item-image" to={`/saree/${product.id}`}>
+                  <ProductArt compact product={product} />
                 </Link>
                 <div className="bag-item-copy">
                   <Link className="bag-item-title" to={`/saree/${product.id}`}>{product.name}</Link>
                   <p>{formatRupees(product.pricePaise)}</p>
-                  <QtyStepper id={product.id} quantity={qty} onChange={(value) => setQuantity(product.id, value)} />
+                  <QtyStepper name={product.name} quantity={qty} onChange={(value) => setQuantity(product.id, value)} />
                 </div>
                 <div className="bag-item-end">
                   <strong>{formatRupees(product.pricePaise * qty)}</strong>

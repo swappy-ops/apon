@@ -1,0 +1,110 @@
+<div id="CartDrawer" class="cart-drawer" hidden>
+  <button class="cart-drawer__overlay" type="button" data-cart-drawer-overlay aria-label="{{ 'cart.close' | t }}"></button>
+
+  <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle">
+    <div class="cart-drawer__header">
+      <h2 id="CartDrawerTitle">{{ 'cart.title' | t }}</h2>
+      <button class="cart-drawer__close" type="button" data-cart-drawer-close aria-label="{{ 'cart.close' | t }}">
+        {% render 'icon', name: 'close', class: 'nav-icon' %}
+      </button>
+    </div>
+
+    <div class="cart-drawer__body">
+      {%- if cart.item_count == 0 -%}
+        <div class="cart-drawer__empty">
+          <p>{{ 'cart.empty' | t }}</p>
+          <a class="button button-primary" href="{{ routes.all_products_collection_url }}">
+            {{ 'general.browse_collection' | t }}
+          </a>
+        </div>
+      {%- else -%}
+        {%- for item in cart.items -%}
+          <article class="bag-item">
+            <a class="bag-item-image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {% render 'product-art', product: item.product, image: item.image, sizes: '78px', note: false %}
+            </a>
+
+            <div class="bag-item-copy">
+              <a class="bag-item-title" href="{{ item.url }}">{{ item.product.title }}</a>
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="bag-item-variant">{{ item.variant.title }}</p>
+              {%- endunless -%}
+              <p>{{ item.original_price | money }}</p>
+
+              <div class="qty-stepper">
+                <button type="button" data-qty-step="down" aria-label="{{ 'products.quantity_decrease' | t }}">&minus;</button>
+                <label class="sr-only" for="DrawerQty-{{ forloop.index }}">{{ 'products.quantity' | t }}</label>
+                <input
+                  id="DrawerQty-{{ forloop.index }}"
+                  type="number"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  inputmode="numeric"
+                  data-cart-qty="{{ forloop.index }}"
+                >
+                <button type="button" data-qty-step="up" aria-label="{{ 'products.quantity_increase' | t }}">+</button>
+              </div>
+            </div>
+
+            <div class="bag-item-end">
+              <strong>{{ item.final_line_price | money }}</strong>
+              <button
+                class="remove-button"
+                type="submit"
+                form="DrawerRemove-{{ forloop.index }}"
+                data-cart-remove="{{ forloop.index }}"
+              >
+                {{ 'cart.remove' | t }}
+              </button>
+            </div>
+          </article>
+        {%- endfor -%}
+
+        {%- comment -%}
+          Remove works as a plain POST form. The drawer itself is a JavaScript
+          enhancement; without JavaScript the header bag link opens the cart page.
+        {%- endcomment -%}
+        {%- for item in cart.items -%}
+          <form id="DrawerRemove-{{ forloop.index }}" action="{{ routes.cart_change_url }}" method="post" hidden>
+            <input type="hidden" name="line" value="{{ forloop.index }}">
+            <input type="hidden" name="quantity" value="0">
+          </form>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="cart-drawer__footer">
+        <p class="cart-drawer__subtotal">
+          <span>{{ 'cart.subtotal' | t }}</span>
+          <strong>{{ cart.total_price | money }}</strong>
+        </p>
+        <p class="cart-drawer__note">{{ 'cart.taxes_note' | t }}</p>
+        <div class="cart-drawer__actions">
+          <a class="button button-primary" href="{{ routes.cart_url }}">{{ 'cart.view_bag' | t }}</a>
+          {%- if settings.prototype_mode -%}
+            <p class="prototype-note" role="note">{{ 'prototype.cart_note' | t }}</p>
+            <button class="button button-secondary" type="button" disabled>
+              {{ 'prototype.checkout_disabled' | t }}
+            </button>
+          {%- else -%}
+            <form action="{{ routes.cart_url }}" method="post">
+              <button class="button button-secondary cart-drawer__checkout" type="submit" name="checkout">
+                {{ 'cart.checkout' | t }}
+              </button>
+            </form>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "tag": "section",
+  "class": "cart-drawer-section",
+  "settings": []
+}
+{% endschema %}

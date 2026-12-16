@@ -15,6 +15,9 @@ export default defineConfig(({ command, mode }) => {
   }
 
   return {
+    // GitHub Pages serves the site from /apon/, so the deploy workflow sets
+    // VITE_BASE=/apon/. Local dev and root-hosted deploys keep "/".
+    base: process.env.VITE_BASE ?? env.VITE_BASE ?? "/",
     plugins: [react()],
     define: {
       __SELLER_WHATSAPP__: JSON.stringify(sellerNumber),

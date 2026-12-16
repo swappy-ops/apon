@@ -1,0 +1,102 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "kicker": "Palette inspired by Shantipur weaving",
+        "heading": "APON",
+        "subtitle": "A saree collection, ready to explore.",
+        "context": "A colour story inspired by Shantipur weaving, separate from claims about the products in this collection.",
+        "bengali": "আপন",
+        "button_label": "Browse the collection",
+        "show_star_field": true,
+        "show_medallion": true,
+        "show_woven_border": true
+      }
+    },
+    "featured-everyday": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "everyday",
+        "kicker": "The Apon collection",
+        "heading": "Sarees, considered",
+        "note": "Prototype concepts with illustrative Pexels stock styling and demo amounts — not verified stock or photographs of listed sarees. Everyday and Festive are storefront groupings for browsing — not historic textile categories.",
+        "products_to_show": 8,
+        "show_count": true,
+        "show_view_all": true,
+        "indigo_rule": true
+      }
+    },
+    "featured-festive": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "festive",
+        "kicker": "Festive",
+        "heading": "Border-and-body concepts",
+        "note": "Grouped for festive browsing. The grouping is merchandising, not a historic occasion claim.",
+        "products_to_show": 8,
+        "show_count": true,
+        "show_view_all": true,
+        "indigo_rule": false
+      }
+    },
+    "palette-note": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "left",
+        "kicker": "The palette",
+        "heading": "A colour story, not a claim",
+        "text": "<p>The palette is a visual interpretation inspired by Shantipur weaving. The Apon concepts are not represented as Shantipuri, handloom or GI-certified products.</p><p>Ivory and paper surfaces, ink text, indigo structure, sindoor for actions, and a restrained gold used only as decoration.</p>"
+      }
+    },
+    "how-it-works": {
+      "type": "multicolumn",
+      "blocks": {
+        "concept": {
+          "type": "column",
+          "settings": {
+            "icon": "loom",
+            "heading": "Concept items",
+            "text": "Every item is a prototype concept with illustrative Pexels stock styling, not verified stock."
+          }
+        },
+        "demo": {
+          "type": "column",
+          "settings": {
+            "icon": "shuttle",
+            "heading": "Demo amounts",
+            "text": "Prices reuse existing amounts as clearly labelled demo values, not sale prices."
+          }
+        },
+        "stories": {
+          "type": "column",
+          "settings": {
+            "icon": "spindle",
+            "heading": "Sourced stories",
+            "text": "Each name's meaning and history is attributed to a published source."
+          }
+        }
+      },
+      "block_order": ["concept", "demo", "stories"],
+      "settings": {
+        "kicker": "How this store works",
+        "heading": "Before you order"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Notes from the loom",
+        "text": "Occasional notes on new concepts and the stories behind them. No more than one message a month."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured-everyday",
+    "featured-festive",
+    "palette-note",
+    "how-it-works",
+    "newsletter"
+  ]
+}

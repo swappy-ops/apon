@@ -1,6 +1,6 @@
 export function Policies() {
   return (
-    <main className="page-main policies-page">
+    <main className="page-main policies-page" id="main-content" tabIndex={-1}>
       <div className="page-title">
         <p className="intro-kicker">The details</p>
         <h1>Policies & contact</h1>

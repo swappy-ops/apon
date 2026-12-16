@@ -1,0 +1,37 @@
+{%- comment -%}
+  Responsive image with srcset and sizes.
+  Params: image, sizes, widths, class, loading, alt, fetchpriority
+{%- endcomment -%}
+{%- liquid
+  assign image_sizes = sizes | default: '(min-width: 900px) 25vw, 50vw'
+  assign image_widths = widths | default: '200,300,400,500,600,800,1000,1200,1600'
+  assign image_loading = loading | default: 'lazy'
+  assign image_class = class | default: ''
+  assign image_alt = alt | default: image.alt
+-%}
+{%- if image != blank -%}
+  {%- if fetchpriority != blank -%}
+    {{
+      image
+      | image_url: width: 1600
+      | image_tag:
+        widths: image_widths,
+        sizes: image_sizes,
+        loading: image_loading,
+        class: image_class,
+        alt: image_alt,
+        fetchpriority: fetchpriority
+    }}
+  {%- else -%}
+    {{
+      image
+      | image_url: width: 1600
+      | image_tag:
+        widths: image_widths,
+        sizes: image_sizes,
+        loading: image_loading,
+        class: image_class,
+        alt: image_alt
+    }}
+  {%- endif -%}
+{%- endif -%}

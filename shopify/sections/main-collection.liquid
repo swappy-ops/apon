@@ -1,0 +1,138 @@
+{%- liquid
+  assign show_facets = false
+  if section.settings.enable_filtering and collection.filters.size > 0
+    assign show_facets = true
+  endif
+-%}
+
+<div class="collection-page">
+  <div class="collection-hero">
+    {%- if section.settings.kicker != blank -%}
+      <p class="intro-kicker">{{ section.settings.kicker | escape }}</p>
+    {%- endif -%}
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="collection-hero__description rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="collection-toolbar">
+    <p class="collection-toolbar__count">
+      {{ 'collections.product_count' | t: count: collection.products_count }}
+    </p>
+
+    <div class="collection-toolbar__actions">
+      {%- if show_facets -%}
+        <button
+          class="button button-secondary facets__toggle"
+          type="button"
+          data-facets-toggle
+          aria-expanded="false"
+          aria-controls="FacetSidebar"
+        >
+          {% render 'icon', name: 'filter', class: 'nav-icon' %}
+          {{ 'collections.filters' | t }}
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.enable_sorting and collection.sort_options.size > 0 -%}
+        <form class="sort-select" method="get" action="{{ collection.url }}" data-sort-form>
+          <label for="SortBy">{{ 'collections.sort_by' | t }}</label>
+          <select id="SortBy" name="sort_by" data-sort-select>
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                {{ option.name }}
+              </option>
+            {%- endfor -%}
+          </select>
+          {%- for filter in collection.filters -%}
+            {%- for value in filter.active_values -%}
+              <input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">
+            {%- endfor -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value -%}
+                <input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value }}">
+              {%- endif -%}
+              {%- if filter.max_value.value -%}
+                <input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value }}">
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <noscript>
+            <button class="button button-secondary" type="submit">{{ 'collections.sort_by' | t }}</button>
+          </noscript>
+        </form>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    {%- if show_facets -%}
+      <div class="facets">
+        {% render 'facets', results: collection, enable_filtering: section.settings.enable_filtering %}
+        <div class="facets__results">
+    {%- else -%}
+      <div class="facets__results">
+    {%- endif -%}
+
+        {%- if collection.products.size > 0 -%}
+          <ul class="product-grid">
+            {%- for product in collection.products -%}
+              <li>
+                {% render 'product-card', product: product, heading_level: 2 %}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- else -%}
+          <div class="facets__empty">
+            <p>{{ 'collections.empty' | t }}</p>
+            <a class="button button-primary" href="{{ collection.url }}">{{ 'collections.clear_all' | t }}</a>
+          </div>
+        {%- endif -%}
+
+    {%- if show_facets -%}
+        </div>
+      </div>
+    {%- else -%}
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "class": "main-collection-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "The Apon collection"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

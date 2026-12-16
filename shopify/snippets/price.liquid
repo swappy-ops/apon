@@ -1,0 +1,37 @@
+{%- comment -%}
+  Price block. Params: product, variant, show_demo_note
+  Uses Shopify money filters so the store currency is respected.
+{%- endcomment -%}
+{%- liquid
+  assign price_variant = variant | default: product.selected_or_first_available_variant
+  assign price_target = price_variant | default: product
+  assign price_min_money = product.price_min | money
+  assign show_note = show_demo_note
+  if show_note == nil
+    assign show_note = settings.show_demo_note
+  endif
+-%}
+<div class="price{% if class %} {{ class }}{% endif %}">
+  {%- if product.price_varies and variant == blank -%}
+    <span class="price__current">{{ 'products.price_from' | t: price: price_min_money }}</span>
+  {%- else -%}
+    <span class="price__current">{{ price_target.price | money }}</span>
+  {%- endif -%}
+  {%- if price_target.compare_at_price > price_target.price -%}
+    <s class="price__compare">{{ price_target.compare_at_price | money }}</s>
+  {%- endif -%}
+  {%- if price_target.unit_price_measurement -%}
+    <span class="price__unit">
+      {{ price_target.unit_price | money }}
+      <span aria-hidden="true">/</span>
+      <span class="sr-only">{{ 'products.unit_price_separator' | t }}</span>
+      {%- if price_target.unit_price_measurement.reference_value != 1 -%}
+        {{ price_target.unit_price_measurement.reference_value }}
+      {%- endif -%}
+      {{ price_target.unit_price_measurement.reference_unit }}
+    </span>
+  {%- endif -%}
+</div>
+{%- if show_note -%}
+  <p class="demo-note">{{ 'products.demo_amount' | t }}</p>
+{%- endif -%}

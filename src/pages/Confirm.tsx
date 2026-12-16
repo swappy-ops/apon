@@ -22,6 +22,7 @@ export function Confirm() {
     orderedProducts.map(({ product, qty }) => ({ pricePaise: product.pricePaise, qty })),
   );
   const whatsappReady = Boolean(__SELLER_WHATSAPP__);
+  const itemCount = orderedProducts.reduce((total, item) => total + item.qty, 0);
 
   async function copyMessage() {
     try {
@@ -54,7 +55,7 @@ export function Confirm() {
   }
 
   return (
-    <main className="page-main confirm-page">
+    <main className="page-main confirm-page" id="main-content" tabIndex={-1}>
       <div className="page-title">
         <p className="intro-kicker">Review before sending</p>
         <h1>Your order message</h1>
@@ -69,7 +70,7 @@ export function Confirm() {
           <strong className="order-reference">{order.reference}</strong>
         </div>
         <div className="reference-total">
-          <span>{orderedProducts.reduce((total, item) => total + item.qty, 0)} items · subtotal</span>
+          <span>{itemCount} {itemCount === 1 ? "item" : "items"} · subtotal</span>
           <strong>{formatRupees(subtotal)}</strong>
         </div>
       </section>
@@ -93,6 +94,9 @@ export function Confirm() {
           {copied ? "Message copied" : "Copy message"}
         </button>
       </div>
+      <span aria-live="polite" className="sr-only">
+        {copied ? "WhatsApp order message copied to clipboard." : ""}
+      </span>
       <button className="clear-bag-button" onClick={clearAfterSending} type="button">
         I’ve sent it, clear bag
       </button>

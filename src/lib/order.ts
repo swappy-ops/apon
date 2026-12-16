@@ -18,8 +18,8 @@ export interface OrderDraft {
   customer: CustomerDetails;
 }
 
-export const ORDER_SESSION_KEY = "cott.order.v1";
-export const CHECKOUT_SESSION_KEY = "cott.checkout.v1";
+export const ORDER_SESSION_KEY = "apon.order.v1";
+export const CHECKOUT_SESSION_KEY = "apon.checkout.v1";
 
 const REFERENCE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -35,7 +35,7 @@ export function createOrderReference(
   const suffix = Array.from(randomBytes.slice(0, 4))
     .map((byte) => REFERENCE_ALPHABET[byte % REFERENCE_ALPHABET.length])
     .join("");
-  return `COTT-${date}-${suffix}`;
+  return `APON-${date}-${suffix}`;
 }
 
 export function createOrderDraft(
@@ -76,7 +76,7 @@ export function buildOrderMessage(order: OrderDraft): string {
   const { customer } = order;
 
   return [
-    "Hello Cott, I'd like to order.",
+    "Hello Apon, I'd like to order.",
     `Ref: ${order.reference}`,
     "",
     ...lines,

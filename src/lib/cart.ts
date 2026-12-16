@@ -5,7 +5,7 @@ export interface CartLine {
   qty: number;
 }
 
-export const CART_STORAGE_KEY = "cott.cart.v1";
+export const CART_STORAGE_KEY = "apon.cart.v1";
 
 export function normalizeCart(value: unknown): CartLine[] {
   if (!Array.isArray(value)) return [];

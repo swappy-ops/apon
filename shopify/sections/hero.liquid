@@ -1,0 +1,123 @@
+{%- liquid
+  assign hero_link = section.settings.button_link
+  if hero_link == blank
+    assign hero_link = routes.all_products_collection_url
+  endif
+-%}
+
+<section class="shantipur-hero" aria-labelledby="HeroTitle-{{ section.id }}">
+  {%- if section.settings.show_star_field -%}
+    <div class="hero-star-field" aria-hidden="true"></div>
+  {%- endif -%}
+  {%- if section.settings.show_medallion -%}
+    {% render 'icon', name: 'medallion', class: 'hero-medallion' %}
+  {%- endif -%}
+
+  <div class="hero-copy">
+    {%- if section.settings.kicker != blank -%}
+      <p class="intro-kicker">{{ section.settings.kicker | escape }}</p>
+    {%- endif -%}
+
+    <h1 class="hero-wordmark" id="HeroTitle-{{ section.id }}" aria-label="{{ section.settings.heading | escape }}">
+      {{ section.settings.heading | escape }}
+    </h1>
+
+    {%- if section.settings.subtitle != blank -%}
+      <p class="hero-subtitle">{{ section.settings.subtitle | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.context != blank -%}
+      <p class="hero-context">{{ section.settings.context | escape }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.bengali != blank -%}
+      <p class="bengali-accent" lang="bn">{{ section.settings.bengali }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="hero-actions">
+        <a class="button button-primary hero-collection-link" href="{{ hero_link }}">
+          {{ section.settings.button_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if section.settings.show_woven_border -%}
+  {% render 'woven-border' %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "hero-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Palette inspired by Shantipur weaving"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Wordmark",
+      "default": "APON"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "A saree collection, ready to explore."
+    },
+    {
+      "type": "textarea",
+      "id": "context",
+      "label": "Context line",
+      "default": "A colour story inspired by Shantipur weaving, separate from claims about the products in this collection."
+    },
+    {
+      "type": "text",
+      "id": "bengali",
+      "label": "Bengali accent",
+      "default": "আপন"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Browse the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_star_field",
+      "label": "Show the star field",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_medallion",
+      "label": "Show the woven medallion",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_woven_border",
+      "label": "Show the woven border below the hero",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,72 @@
+{%- liquid
+  assign align = section.settings.alignment
+-%}
+
+<section class="rich-text{% if align == 'left' %} rich-text--left{% endif %}" aria-labelledby="RichTextTitle-{{ section.id }}">
+  {%- if section.settings.kicker != blank -%}
+    <p class="intro-kicker">{{ section.settings.kicker | escape }}</p>
+  {%- endif -%}
+  <h2 id="RichTextTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+  {%- if section.settings.text != blank -%}
+    <div class="rte">{{ section.settings.text }}</div>
+  {%- endif -%}
+  {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+    <p>
+      <a class="button button-secondary" href="{{ section.settings.button_link }}">
+        {{ section.settings.button_label | escape }}
+      </a>
+    </p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "section",
+  "class": "rich-text-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made to be worn, not just looked at"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Each concept pairs a documented name with a plain-English story. Where a source records a name but not a pattern, the artwork says so.</p>"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "center", "label": "Centre" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text"
+    }
+  ]
+}
+{% endschema %}

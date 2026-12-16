@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "kicker": "Apon collection",
+        "availability_note": "Prototype concept item: the photo is illustrative stock styling — not a photograph of the listed saree — and the amount shown is a demo value, not a sale price. Availability, shipping and payment are confirmed before dispatch.",
+        "small_note": "Secure checkout is handled by Shopify.",
+        "mobile_note": "Demo amount"
+      }
+    },
+    "care": {
+      "type": "rich-text",
+      "settings": {
+        "kicker": "Care",
+        "heading": "Wearing and keeping",
+        "text": "<p>Store folded in a dry place, away from direct sun. Wash separately the first time. Care instructions for the actual cloth are confirmed with the seller before dispatch.</p>",
+        "alignment": "left"
+      }
+    }
+  },
+  "order": ["main", "care"]
+}

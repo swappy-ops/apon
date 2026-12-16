@@ -1,0 +1,33 @@
+{%- comment -%}
+  Returns the file name of the illustrative stock photo shipped with the theme
+  for a product handle, or an empty string. Used by product-art.liquid and by
+  the product LCP preload in layout/theme.liquid.
+
+  Params: product
+{%- endcomment -%}
+{%- liquid
+  assign asset_name = ''
+  case product.handle
+    when 'plain-ground-santipuri'
+      assign asset_name = 'plain-ground-santipuri.webp'
+    when 'dure'
+      assign asset_name = 'dure.webp'
+    when 'bhomra-par'
+      assign asset_name = 'bhomra-par.webp'
+    when 'benki-par'
+      assign asset_name = 'benki-par.webp'
+    when 'nilambari'
+      assign asset_name = 'nilambari.webp'
+    when 'ganga-jamuna'
+      assign asset_name = 'ganga-jamuna.webp'
+    when 'chandmala'
+      assign asset_name = 'chandmala.webp'
+    when 'anshpar'
+      assign asset_name = 'anshpar.webp'
+    when 'apon-edit-09'
+      assign asset_name = 'apon-edit-09.webp'
+    when 'apon-edit-10'
+      assign asset_name = 'apon-edit-10.webp'
+  endcase
+-%}
+{{- asset_name -}}

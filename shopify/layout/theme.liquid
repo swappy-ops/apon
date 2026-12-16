@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_indigo }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+    {%- endif -%}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    >
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500&display=swap"
+      >
+    </noscript>
+
+    {% render 'meta-tags' %}
+
+    {%- comment -%}
+      One stylesheet, one blocking request. The product LCP image is preloaded
+      so the largest paint does not wait for the stylesheet or the script.
+    {%- endcomment -%}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+    {%- if template.name == 'product' -%}
+      {%- if product.featured_image != blank -%}
+        <link
+          rel="preload"
+          as="image"
+          href="{{ product.featured_image | image_url: width: 800 }}"
+          imagesrcset="
+            {{ product.featured_image | image_url: width: 400 }} 400w,
+            {{ product.featured_image | image_url: width: 600 }} 600w,
+            {{ product.featured_image | image_url: width: 800 }} 800w,
+            {{ product.featured_image | image_url: width: 1200 }} 1200w
+          "
+          imagesizes="(min-width: 900px) 50vw, 100vw"
+          fetchpriority="high"
+        >
+      {%- else -%}
+        {%- capture lcp_asset -%}{% render 'illustrative-asset', product: product %}{%- endcapture -%}
+        {%- assign lcp_asset = lcp_asset | strip -%}
+        {%- if lcp_asset != '' -%}
+          <link rel="preload" as="image" href="{{ lcp_asset | asset_url }}" fetchpriority="high">
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- style -%}
+      :root {
+        --ivory: {{ settings.color_ivory }};
+        --paper: {{ settings.color_paper }};
+        --ink: {{ settings.color_ink }};
+        --muted: {{ settings.color_muted }};
+        --line: {{ settings.color_line }};
+        --indigo: {{ settings.color_indigo }};
+        --sindoor: {{ settings.color_sindoor }};
+        --gold: {{ settings.color_gold }};
+        --page-width: {{ settings.page_width }}px;
+        --products-per-row: {{ settings.products_per_row }};
+      }
+    {%- endstyle -%}
+
+    <script>
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+    </script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}{% if template.name == 'cart' %} is-transactional{% endif %}" data-cart-type="{{ settings.cart_type }}">
+    <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% section 'announcement-bar' %}
+    {% section 'header' %}
+
+    <main id="MainContent" class="main-content" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% section 'cart-drawer' %}
+    {%- endif -%}
+
+    <div class="store-toast" id="StoreToast" role="status" aria-live="polite" hidden></div>
+
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </body>
+</html>

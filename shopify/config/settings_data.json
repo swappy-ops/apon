@@ -1,0 +1,47 @@
+{
+  "current": {
+    "brand_name": "Apon",
+    "brand_bengali": "আপন",
+    "brand_tagline": "A saree collection, ready to explore.",
+    "color_ivory": "#FAF7F2",
+    "color_paper": "#F3EEE6",
+    "color_ink": "#1F1B18",
+    "color_muted": "#716A63",
+    "color_line": "#D9D0C4",
+    "color_indigo": "#1B2350",
+    "color_sindoor": "#A8232F",
+    "color_gold": "#B08D57",
+    "page_width": 1420,
+    "products_per_row": 4,
+    "cart_type": "drawer",
+    "show_cart_note": true,
+    "show_demo_note": true,
+    "prototype_mode": true,
+    "social_instagram_link": "",
+    "social_facebook_link": "",
+    "social_pinterest_link": "",
+    "social_youtube_link": "",
+    "social_twitter_link": ""
+  },
+  "presets": {
+    "Apon": {
+      "brand_name": "Apon",
+      "brand_bengali": "আপন",
+      "brand_tagline": "A saree collection, ready to explore.",
+      "color_ivory": "#FAF7F2",
+      "color_paper": "#F3EEE6",
+      "color_ink": "#1F1B18",
+      "color_muted": "#716A63",
+      "color_line": "#D9D0C4",
+      "color_indigo": "#1B2350",
+      "color_sindoor": "#A8232F",
+      "color_gold": "#B08D57",
+      "page_width": 1420,
+      "products_per_row": 4,
+      "cart_type": "drawer",
+      "show_cart_note": true,
+      "show_demo_note": true,
+      "prototype_mode": true
+    }
+  }
+}

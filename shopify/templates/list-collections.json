@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "kicker": "Browse",
+        "heading": "Collections",
+        "note": "Everyday and Festive are storefront groupings for browsing — not historic textile categories."
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,38 @@
+# AGENTS.md
+
+Standing rules for this repository. Commands, deployment and Phase 1 boundaries: [README.md](README.md). Frontend design system and motion: [src/README.md](src/README.md). Catalog content: [src/data/README.md](src/data/README.md). Research and reviews: [docs/wiki/index.md](docs/wiki/index.md).
+
+## Brand
+
+- The brand is being renamed from Cott. **Apon (আপন)** is the leading working name — provisional, not cleared for legal, domain or trademark use, and never presented as final.
+- Do not half-rename: keep the wordmark, page copy, and the WhatsApp order greeting consistent within a single change.
+
+## Commerce honesty
+
+- The catalog is a clickable prototype of generated concept items, not verified stock. Never claim real availability, maker provenance, GI certification, or handmade origin without verification.
+- Prototype prices are reused amounts labelled as demo values, never actual sale prices; real purchasing stays disabled until inventory and seller details are verified. Details: [src/data/README.md](src/data/README.md).
+- Preserve the order flow: bag in `localStorage`, checkout details in `sessionStorage`, order handoff as a prefilled WhatsApp message the customer sends. No payment collection, no backend.
+- The personal WhatsApp test recipient exists only in local, uncommitted configuration. It is compiled into the client build — never commit it to source, docs, or env files.
+
+## Visual work
+
+- Typography, palette and motion rules: [src/README.md](src/README.md).
+- Apply visual changes to every storefront route — home, product, bag, checkout, confirmation — so the screens stay consistent, and never change commerce behavior, product data, or the order flow as part of visual work.
+
+## Before finishing
+
+Run `npm test`, `npm run typecheck`, and `npm run build` (details in README).
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked in GitHub Issues for `swappy-ops/apon`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the default labels `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+This is a single-context repo; see `docs/agents/domain.md`.

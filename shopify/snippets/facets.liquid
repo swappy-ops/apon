@@ -1,0 +1,130 @@
+{%- comment -%}
+  Collection facets. Params: results, enable_filtering
+  Works without JavaScript: the form submits as a GET request to the
+  collection URL with Shopify's native filter parameters.
+{%- endcomment -%}
+{%- liquid
+  assign facets_results = results
+  assign facets_filtering = enable_filtering
+  if facets_filtering == nil
+    assign facets_filtering = true
+  endif
+  assign has_active = false
+  for filter in facets_results.filters
+    if filter.active_values.size > 0
+      assign has_active = true
+    endif
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign has_active = true
+      endif
+    endif
+  endfor
+-%}
+
+<div class="facets__sidebar-col">
+  {%- if has_active -%}
+    <ul class="facets__active" aria-label="{{ 'collections.active_filters' | t }}">
+      {%- for filter in facets_results.filters -%}
+        {%- for value in filter.active_values -%}
+          <li>
+            <a href="{{ value.url_to_remove }}">
+              <span>{{ filter.label }}: {{ value.label }}</span>
+              <span aria-hidden="true">&times;</span>
+              <span class="sr-only">{{ 'collections.remove_filter' | t }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+            <li>
+              <a href="{{ filter.url_to_remove }}">
+                <span>
+                  {{ filter.label }}:
+                  {{ filter.min_value.value | default: 0 | money }}
+                  &ndash;
+                  {{ filter.max_value.value | default: filter.range_max | money }}
+                </span>
+                <span aria-hidden="true">&times;</span>
+                <span class="sr-only">{{ 'collections.remove_filter' | t }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if facets_filtering and facets_results.filters.size > 0 -%}
+    <form class="facets__form" id="FacetFiltersForm" data-facets-form action="{{ facets_results.url }}" method="get">
+      <div class="facets__sidebar" id="FacetSidebar">
+        <h2 class="facets__heading">{{ 'collections.filters' | t }}</h2>
+
+        {%- for filter in facets_results.filters -%}
+          <details class="facets__group" {% if filter.active_values.size > 0 %}open{% endif %}>
+            <summary>{{ filter.label }}</summary>
+
+            {%- case filter.type -%}
+              {%- when 'price_range' -%}
+                <div class="facets__price">
+                  <label class="sr-only" for="Filter-{{ filter.label | handle }}-Gte">{{ 'collections.price_from' | t }}</label>
+                  <input
+                    id="Filter-{{ filter.label | handle }}-Gte"
+                    name="{{ filter.min_value.param_name }}"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="{{ filter.range_max | divided_by: 100 }}"
+                    placeholder="{{ 'collections.price_from' | t }}"
+                    value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"
+                  >
+                  <span aria-hidden="true">&ndash;</span>
+                  <label class="sr-only" for="Filter-{{ filter.label | handle }}-Lte">{{ 'collections.price_to' | t }}</label>
+                  <input
+                    id="Filter-{{ filter.label | handle }}-Lte"
+                    name="{{ filter.max_value.param_name }}"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="{{ filter.range_max | divided_by: 100 }}"
+                    placeholder="{{ 'collections.price_to' | t }}"
+                    value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"
+                  >
+                </div>
+
+              {%- else -%}
+                <ul class="facets__list">
+                  {%- for value in filter.values -%}
+                    <li>
+                      <label class="facets__checkbox" for="Filter-{{ filter.label | handle }}-{{ forloop.index }}">
+                        <input
+                          id="Filter-{{ filter.label | handle }}-{{ forloop.index }}"
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          {% if value.active %}checked{% endif %}
+                          {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        >
+                        {%- if value.swatch.color -%}
+                          <span class="facets__swatch" style="background: {{ value.swatch.color }}"></span>
+                        {%- endif -%}
+                        <span>{{ value.label }}</span>
+                        <em>{{ value.count }}</em>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+            {%- endcase -%}
+          </details>
+        {%- endfor -%}
+
+        <div class="facets__actions">
+          <button class="button button-primary" type="submit">{{ 'collections.apply_filters' | t }}</button>
+          {%- if has_active -%}
+            <a class="button button-secondary" href="{{ facets_results.url }}">{{ 'collections.clear_all' | t }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</div>

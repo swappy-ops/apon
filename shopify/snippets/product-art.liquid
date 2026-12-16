@@ -1,0 +1,81 @@
+{%- comment -%}
+  Illustrative styling for a product, in this order:
+  1. the product's own media (Shopify product image),
+  2. the illustrative stock photo shipped with the theme for this handle,
+  3. the swatch placeholder used by the React storefront.
+
+  The shipped photos are illustrative Pexels stock styling, not photographs of
+  the listed sarees. Colour and swatch come from product tags written by
+  products.csv (colour:Ivory, swatch:#E7DDC9).
+
+  Params: product, image, sizes, loading, note (bool), fetchpriority
+{%- endcomment -%}
+{%- liquid
+  assign art_image = image | default: product.featured_image
+  assign art_swatch = '#E7DDC9'
+  assign art_colour = ''
+  for tag in product.tags
+    if tag contains 'swatch:'
+      assign art_swatch = tag | remove_first: 'swatch:'
+    endif
+    if tag contains 'colour:'
+      assign art_colour = tag | remove_first: 'colour:'
+    endif
+  endfor
+  assign art_sizes = sizes | default: '(min-width: 900px) 25vw, 50vw'
+  assign art_loading = loading | default: 'lazy'
+  assign art_note = note
+  if art_note == nil
+    assign art_note = true
+  endif
+
+  assign art_asset = ''
+  if art_image == blank
+    capture art_asset
+      render 'illustrative-asset', product: product
+    endcapture
+    assign art_asset = art_asset | strip
+  endif
+-%}
+
+{%- if art_image != blank -%}
+  <div class="product-art product-art-photo" role="img" aria-label="{{ 'products.illustrative_styling_alt' | t: name: product.title, colour: art_colour }}">
+    {% render 'responsive-image', image: art_image, sizes: art_sizes, loading: art_loading, class: 'product-art-image', alt: '', fetchpriority: fetchpriority %}
+    {%- if art_note -%}
+      <span class="photo-disclaimer" aria-hidden="true">{{ 'products.illustrative_styling_badge' | t }}</span>
+    {%- endif -%}
+  </div>
+{%- elsif art_asset != '' -%}
+  <div class="product-art product-art-photo" role="img" aria-label="{{ 'products.illustrative_styling_alt' | t: name: product.title, colour: art_colour }}">
+    <img
+      class="product-art-image"
+      src="{{ art_asset | asset_url }}"
+      alt=""
+      width="1200"
+      height="1800"
+      loading="{{ art_loading }}"
+      decoding="async"
+      {% if fetchpriority != blank %}fetchpriority="{{ fetchpriority }}"{% endif %}
+    >
+    {%- if art_note -%}
+      <span class="photo-disclaimer" aria-hidden="true">{{ 'products.illustrative_styling_badge' | t }}</span>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  <div
+    class="product-art"
+    role="img"
+    aria-label="{{ 'products.illustrative_styling_pending_alt' | t: name: product.title, colour: art_colour }}"
+    style="--swatch: {{ art_swatch }}"
+  >
+    <span class="product-art-frame" aria-hidden="true">
+      <span class="product-art-swatch">
+        <span class="product-art-mark">A</span>
+      </span>
+      <span class="product-art-caption">{{ 'products.illustrative_styling_caption' | t: colour: art_colour }}</span>
+    </span>
+    {%- if art_note -%}
+      <span class="placeholder-note">{{ 'products.illustrative_styling_pending' | t }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}

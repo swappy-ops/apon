@@ -1,0 +1,42 @@
+{%- comment -%}
+  Product card. Params: product, sizes, loading, heading_level
+  heading_level defaults to 3 (a section heading is the h2 above it). Collection
+  and search pages pass 2, because the page title is the h1 there.
+{%- endcomment -%}
+{%- liquid
+  assign card_group = ''
+  for tag in product.tags
+    if tag == 'Everyday' or tag == 'Festive'
+      assign card_group = tag
+      break
+    endif
+  endfor
+  assign card_colour = ''
+  for tag in product.tags
+    if tag contains 'colour:'
+      assign card_colour = tag | remove_first: 'colour:'
+      break
+    endif
+  endfor
+  assign card_sizes = sizes | default: '(min-width: 900px) 25vw, 50vw'
+  assign card_loading = loading | default: 'lazy'
+  assign card_heading_level = heading_level | default: 3
+  assign card_heading_tag = 'h' | append: card_heading_level
+-%}
+<article class="product-card">
+  <a class="product-card-link" href="{{ product.url }}" aria-label="{{ 'products.view_product' | t: name: product.title }}">
+    <div class="product-image-wrap">
+      {% render 'product-art', product: product, sizes: card_sizes, loading: card_loading %}
+    </div>
+    <div class="product-card-copy">
+      {%- if card_group != blank -%}
+        <p class="product-card-group">{{ card_group }} &middot; {{ 'products.illustrative_styling' | t }}</p>
+      {%- endif -%}
+      <{{ card_heading_tag }}>{{ product.title }}</{{ card_heading_tag }}>
+      {%- if card_colour != blank -%}
+        <p>{{ 'products.colour_reference' | t: colour: card_colour }}</p>
+      {%- endif -%}
+      {% render 'price', product: product %}
+    </div>
+  </a>
+</article>

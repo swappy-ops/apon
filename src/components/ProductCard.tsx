@@ -11,9 +11,11 @@ export function ProductCard({ product }: { product: Product }) {
           <ProductArt product={product} />
         </div>
         <div className="product-card-copy">
-          <h2>{product.name}</h2>
+          <p className="product-card-group">{product.group} · Prototype</p>
+          <h4>{product.name}</h4>
           <p>Colour reference: {product.colour}</p>
           <strong>{formatRupees(product.pricePaise)}</strong>
+          <p className="demo-note">Demo amount, not a sale price</p>
         </div>
       </Link>
     </article>

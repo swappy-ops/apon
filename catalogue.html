@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF7F2" />
+    <title>Apon (আপন) — Prototype catalogue</title>
+    <meta
+      name="description"
+      content="Apon prototype catalogue: ten saree concepts with illustrative stock styling, demo amounts and sourced stories. Not verified stock."
+    />
+    <meta property="og:site_name" content="Apon (আপন)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Apon (আপন) — Prototype catalogue" />
+    <meta
+      property="og:description"
+      content="Ten saree concepts with illustrative stock styling, demo amounts and sourced stories. Not verified stock."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Apon (আপন) — Prototype catalogue" />
+    <meta
+      name="twitter:description"
+      content="Ten saree concepts with illustrative stock styling, demo amounts and sourced stories. Not verified stock."
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500&display=swap");
+
+      :root {
+        --ivory: #faf7f2;
+        --paper: #f3eee6;
+        --surface: #fffefc;
+        --ink: #1f1b18;
+        --muted: #716a63;
+        --indigo: #1b2350;
+        --sindoor: #a8232f;
+        --gold: #b08d57;
+        --line: #d9d0c4;
+        --display: "Cormorant Garamond", Georgia, serif;
+        --body: "Inter", Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      a { color: inherit; }
+
+      :focus-visible {
+        outline: 3px solid var(--sindoor);
+        outline-offset: 3px;
+      }
+
+      .skip-link {
+        position: fixed;
+        z-index: 40;
+        top: 12px;
+        left: 12px;
+        padding: 10px 16px;
+        background: var(--ink);
+        color: var(--ivory);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transform: translateY(-160%);
+        transition: transform 180ms ease;
+      }
+
+      .skip-link:focus { transform: translateY(0); }
+
+      .masthead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 76px;
+        padding: 0 clamp(20px, 6vw, 88px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: baseline;
+        font-family: var(--display);
+        font-size: 39px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-decoration: none;
+      }
+
+      .wordmark-period { color: var(--sindoor); }
+
+      .wordmark-bn {
+        margin-left: 8px;
+        color: var(--muted);
+        font-family: "Noto Serif Bengali", serif;
+        font-size: 0.44em;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+
+      .masthead-meta {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: right;
+      }
+
+      .page {
+        width: min(1240px, 100%);
+        margin: 0 auto;
+        padding: clamp(34px, 5vw, 64px) clamp(20px, 6vw, 72px) 80px;
+      }
+
+      .kicker {
+        margin: 0 0 12px;
+        color: var(--indigo);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.045em;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: var(--display);
+        font-size: clamp(44px, 6vw, 68px);
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        line-height: 0.98;
+        text-wrap: balance;
+      }
+
+      .lede {
+        max-width: 640px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .lede strong { color: var(--ink); }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 14px 18px;
+        margin: 30px 0 0;
+        padding: 18px 0;
+        border-top: 1px solid var(--gold);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .field input {
+        width: min(300px, 70vw);
+        min-height: 44px;
+        padding: 9px 12px;
+        border: 1px solid #afa69a;
+        border-radius: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font: 400 15px/1.4 var(--body);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+
+      .segmented {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .segmented button {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 0;
+        border-right: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        font: 600 12px/1 var(--body);
+        cursor: pointer;
+      }
+
+      .segmented button:last-child { border-right: 0; }
+
+      .segmented button[aria-pressed="true"] {
+        background: var(--indigo);
+        color: var(--ivory);
+      }
+
+      .print-button {
+        min-height: 44px;
+        margin-left: auto;
+        padding: 0 20px;
+        border: 1px solid var(--sindoor);
+        background: transparent;
+        color: var(--sindoor);
+        font: 600 12px/1 var(--body);
+        cursor: pointer;
+      }
+
+      .print-button:hover { background: #f5e9e8; }
+
+      .result-count {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 34px 26px;
+        margin-top: 34px;
+      }
+
+      .card {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+        gap: 20px;
+        padding-bottom: 26px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .card[hidden] { display: none !important; }
+
+      .card-figure {
+        position: relative;
+        margin: 0;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      .card-figure img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 18%;
+      }
+
+      .figure-badge {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        padding: 4px 6px;
+        background: var(--ivory);
+        color: var(--ink);
+        font-size: 9px;
+        letter-spacing: 0.02em;
+      }
+
+      .card-body { min-width: 0; }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 0 0 9px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .tag-group { border-color: var(--indigo); color: var(--indigo); }
+      .tag-prototype { border-color: var(--sindoor); color: var(--sindoor); }
+
+      .swatch {
+        width: 9px;
+        height: 9px;
+        border: 1px solid rgba(31, 27, 24, 0.25);
+        border-radius: 50%;
+        background: var(--swatch, var(--gold));
+      }
+
+      .card h2 {
+        margin: 0 0 4px;
+        font-family: var(--display);
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+
+      .price {
+        margin: 0 0 2px;
+        font-size: 14px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .demo {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .story {
+        margin: 0 0 10px;
+        font-size: 12.5px;
+        line-height: 1.65;
+      }
+
+      .art-note {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 11.5px;
+        line-height: 1.6;
+      }
+
+      .source {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+
+      .source a {
+        color: var(--sindoor);
+        font-weight: 600;
+        text-underline-offset: 3px;
+      }
+
+      .empty {
+        margin: 40px 0;
+        padding: 28px;
+        border: 1px dashed var(--line);
+        color: var(--muted);
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .footnote {
+        margin-top: 46px;
+        padding-top: 20px;
+        border-top: 1px solid var(--gold);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .footnote p { margin: 0 0 8px; max-width: 760px; }
+
+      .footnote strong { color: var(--ink); }
+
+      @media (max-width: 900px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 560px) {
+        .masthead { min-height: 66px; padding: 0 18px; }
+        .wordmark { font-size: 32px; }
+        .masthead-meta { display: none; }
+        .page { padding: 30px 18px 64px; }
+        .card { grid-template-columns: 1fr; gap: 14px; }
+        .card-figure { aspect-ratio: 4 / 5; }
+        .print-button { margin-left: 0; }
+        .field input { width: 100%; }
+        .field { flex: 1 1 100%; }
+      }
+
+      @media print {
+        @page { margin: 14mm; }
+
+        body { background: #fff; color: #000; font-size: 10pt; }
+
+        .skip-link,
+        .controls,
+        .masthead-meta { display: none !important; }
+
+        .masthead {
+          min-height: 0;
+          padding: 0 0 8mm;
+          border-bottom: 1px solid #999;
+        }
+
+        .wordmark { font-size: 26pt; }
+
+        .page { width: auto; padding: 6mm 0 0; }
+
+        h1 { font-size: 24pt; }
+
+        .lede { max-width: none; font-size: 9pt; }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8mm 6mm;
+          margin-top: 6mm;
+        }
+
+        .card {
+          grid-template-columns: 34mm minmax(0, 1fr);
+          gap: 4mm;
+          padding-bottom: 4mm;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .card-figure { aspect-ratio: 4 / 5; }
+
+        .figure-badge { font-size: 6pt; }
+
+        .card h2 { font-size: 15pt; }
+
+        .story { font-size: 8pt; }
+        .art-note, .source, .demo { font-size: 7.5pt; }
+
+        .tag { font-size: 6.5pt; }
+
+        .source a { color: #000; }
+
+        .source a::after {
+          content: " (" attr(href) ")";
+          font-weight: 400;
+          word-break: break-all;
+        }
+
+        .footnote { font-size: 8pt; break-inside: avoid; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalogue">Skip to catalogue</a>
+
+    <header class="masthead">
+      <a class="wordmark" href="#catalogue" aria-label="Apon (আপন) prototype catalogue">
+        Apon<span class="wordmark-period">.</span><span class="wordmark-bn" lang="bn">আপন</span>
+      </a>
+      <p class="masthead-meta">Prototype catalogue · 10 SKUs · demo amounts</p>
+    </header>
+
+    <main class="page" id="catalogue">
+      <p class="kicker">Prototype catalogue</p>
+      <h1>Ten sarees, considered</h1>
+      <p class="lede">
+        A clickable prototype, not verified stock. Every photo here is
+        <strong>illustrative Pexels stock styling</strong> — not concept art and not a photograph of
+        the listed saree. Prices are <strong>demo amounts</strong>, never sale prices. Everyday and
+        Festive are storefront groupings for browsing, not historic textile categories.
+      </p>
+
+      <div class="controls">
+        <label class="field" for="search">
+          Search
+          <input
+            id="search"
+            type="search"
+            placeholder="Name, colour, group or story"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+
+        <div class="field">
+          <span id="group-label">Group</span>
+          <div class="segmented" role="group" aria-labelledby="group-label">
+            <button type="button" data-group="all" aria-pressed="true">All</button>
+            <button type="button" data-group="Everyday" aria-pressed="false">Everyday</button>
+            <button type="button" data-group="Festive" aria-pressed="false">Festive</button>
+          </div>
+        </div>
+
+        <p class="result-count" id="result-count" aria-live="polite">10 of 10 shown</p>
+
+        <button class="print-button" type="button" id="print-button">Print catalogue</button>
+      </div>
+
+      <noscript>
+        <p class="empty">Search and filtering need JavaScript. All ten items are listed below.</p>
+      </noscript>
+
+      <div class="grid" id="grid">
+        <article
+          class="card"
+          data-group="Everyday"
+          data-search="c01 plain-ground santipuri everyday lavender prototype illustrative styling plain ground santipuri is our editorial label rather than a historic style name santipuri names the handloom tradition of santipur in nadia"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/plain-ground-santipuri.webp"
+              srcset="public/images/apon/plain-ground-santipuri-600.webp 600w, public/images/apon/plain-ground-santipuri-900.webp 900w, public/images/apon/plain-ground-santipuri-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in a plain lavender saree, used as styling for the Plain-ground Santipuri concept. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1800"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Everyday</li>
+              <li class="tag"><span class="swatch" style="--swatch: #b9a6d9"></span>Lavender</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Plain-ground Santipuri</h2>
+            <p class="price">₹705.99</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Plain-ground Santipuri is our editorial label rather than a historic style name —
+              Santipuri names the handloom tradition of Santipur in Nadia. The registered
+              specification allows a plain body and a plain border on fine, even cotton, and that
+              quiet cloth is what this concept draws on.
+            </p>
+            <p class="art-note">
+              A plain body and border are allowed by the registered specification; the cloth in the
+              photo is illustrative styling, not this concept.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://textilesdirectorate.wb.gov.in/h_santipuri" rel="noopener noreferrer" target="_blank">West Bengal Directorate of Textiles — Santipuri</a>
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-group="Everyday"
+          data-search="c02 dure everyday pink prototype illustrative styling dure is a santipur product name also recorded in the gi dossier as the matha saree"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/dure.webp"
+              srcset="public/images/apon/dure-600.webp 600w, public/images/apon/dure-900.webp 900w, public/images/apon/dure-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in a pink saree, used as styling for the Dure concept. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1800"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Everyday</li>
+              <li class="tag"><span class="swatch" style="--swatch: #e8a0b4"></span>Pink</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Dure</h2>
+            <p class="price">₹806.99</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Dure is a Santipur product name, also recorded in the GI dossier as the Matha Saree.
+              The Handloom Export Promotion Council describes Dure as using ten different coloured
+              threads, and this concept lets colour come from threads rather than heavy ornament.
+            </p>
+            <p class="art-note">
+              Sources record coloured threads but not their placement, so the thread bands shown
+              here are our interpretation.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://hepcindia.com/gihandloom_products/West%20Bengal.html" rel="noopener noreferrer" target="_blank">Handloom Export Promotion Council — Santipore Saree</a>
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-group="Everyday"
+          data-search="c03 bhomra par everyday yellow prototype illustrative styling bhomra is a traditional santipur border name that the state directorate glosses as bumble bee"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/bhomra-par.webp"
+              srcset="public/images/apon/bhomra-par-600.webp 600w, public/images/apon/bhomra-par-900.webp 900w, public/images/apon/bhomra-par-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in a yellow saree with a checked pallu, used as styling for the Bhomra par concept. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1800"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Everyday</li>
+              <li class="tag"><span class="swatch" style="--swatch: #e8a21c"></span>Yellow</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Bhomra par</h2>
+            <p class="price">₹806.99</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Bhomra is a traditional Santipur border name that the state Directorate glosses as
+              ‘bumble bee’. The name is documented; no historic graph of the motif was published, so
+              the small repeat along this border is newly drawn.
+            </p>
+            <p class="art-note">
+              The border name is documented; the bee-like repeat is our illustration, not a
+              recovered historic pattern.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://textilesdirectorate.wb.gov.in/h_santipuri" rel="noopener noreferrer" target="_blank">West Bengal Directorate of Textiles — Santipuri</a>
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-group="Everyday"
+          data-search="c04 benki par everyday green prototype illustrative styling benki is a traditional santipur border name glossed by the directorate as spiral"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/benki-par.webp"
+              srcset="public/images/apon/benki-par-600.webp 600w, public/images/apon/benki-par-900.webp 900w, public/images/apon/benki-par-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in a deep green saree, used as styling for the Benki par concept. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1440"
+              height="1800"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Everyday</li>
+              <li class="tag"><span class="swatch" style="--swatch: #1f6b5e"></span>Green</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Benki par</h2>
+            <p class="price">₹756.49</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Benki is a traditional Santipur border name, glossed by the Directorate as ‘spiral’.
+              That word is the whole documented story — no original chart was found — so this
+              concept turns the spiral cue into a fine, repeating edge on light cotton.
+            </p>
+            <p class="art-note">
+              The ‘spiral’ gloss is the source’s; the repeat shown is a new interpretation.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://textilesdirectorate.wb.gov.in/h_santipuri" rel="noopener noreferrer" target="_blank">West Bengal Directorate of Textiles — Santipuri</a>
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-group="Festive"
+          data-search="c05 nilambari festive deep blue prototype illustrative styling nilambari is a named santipuri variety that government and tourism sources gloss as blue sky"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/nilambari.webp"
+              srcset="public/images/apon/nilambari-600.webp 600w, public/images/apon/nilambari-900.webp 900w, public/images/apon/nilambari-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in a deep blue saree with a patterned border, used as styling for the Nilambari concept. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1800"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Festive</li>
+              <li class="tag"><span class="swatch" style="--swatch: #1f3fa8"></span>Deep blue</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Nilambari</h2>
+            <p class="price">₹604.99</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Nilambari is a named Santipuri variety that government and tourism sources gloss as
+              ‘blue sky’. Descriptions give it a deep-blue body, a contrasting border and stripes of
+              varying widths across the pallu — the loose end of the saree. Some examples add
+              silver-coloured stars; they are not part of every version.
+            </p>
+            <p class="art-note">
+              Silver stars appear on some examples only; this layout is an interpretation, not an
+              archival reconstruction.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://textilesdirectorate.wb.gov.in/h_santipuri" rel="noopener noreferrer" target="_blank">West Bengal Directorate of Textiles — Santipuri</a>
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-group="Festive"
+          data-search="c06 ganga-jamuna festive maroon prototype illustrative styling ganga jamuna is recorded as a santipuri design with two differently coloured sides"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/ganga-jamuna.webp"
+              srcset="public/images/apon/ganga-jamuna-600.webp 600w, public/images/apon/ganga-jamuna-900.webp 900w, public/images/apon/ganga-jamuna-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in a maroon saree with a gold border, used as styling for the Ganga-Jamuna concept. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1800"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Festive</li>
+              <li class="tag"><span class="swatch" style="--swatch: #7a1f2b"></span>Maroon</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Ganga-Jamuna</h2>
+            <p class="price">₹604.99</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Ganga-Jamuna is recorded as a Santipuri design with two differently coloured sides,
+              taking its name from the Ganga and Jamuna rivers. The sources list the design but fix
+              no colour pairing, so the maroon-and-ivory sides in this concept are an illustration
+              choice.
+            </p>
+            <p class="art-note">
+              No fixed traditional colour pairing is documented; the two sides shown are our choice.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://textilesdirectorate.wb.gov.in/h_santipuri" rel="noopener noreferrer" target="_blank">West Bengal Directorate of Textiles — Santipuri</a>
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-group="Festive"
+          data-search="c07 chandmala festive blue prototype illustrative styling chandmala is a border name glossed as garland of moons"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/chandmala.webp"
+              srcset="public/images/apon/chandmala-600.webp 600w, public/images/apon/chandmala-900.webp 900w, public/images/apon/chandmala-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in a blue saree with a multicolour geometric pattern, used as styling for the Chandmala concept. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1800"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Festive</li>
+              <li class="tag"><span class="swatch" style="--swatch: #2a4fa8"></span>Blue</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Chandmala</h2>
+            <p class="price">₹907.99</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Chandmala is a border name glossed as ‘garland of moons’, and sources associate it
+              with circular, moon-like border forms. No canonical diagram was found, so the small
+              repeated shapes here are our reading of that clue.
+            </p>
+            <p class="art-note">
+              The gloss is the source’s; the placement and geometry shown are not claimed as a
+              historic layout.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://asiainch.org/craft/handloom-weaving-of-santipur-west-bengal/" rel="noopener noreferrer" target="_blank">Asia InCH — Handloom weaving of Santipur</a>
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-group="Festive"
+          data-search="c08 anshpar festive peach prototype illustrative styling anshpar also listed as anspar is a named santipur border"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/anshpar.webp"
+              srcset="public/images/apon/anshpar-600.webp 600w, public/images/apon/anshpar-900.webp 900w, public/images/apon/anshpar-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in a peach saree with a small repeated motif, used as styling for the Anshpar concept. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1800"
+              height="1200"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Festive</li>
+              <li class="tag"><span class="swatch" style="--swatch: #d9a882"></span>Peach</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Anshpar</h2>
+            <p class="price">₹705.99</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Anshpar — also listed as Anspar — is a named Santipur border. Government textile
+              material glosses ‘ansh’ as ‘fish scale’, pointing to a scaled edge. No scale count or
+              weave chart is documented, so the repeating edge drawn here interprets that clue.
+            </p>
+            <p class="art-note">
+              The fish-scale gloss is documented; the exact repeat shown is an interpretation.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://textilesdirectorate.wb.gov.in/h_santipuri" rel="noopener noreferrer" target="_blank">West Bengal Directorate of Textiles — Santipuri</a>
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-group="Everyday"
+          data-search="c09 apon edit 09 everyday orange prototype illustrative styling editorial colourway not a historic santipur name"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/apon-edit-09.webp"
+              srcset="public/images/apon/apon-edit-09-600.webp 600w, public/images/apon/apon-edit-09-900.webp 900w, public/images/apon/apon-edit-09-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in an orange saree with a woven border, used as styling for the Apon Edit 09 colourway. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1800"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Everyday</li>
+              <li class="tag"><span class="swatch" style="--swatch: #e2661f"></span>Orange</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Apon Edit 09</h2>
+            <p class="price">₹756.49</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Apon Edit 09 is an editorial colourway, not a historic Santipur name. The orange
+              palette is a present-day styling choice for this prototype; the Santipuri tradition it
+              sits beside is documented separately by the state Directorate.
+            </p>
+            <p class="art-note">
+              No historic name or pattern is claimed for this colourway; the photo is illustrative
+              stock styling.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://textilesdirectorate.wb.gov.in/h_santipuri" rel="noopener noreferrer" target="_blank">West Bengal Directorate of Textiles — Santipuri</a>
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="card"
+          data-group="Festive"
+          data-search="c10 apon edit 10 festive red and white prototype illustrative styling editorial colourway not a historic santipur name"
+        >
+          <figure class="card-figure">
+            <img
+              src="public/images/apon/apon-edit-10.webp"
+              srcset="public/images/apon/apon-edit-10-600.webp 600w, public/images/apon/apon-edit-10-900.webp 900w, public/images/apon/apon-edit-10-1200.webp 1200w"
+              sizes="(max-width: 560px) 92vw, (max-width: 900px) 42vw, 18vw"
+              alt="Illustrative stock photo of a model in a red and white saree, used as styling for the Apon Edit 10 colourway. Not a photograph of the listed saree."
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1800"
+            />
+            <figcaption class="figure-badge">Illustrative styling · prototype</figcaption>
+          </figure>
+          <div class="card-body">
+            <ul class="tags">
+              <li class="tag tag-group">Festive</li>
+              <li class="tag"><span class="swatch" style="--swatch: #c41e2a"></span>Red and white</li>
+              <li class="tag tag-prototype">Prototype</li>
+              <li class="tag">Illustrative styling</li>
+            </ul>
+            <h2>Apon Edit 10</h2>
+            <p class="price">₹907.99</p>
+            <p class="demo">Demo amount, not a sale price</p>
+            <p class="story">
+              Apon Edit 10 is an editorial colourway, not a historic Santipur name. Its
+              red-and-white pairing is a present-day styling choice for this prototype; the
+              Santipuri tradition it sits beside is documented separately by the state Directorate.
+            </p>
+            <p class="art-note">
+              No historic name or pattern is claimed for this colourway; the photo is illustrative
+              stock styling.
+            </p>
+            <p class="source">
+              Source:
+              <a href="https://textilesdirectorate.wb.gov.in/h_santipuri" rel="noopener noreferrer" target="_blank">West Bengal Directorate of Textiles — Santipuri</a>
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="empty" hidden>No items match that search. Try a colour, a group or a name.</p>
+
+      <footer class="footnote">
+        <p>
+          <strong>Prototype only.</strong> These are concept records, not verified stock. The photos
+          are illustrative Pexels stock styling, not photographs of the listed sarees, and the people
+          shown do not endorse Apon. Amounts are demo values, not sale prices.
+        </p>
+        <p>
+          Everyday and Festive are merchandising groupings for browsing, not historic textile
+          categories. Traditional names and glosses follow the cited sources; where a source gives no
+          diagram, the layout shown is an interpretation.
+        </p>
+        <p>Photo sources and creators: <code>public/images/SOURCES.md</code>.</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var search = document.getElementById("search");
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+        var groupButtons = Array.prototype.slice.call(document.querySelectorAll("[data-group]"));
+        var countEl = document.getElementById("result-count");
+        var emptyEl = document.getElementById("empty");
+        var printButton = document.getElementById("print-button");
+        var activeGroup = "all";
+
+        function apply() {
+          var query = search.value.trim().toLowerCase();
+          var shown = 0;
+
+          cards.forEach(function (card) {
+            var matchesGroup = activeGroup === "all" || card.getAttribute("data-group") === activeGroup;
+            var haystack = (card.getAttribute("data-search") || "") + " " + card.textContent.toLowerCase();
+            var matchesText = !query || haystack.indexOf(query) !== -1;
+            var visible = matchesGroup && matchesText;
+            card.hidden = !visible;
+            if (visible) shown += 1;
+          });
+
+          countEl.textContent = shown + " of " + cards.length + " shown";
+          emptyEl.hidden = shown !== 0;
+        }
+
+        search.addEventListener("input", apply);
+
+        groupButtons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            activeGroup = button.getAttribute("data-group");
+            groupButtons.forEach(function (other) {
+              other.setAttribute("aria-pressed", String(other === button));
+            });
+            apply();
+          });
+        });
+
+        printButton.addEventListener("click", function () {
+          window.print();
+        });
+
+        apply();
+      })();
+    </script>
+  </body>
+</html>

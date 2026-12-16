@@ -1,0 +1,199 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'ProductForm-' | append: section.id
+  assign product_colour = ''
+  assign product_group = ''
+  for tag in product.tags
+    if tag contains 'colour:'
+      assign product_colour = tag | remove_first: 'colour:'
+    endif
+    if tag == 'Everyday' or tag == 'Festive'
+      assign product_group = tag
+    endif
+  endfor
+-%}
+
+<div class="product-page">
+  <nav class="breadcrumbs" aria-label="{{ 'general.breadcrumb' | t }}">
+    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ routes.all_products_collection_url }}">{{ 'general.sarees' | t }}</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ product.title }}</span>
+  </nav>
+
+  <div class="product-detail">
+    <div class="product-detail-image-wrap">
+      {% render 'product-art', product: product, sizes: '(min-width: 900px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high' %}
+    </div>
+
+    <section class="product-detail-copy" aria-labelledby="ProductTitle">
+      <p class="intro-kicker">{{ section.settings.kicker | escape }}</p>
+      <h1 id="ProductTitle">{{ product.title }}</h1>
+
+      <div class="detail-price" data-product-price>
+        {% render 'price', product: product, variant: current_variant, show_demo_note: false %}
+      </div>
+
+      <div class="detail-rule" aria-hidden="true"></div>
+
+      <dl class="product-facts">
+        {%- if product_colour != blank -%}
+          <div>
+            <dt>{{ 'products.colour_reference_label' | t }}</dt>
+            <dd>{{ product_colour }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if product_group != blank -%}
+          <div>
+            <dt>{{ 'products.group_label' | t }}</dt>
+            <dd>{{ product_group }} ({{ 'products.group_note' | t }})</dd>
+          </div>
+        {%- endif -%}
+        <div>
+          <dt>{{ 'products.artwork_label' | t }}</dt>
+          <dd>{{ 'products.artwork_value' | t }}</dd>
+        </div>
+      </dl>
+
+      {%- if product.description != blank -%}
+        <details class="story-reveal">
+          <summary class="story-trigger">
+            <span>{{ 'products.story_trigger' | t: name: product.title }}</span>
+            <span class="story-trigger__mark" aria-hidden="true"></span>
+          </summary>
+          <div class="story-panel rte">
+            {{ product.description }}
+          </div>
+        </details>
+      {%- endif -%}
+
+      <p class="availability-note">{{ section.settings.availability_note | escape }}</p>
+
+      {%- if settings.prototype_mode -%}
+        <p class="prototype-note" role="note">
+          <strong>{{ 'prototype.badge' | t }}.</strong> {{ 'prototype.product_note' | t }}
+        </p>
+        <button class="button button-primary add-button" type="button" disabled>
+          {{ 'prototype.checkout_disabled' | t }}
+        </button>
+      {%- else -%}
+        {%- form 'product', product, id: product_form_id, class: 'product-form', data-cart-add: '', data-product-form: '' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            <div class="product-form__variants">
+              {%- for option in product.options_with_values -%}
+                <label class="product-form__option">
+                  <span>{{ option.name }}</span>
+                  <select name="options[{{ option.name | escape }}]" data-variant-option>
+                    {%- for value in option.values -%}
+                      <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>
+                        {{ value }}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                </label>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          <div class="product-form__row">
+            <div class="qty-stepper">
+              <button type="button" data-qty-step="down" aria-label="{{ 'products.quantity_decrease' | t }}">&minus;</button>
+              <label class="sr-only" for="ProductQuantity">{{ 'products.quantity' | t }}</label>
+              <input id="ProductQuantity" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+              <button type="button" data-qty-step="up" aria-label="{{ 'products.quantity_increase' | t }}">+</button>
+            </div>
+            <button class="button button-primary add-button" type="submit" {% unless product.available %}disabled{% endunless %}
+              data-add-label="{{ 'products.add_to_bag' | t }}"
+              data-sold-out-label="{{ 'products.sold_out' | t }}"
+            >
+              {%- if product.available -%}
+                {{ 'products.add_to_bag' | t }}
+              {%- else -%}
+                {{ 'products.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+
+          <p class="product-form__error" data-cart-error role="alert"></p>
+        {%- endform -%}
+      {%- endif -%}
+
+      {%- unless settings.prototype_mode -%}
+        <p class="small-note">{{ section.settings.small_note | escape }}</p>
+      {%- endunless -%}
+    </section>
+  </div>
+
+  <div class="mobile-product-bar">
+    <div>
+      <strong>{{ current_variant.price | money }}</strong>
+      <span>{{ section.settings.mobile_note | escape }}</span>
+    </div>
+    {%- if settings.prototype_mode -%}
+      <button class="button button-primary" type="button" disabled>
+        {{ 'prototype.checkout_disabled' | t }}
+      </button>
+    {%- else -%}
+      <button
+        class="button button-primary"
+        type="submit"
+        form="{{ product_form_id }}"
+        {% unless product.available %}disabled{% endunless %}
+      >
+        {{ 'products.add_to_bag' | t }}
+      </button>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- if product.variants.size > 1 -%}
+  <script type="application/json" id="ProductVariantsData">
+    [
+      {%- for variant in product.variants -%}
+        {
+          "id": {{ variant.id }},
+          "options": {{ variant.options | json }},
+          "available": {{ variant.available }},
+          "price_formatted": {{ variant.price | money | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "class": "main-product-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Apon collection"
+    },
+    {
+      "type": "textarea",
+      "id": "availability_note",
+      "label": "Availability note",
+      "default": "Prototype concept item: the photo is illustrative stock styling — not a photograph of the listed saree — and the amount shown is a demo value, not a sale price. Availability, shipping and payment are confirmed before dispatch."
+    },
+    {
+      "type": "text",
+      "id": "small_note",
+      "label": "Small note under the button",
+      "default": "Secure checkout is handled by Shopify."
+    },
+    {
+      "type": "text",
+      "id": "mobile_note",
+      "label": "Mobile bar note",
+      "default": "Demo amount"
+    }
+  ]
+}
+{% endschema %}
