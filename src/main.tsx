@@ -13,6 +13,7 @@ import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { Policies } from "./pages/Policies";
 import { Product } from "./pages/Product";
+import { Track } from "./pages/Track";
 import "./styles.css";
 
 function StoreLayout() {
@@ -22,7 +23,7 @@ function StoreLayout() {
   // browser's own focus position (skip link first) and only real navigations
   // move focus into the new page.
   const renderedPath = useRef(location.pathname);
-  const isTransactional = ["/bag", "/checkout", "/confirm"].includes(location.pathname);
+  const isTransactional = ["/bag", "/checkout", "/confirm"].includes(location.pathname) || location.pathname.startsWith("/track/");
   const showMobileBar =
     !isTransactional &&
     !location.pathname.startsWith("/saree/");
@@ -49,6 +50,7 @@ function StoreLayout() {
         <Route element={<Bag />} path="/bag" />
         <Route element={<Checkout />} path="/checkout" />
         <Route element={<Confirm />} path="/confirm" />
+        <Route element={<Track />} path="/track/:id" />
         <Route element={<Policies />} path="/policies" />
         <Route element={<NotFound />} path="*" />
       </Routes>

@@ -1,36 +1,32 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useCart } from "../components/CartProvider";
-import { cartFingerprint, getCartProducts, writeCart } from "../lib/cart";
-import { buildOrderMessage, buildWhatsAppUrl, ORDER_SESSION_KEY, CHECKOUT_SESSION_KEY, readOrderDraft } from "../lib/order";
-import { formatRupees, subtotalPaise } from "../lib/money";
+import { writeCart } from "../lib/cart";
+import { openCashfreeCheckout } from "../lib/api";
+import { formatRupees } from "../lib/money";
+import { CHECKOUT_SESSION_KEY, ORDER_SESSION_KEY, clearCreatedOrder, readCreatedOrder } from "../lib/order";
 
 export function Confirm() {
-  const { cart, clear } = useCart();
+  const { clear } = useCart();
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
-  const order = readOrderDraft();
+  const [payError, setPayError] = useState<string | null>(null);
+  const [paying, setPaying] = useState(false);
+  const order = readCreatedOrder();
 
-  if (!cart.length) return <Navigate replace to="/" />;
-  if (!order || order.cartFingerprint !== cartFingerprint(cart) || !getCartProducts(order.items).length) {
-    return <Navigate replace to="/checkout" />;
-  }
+  if (!order) return <Navigate replace to="/checkout" />;
 
-  const message = buildOrderMessage(order);
-  const orderedProducts = getCartProducts(order.items);
-  const subtotal = subtotalPaise(
-    orderedProducts.map(({ product, qty }) => ({ pricePaise: product.pricePaise, qty })),
-  );
-  const whatsappReady = Boolean(__SELLER_WHATSAPP__);
-  const itemCount = orderedProducts.reduce((total, item) => total + item.qty, 0);
+  const itemCount = order.items.reduce((total, item) => total + item.qty, 0);
+  const proof = order.trackingUrl.includes("p=") ? order.trackingUrl.split("p=").pop() ?? "" : "";
+  const trackPath = `/track/${encodeURIComponent(order.id)}${proof ? `?p=${encodeURIComponent(proof)}` : ""}`;
 
   async function copyMessage() {
     try {
-      await navigator.clipboard.writeText(message);
+      await navigator.clipboard.writeText(order!.whatsappText);
       setCopied(true);
     } catch {
       const textArea = document.createElement("textarea");
-      textArea.value = message;
+      textArea.value = order!.whatsappText;
       textArea.setAttribute("readonly", "");
       textArea.style.position = "fixed";
       textArea.style.opacity = "0";
@@ -42,9 +38,22 @@ export function Confirm() {
     }
   }
 
-  function clearAfterSending() {
+  async function payOnline() {
+    if (!order?.checkout) return;
+    setPaying(true);
+    setPayError(null);
+    try {
+      await openCashfreeCheckout(order.checkout);
+    } catch (error) {
+      setPayError(error instanceof Error ? error.message : "Secure checkout could not be opened.");
+      setPaying(false);
+    }
+  }
+
+  function finish() {
     clear();
     writeCart([]);
+    clearCreatedOrder();
     try {
       sessionStorage.removeItem(ORDER_SESSION_KEY);
       sessionStorage.removeItem(CHECKOUT_SESSION_KEY);
@@ -57,39 +66,51 @@ export function Confirm() {
   return (
     <main className="page-main confirm-page" id="main-content" tabIndex={-1}>
       <div className="page-title">
-        <p className="intro-kicker">Review before sending</p>
-        <h1>Your order message</h1>
+        <p className="intro-kicker">Order recorded</p>
+        <h1>Thank you — your order is saved</h1>
       </div>
       <div className="not-placed-note" role="note">
-        <strong>Your order is not placed until you press Send in WhatsApp.</strong>
-        <span>The seller will confirm availability, shipping charge and payment with you.</span>
+        <strong>Your order is recorded with the store.</strong>
+        <span>Pay online now, or send the WhatsApp message so the seller can confirm availability, shipping and payment.</span>
       </div>
       <section aria-label="Order reference summary" className="reference-summary">
         <div>
-          <span className="reference-label">Order reference</span>
-          <strong className="order-reference">{order.reference}</strong>
+          <span className="reference-label">Order ID</span>
+          <strong className="order-reference">{order.id}</strong>
         </div>
         <div className="reference-total">
-          <span>{itemCount} {itemCount === 1 ? "item" : "items"} · subtotal</span>
-          <strong>{formatRupees(subtotal)}</strong>
+          <span>{itemCount} {itemCount === 1 ? "item" : "items"} · total</span>
+          <strong>{formatRupees(order.total)}</strong>
         </div>
       </section>
-      <section aria-label="WhatsApp message preview" className="message-preview">
-        <pre>{message}</pre>
+      <section aria-label="Order items" className="message-preview">
+        <ul className="order-lines">
+          {order.items.map((item) => (
+            <li key={item.id}>
+              <span>{item.name} × {item.qty}</span>
+              <strong>{formatRupees(item.price * item.qty)}</strong>
+            </li>
+          ))}
+        </ul>
       </section>
+      {order.checkout ? (
+        <div className="confirm-actions">
+          <button className="button button-primary" disabled={paying} onClick={payOnline} type="button">
+            {paying ? "Opening secure checkout…" : "Pay online with Cashfree"}
+          </button>
+          {payError ? <p className="field-error" role="alert">{payError}</p> : null}
+        </div>
+      ) : (
+        <p className="configuration-note">
+          {order.checkoutError ?? "Online payment is not enabled for this store yet. Confirm payment with the seller on WhatsApp."}
+        </p>
+      )}
       <div className="confirm-actions">
-        {whatsappReady ? (
-          <a
-            className="button button-primary"
-            href={buildWhatsAppUrl(__SELLER_WHATSAPP__, message)}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Send on WhatsApp
+        {order.whatsappUrl ? (
+          <a className="button button-secondary" href={order.whatsappUrl} rel="noopener noreferrer" target="_blank">
+            Send order on WhatsApp
           </a>
-        ) : (
-          <p className="configuration-note">WhatsApp contact will be configured before this store is built for production.</p>
-        )}
+        ) : null}
         <button className="button button-secondary" onClick={copyMessage} type="button">
           {copied ? "Message copied" : "Copy message"}
         </button>
@@ -97,10 +118,12 @@ export function Confirm() {
       <span aria-live="polite" className="sr-only">
         {copied ? "WhatsApp order message copied to clipboard." : ""}
       </span>
-      <button className="clear-bag-button" onClick={clearAfterSending} type="button">
-        I’ve sent it, clear bag
+      <p className="privacy-note">
+        Keep your order ID. You can check payment and delivery status any time on the <Link to={trackPath}>tracking page</Link>.
+      </p>
+      <button className="clear-bag-button" onClick={finish} type="button">
+        Done — clear bag
       </button>
-      <Link className="text-link back-link" to="/checkout">Back to details</Link>
     </main>
   );
 }

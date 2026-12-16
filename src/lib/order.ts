@@ -1,6 +1,7 @@
 import { cartFingerprint, getCartProducts, type CartLine } from "./cart";
 import { formatRupees, subtotalPaise } from "./money";
 import { normalizeMobile, type CheckoutDetails } from "./validate";
+import type { CreatedOrder } from "./api";
 
 export interface CustomerDetails {
   name: string;
@@ -20,6 +21,7 @@ export interface OrderDraft {
 
 export const ORDER_SESSION_KEY = "apon.order.v1";
 export const CHECKOUT_SESSION_KEY = "apon.checkout.v1";
+export const CREATED_ORDER_KEY = "apon.placed.v1";
 
 const REFERENCE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -153,5 +155,41 @@ export function saveCheckoutDetails(details: CheckoutDetails): void {
     sessionStorage.setItem(CHECKOUT_SESSION_KEY, JSON.stringify(details));
   } catch {
     // Checkout can still proceed for the current page if storage is unavailable.
+  }
+}
+
+/** The server stores one delivery address line; the form collects it in parts. */
+export function composeAddress(details: CheckoutDetails): string {
+  return [details.address.trim(), details.city.trim(), details.state.trim(), details.pin.trim()]
+    .filter(Boolean)
+    .join(", ")
+    .replace(/, (\d{6})$/, " - $1");
+}
+
+export function saveCreatedOrder(order: CreatedOrder): void {
+  try {
+    sessionStorage.setItem(CREATED_ORDER_KEY, JSON.stringify(order));
+  } catch {
+    // The confirmation page still renders from the in-memory value.
+  }
+}
+
+export function readCreatedOrder(): CreatedOrder | null {
+  try {
+    const value = sessionStorage.getItem(CREATED_ORDER_KEY);
+    if (!value) return null;
+    const parsed: unknown = JSON.parse(value);
+    if (typeof parsed !== "object" || parsed === null || !("id" in parsed) || !("items" in parsed)) return null;
+    return parsed as CreatedOrder;
+  } catch {
+    return null;
+  }
+}
+
+export function clearCreatedOrder(): void {
+  try {
+    sessionStorage.removeItem(CREATED_ORDER_KEY);
+  } catch {
+    // Nothing to clear when storage is unavailable.
   }
 }

@@ -11,8 +11,8 @@ Standing rules for this repository. Commands, deployment and Phase 1 boundaries:
 
 - The catalog is a clickable prototype of generated concept items, not verified stock. Never claim real availability, maker provenance, GI certification, or handmade origin without verification.
 - Prototype prices are reused amounts labelled as demo values, never actual sale prices; real purchasing stays disabled until inventory and seller details are verified. Details: [src/data/README.md](src/data/README.md).
-- Preserve the order flow: bag in `localStorage`, checkout details in `sessionStorage`, order handoff as a prefilled WhatsApp message the customer sends. No payment collection, no backend.
-- The personal WhatsApp test recipient exists only in local, uncommitted configuration. It is compiled into the client build — never commit it to source, docs, or env files.
+- Preserve the order flow: bag in `localStorage`, checkout details in `sessionStorage`, order recorded by the Express API in SQLite, then payment through Cashfree hosted checkout when configured, with a prefilled WhatsApp message as the fallback handoff. The server is the price and stock authority; never trust client-sent prices.
+- The seller WhatsApp number lives in server configuration (`SELLER_WHATSAPP_NUMBER` or the admin setting), never in client source or a committed env file.
 
 ## Catalogue publishing
 
@@ -27,6 +27,15 @@ Standing rules for this repository. Commands, deployment and Phase 1 boundaries:
 
 - Typography, palette and motion rules: [src/README.md](src/README.md).
 - Apply visual changes to every storefront route — home, product, bag, checkout, confirmation — so the screens stay consistent, and never change commerce behavior, product data, or the order flow as part of visual work.
+
+## Server and payments
+
+- `server/` is CommonJS (its own `package.json`); the React app is ESM. Do not mix module systems across that boundary.
+- `src/data/catalogue.json` is the single source of truth for sellable SKUs. The server seeds `products` from it on every start and refreshes names and prices; only `in_stock` is seller-owned. Never add a second product list.
+- Money is integer paise end to end. The server recomputes every total from the catalogue; a client-sent price is ignored.
+- Payment state changes only after a signed Cashfree webhook or a server-side Cashfree lookup. A browser redirect never marks an order paid.
+- The delivery-protection window is a seller policy record, not escrow. Never describe it as holding or releasing funds.
+- Admin writes require the session cookie, a same-origin `Origin`, and `X-Requested-With: XMLHttpRequest`.
 
 ## Before finishing
 

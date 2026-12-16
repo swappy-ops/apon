@@ -2,8 +2,17 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useCart } from "../components/CartProvider";
 import { Summary } from "../components/Summary";
-import { createOrderDraft, readOrderDraft, readCheckoutDetails, saveCheckoutDetails, saveOrderDraft } from "../lib/order";
-import { validateCheckout, type CheckoutDetails, type CheckoutErrors, type CheckoutField } from "../lib/validate";
+import { createOrder } from "../lib/api";
+import {
+  composeAddress,
+  createOrderDraft,
+  readOrderDraft,
+  readCheckoutDetails,
+  saveCheckoutDetails,
+  saveCreatedOrder,
+  saveOrderDraft,
+} from "../lib/order";
+import { normalizeMobile, validateCheckout, type CheckoutDetails, type CheckoutErrors, type CheckoutField } from "../lib/validate";
 
 const fields: Array<{
   key: Exclude<CheckoutField, "consent">;
@@ -24,6 +33,8 @@ export function Checkout() {
   const [details, setDetails] = useState<CheckoutDetails>(readCheckoutDetails);
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [submittedWithErrors, setSubmittedWithErrors] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -53,8 +64,9 @@ export function Checkout() {
     if (field instanceof HTMLElement) field.focus();
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
     const nextErrors = validateCheckout(details);
     setErrors(nextErrors);
     const errorKeys = Object.keys(nextErrors) as CheckoutField[];
@@ -64,11 +76,28 @@ export function Checkout() {
       return;
     }
     setSubmittedWithErrors(false);
+    setSubmitError(null);
 
-    const order = createOrderDraft(cart, details, readOrderDraft());
+    const draft = createOrderDraft(cart, details, readOrderDraft());
     saveCheckoutDetails(details);
-    saveOrderDraft(order);
-    navigate("/confirm");
+    saveOrderDraft(draft);
+    setSubmitting(true);
+    try {
+      const order = await createOrder(
+        {
+          name: draft.customer.name,
+          phone: normalizeMobile(details.mobile),
+          address: composeAddress(details),
+          items: draft.items,
+        },
+        draft.reference,
+      );
+      saveCreatedOrder(order);
+      navigate("/confirm");
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Your order could not be placed. Please try again.");
+      setSubmitting(false);
+    }
   }
 
   const errorEntries = (Object.entries(errors) as Array<[CheckoutField, string | undefined]>).filter(
@@ -80,7 +109,7 @@ export function Checkout() {
       <div className="page-title">
         <p className="intro-kicker">Almost there</p>
         <h1>Your details</h1>
-        <p>We’ll use these details to prepare your WhatsApp order message.</p>
+        <p>We’ll use these details to place your order and prepare your WhatsApp message.</p>
       </div>
       <div className="checkout-layout">
         <form className="checkout-form" noValidate onSubmit={submit} ref={formRef}>
@@ -133,10 +162,13 @@ export function Checkout() {
           </label>
           {errors.consent ? <p className="field-error consent-error" id="consent-error" role="alert">{errors.consent}</p> : null}
           <p className="privacy-note">
-            Your address stays in this browser session and is included only in the message you choose to send.
+            Your details are sent to the store to record the order and are included only in the message you choose to send.
             <Link to="/policies#privacy"> Read privacy notes</Link>
           </p>
-          <button className="button button-primary checkout-submit" type="submit">Review WhatsApp message</button>
+          {submitError ? <p className="field-error" role="alert">{submitError}</p> : null}
+          <button className="button button-primary checkout-submit" disabled={submitting} type="submit">
+            {submitting ? "Placing your order…" : "Place order"}
+          </button>
         </form>
         <Summary cart={cart} />
       </div>

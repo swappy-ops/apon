@@ -1,20 +1,27 @@
 {
   "name": "apon",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:server": "node server/server.js",
     "build": "tsc -b && node scripts/build-catalogue-html.mjs && node scripts/build-catalogue-csv.mjs && vite build && node scripts/copy-catalogue.mjs",
+    "start": "node server/server.js",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "test": "vitest run",
-    "deploy:pages": "npm run build && wrangler pages deploy dist --project-name=apon-prototype --branch=main"
+    "test": "vitest run && npm run build && node server/server.test.cjs",
+    "test:server": "node server/server.test.cjs",
+    "admin:hash": "node server/scripts/hash-admin-password.js",
+    "host:pc": "node server/scripts/start-pc-host.js"
   },
   "engines": {
     "node": ">=22.12.0"
   },
   "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.2"
@@ -26,11 +33,9 @@
     "@vitejs/plugin-react": "^4.5.0",
     "typescript": "~5.8.3",
     "vite": "^6.3.5",
-    "vitest": "^5.1.2",
-    "wrangler": "^4.170.0"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "ws": "^8.23.1"
   }
 }
-

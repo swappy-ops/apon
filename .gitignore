@@ -10,6 +10,13 @@ coverage/
 /.playwright-mcp/
 /artifacts/
 
+# SQLite runtime data and local admin credentials
+data/
+ADMIN_LOGIN.local.txt
+host.out.log
+host.err.log
+*.log
+
 # tokenade — per-project cache / scaffold flag / dedup refs
 .tokenade/
 
