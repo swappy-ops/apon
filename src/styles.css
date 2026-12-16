@@ -715,57 +715,6 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
 
 .shantipur-hero::before { top: 0; }
 .shantipur-hero::after { bottom: 0; animation-delay: -4s; }
-.hero-star-field {
-  position: absolute;
-  z-index: -1;
-  inset: -8%;
-  opacity: 0.42;
-  background-image:
-    radial-gradient(circle, var(--silver) 0 1px, transparent 1.5px),
-    radial-gradient(circle, var(--silver) 0 1px, transparent 1.6px),
-    radial-gradient(circle, var(--silver) 0 1px, transparent 1.5px),
-    radial-gradient(circle, var(--silver) 0 1px, transparent 1.6px);
-  background-position: 13% 25%, 68% 17%, 88% 73%, 55% 83%;
-  background-size: 96px 78px, 124px 110px, 138px 90px, 106px 132px;
-  background-repeat: repeat;
-  pointer-events: none;
-  animation: star-drift 6s ease-in-out infinite alternate;
-}
-
-/* A second, finer star layer drifting on its own path gives the field the
-   parallax of a shaken snowglobe instead of one flat sheet. */
-.hero-star-field::after {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle, var(--silver) 0 1px, transparent 1.4px),
-    radial-gradient(circle, var(--silver) 0 1px, transparent 1.5px);
-  background-position: 31% 44%, 77% 61%;
-  background-size: 116px 96px, 86px 126px;
-  background-repeat: repeat;
-  opacity: 0.7;
-  content: "";
-  animation: star-drift-alt 5s ease-in-out infinite alternate;
-}
-
-@keyframes star-drift {
-  0% { transform: translate3d(0, 0, 0); }
-  17% { transform: translate3d(-3.2%, 2.1%, 0); }
-  34% { transform: translate3d(2.5%, -3%, 0); }
-  52% { transform: translate3d(-2%, -1.6%, 0); }
-  71% { transform: translate3d(3.5%, 2.6%, 0); }
-  86% { transform: translate3d(1.1%, -1.1%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
-}
-
-@keyframes star-drift-alt {
-  0% { transform: translate3d(0, 0, 0); }
-  22% { transform: translate3d(2.8%, -2.3%, 0); }
-  41% { transform: translate3d(-3.3%, 1.4%, 0); }
-  63% { transform: translate3d(1.6%, 2.8%, 0); }
-  81% { transform: translate3d(-2.1%, -2.4%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
-}
 
 .shantipur-hero .hero-copy {
   position: relative;
@@ -896,8 +845,7 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
   height: var(--size);
   border-radius: 50%;
   background: var(--dot-color, var(--silver));
-  box-shadow: 0 0 7px var(--dot-color, var(--silver));
-  opacity: 0.72;
+  box-shadow: 0 0 var(--glow, 6px) var(--dot-color, var(--silver));
   will-change: transform, opacity;
 }
 
@@ -910,7 +858,7 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
   aspect-ratio: 1;
   translate: 0 -50%;
   pointer-events: none;
-  animation: medallion-float 26s ease-in-out infinite;
+  animation: medallion-breathe 8s ease-in-out infinite;
 }
 
 .hero-medallion {
@@ -918,16 +866,17 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
   height: 100%;
   color: var(--silver);
   opacity: 0.28;
-  animation: medallion-turn 96s linear infinite;
+  animation: medallion-turn 55s linear infinite;
 }
 
 @keyframes medallion-turn {
   to { transform: rotate(360deg); }
 }
 
-@keyframes medallion-float {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-14px) scale(1.035); }
+/* A slow inhale/exhale, matched to an eight-second breath. */
+@keyframes medallion-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
 }
 
 @media (max-width: 860px) {

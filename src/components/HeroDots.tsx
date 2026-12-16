@@ -1,49 +1,113 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 
 /**
- * Ambient hero dots: a multicoloured snowglobe. Every saree in the catalogue
- * contributes its body colour, twice, and each dot follows a slowly turning
- * flow field rather than a fixed line — so paths curve, cross and never repeat.
- * Near an edge a dot is steered gently back inward instead of bouncing, which
- * is what made the earlier version look like a boomerang. Opacity twinkles on
- * its own rhythm. `prefers-reduced-motion` leaves every dot at rest.
+ * Hero snow globe. Three colour-coded depth layers float at different sizes,
+ * opacities and speeds:
  *
- * The darkest saree colours are lifted a step so they still read against the
- * indigo hero; the rest are the exact body colours used by the swatch dots.
+ *   foreground  warm gold / soft peach   larger, brighter, a little faster
+ *   midground   warm ivory / lavender    medium, tranquil
+ *   background  soft cyan / periwinkle   tiny distant specks, ultra-slow
+ *
+ * Motion is fluid, never linear: each dot sways on two sine/cosine waves, the
+ * whole field turns on a very slow orbital drift around the hero centre, and
+ * every dot breathes on its own staggered opacity cycle. `prefers-reduced-
+ * motion` leaves the field at rest.
  */
-const PALETTE = [
-  { x: 6, y: 22, size: 4, speed: 170, color: "#A0788C" }, // Plain-ground Santipuri · plum
-  { x: 14, y: 72, size: 3, speed: 95, color: "#C0276A" }, // Dure · magenta
-  { x: 24, y: 38, size: 3, speed: 150, color: "#DED37A" }, // Bhomra par · pale yellow
-  { x: 33, y: 82, size: 5, speed: 150, color: "#9CC46B" }, // Benki par · lime
-  { x: 41, y: 14, size: 3, speed: 90, color: "#5B7BD8" }, // Nilambari · royal blue
-  { x: 48, y: 58, size: 3, speed: 110, color: "#C24A55" }, // Ganga-Jamuna · deep red
-  { x: 55, y: 28, size: 4, speed: 110, color: "#57ACD0" }, // Chandmala · sky blue
-  { x: 61, y: 76, size: 3, speed: 100, color: "#CFB298" }, // Anshpar · beige
-  { x: 68, y: 44, size: 3, speed: 220, color: "#E07A1F" }, // Apon Edit 09 · orange
-  { x: 74, y: 18, size: 5, speed: 75, color: "#F0EBE2" }, // Apon Edit 10 · ivory
-  { x: 80, y: 66, size: 3, speed: 125, color: "#8A8580" }, // Buti Field · grey
-  { x: 86, y: 34, size: 3, speed: 110, color: "#4E6FD0" }, // Diamond Pallu · blue
-  { x: 91, y: 80, size: 4, speed: 115, color: "#A06A6E" }, // Ikat Diamond · maroon
-  { x: 95, y: 12, size: 3, speed: 65, color: "#6E6A66" }, // Square Grid · black
-  { x: 58, y: 88, size: 3, speed: 175, color: "#A82A33" }, // Chevron · red
-  { x: 44, y: 92, size: 4, speed: 95, color: "#EDE6D6" }, // Temple Border · ivory
+type LayerSpec = {
+  colors: string[];
+  sizeMin: number;
+  sizeMax: number;
+  opacity: number;
+  glow: number;
+  count: number;
+  amp: number;
+  breathe: [number, number];
+};
+
+const LAYERS: LayerSpec[] = [
+  {
+    colors: ["#F6D365", "#FDA085"],
+    sizeMin: 2.5,
+    sizeMax: 3.5,
+    opacity: 0.8,
+    glow: 9,
+    count: 14,
+    amp: 18,
+    breathe: [0.5, 0.9],
+  },
+  {
+    colors: ["#FFFFFF", "#D4C4FB"],
+    sizeMin: 1.5,
+    sizeMax: 2.2,
+    opacity: 0.5,
+    glow: 6,
+    count: 26,
+    amp: 13,
+    breathe: [0.35, 0.7],
+  },
+  {
+    colors: ["#8EC5FC", "#A1C4FD"],
+    sizeMin: 0.8,
+    sizeMax: 1.2,
+    opacity: 0.3,
+    glow: 3,
+    count: 80,
+    amp: 8,
+    breathe: [0.2, 0.45],
+  },
 ];
 
-/** Two dots per colour, the second offset and a little slower, so the field
- *  reads as a snowglobe rather than one dot per hue. */
-const DOTS = PALETTE.flatMap((dot) => [
-  dot,
-  {
-    ...dot,
-    x: (dot.x + 47) % 100,
-    y: (dot.y + 53) % 100,
-    size: dot.size > 3 ? 3 : 2,
-    speed: Math.round(dot.speed * 0.8),
-  },
-]);
+type Dot = {
+  x: number;
+  y: number;
+  size: number;
+  color: string;
+  opacity: number;
+  glow: number;
+  amp: number;
+  w1: number;
+  w2: number;
+  p1: number;
+  p2: number;
+  p3: number;
+  breathe: number;
+};
 
-const EDGE = 120;
+/** Deterministic spread so the field looks the same on every load. */
+function buildDots(): Dot[] {
+  let seed = 7;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const dots: Dot[] = [];
+  for (const layer of LAYERS) {
+    for (let i = 0; i < layer.count; i += 1) {
+      dots.push({
+        x: 3 + rand() * 94,
+        y: 4 + rand() * 92,
+        size: layer.sizeMin + rand() * (layer.sizeMax - layer.sizeMin),
+        color: layer.colors[i % layer.colors.length],
+        opacity: layer.opacity,
+        glow: layer.glow,
+        amp: layer.amp * (0.7 + rand() * 0.6),
+        w1: 0.18 + rand() * 0.22,
+        w2: 0.1 + rand() * 0.16,
+        p1: rand() * Math.PI * 2,
+        p2: rand() * Math.PI * 2,
+        p3: rand() * Math.PI * 2,
+        breathe: layer.breathe[0] + rand() * (layer.breathe[1] - layer.breathe[0]),
+      });
+    }
+  }
+  return dots;
+}
+
+const DOTS = buildDots();
+
+/** A very slow turn of the whole field around the hero centre. */
+const GLOBAL_SWAY = 0.05;
+const GLOBAL_SPEED = 0.05;
 
 export function HeroDots() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -67,51 +131,38 @@ export function HeroDots() {
       el.style.left = "0";
       el.style.top = "0";
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      return {
-        el,
-        x,
-        y,
-        angle: Math.random() * Math.PI * 2,
-        speed: dot.speed,
-        phase: Math.random() * Math.PI * 2,
-        twinkle: 0.5 + Math.random() * 1.3,
-      };
+      return { el, x0: x, y0: y, ...dot };
     }).filter((dot) => dot !== null);
 
     let raf = 0;
-    let last = performance.now();
 
     const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
       const t = now / 1000;
+      const cx = width / 2;
+      const cy = height / 2;
+      const theta = GLOBAL_SWAY * Math.sin(t * GLOBAL_SPEED);
+      const cos = Math.cos(theta);
+      const sin = Math.sin(theta);
 
       for (const dot of dots) {
-        // A slowly turning flow field: the target heading depends on where the
-        // dot is and on time, so no two dots trace the same curve and none of
-        // them loops back on a fixed line.
-        const field =
-          Math.sin(dot.x * 0.0032 + t * 0.33 + dot.phase) * 1.15 +
-          Math.cos(dot.y * 0.0041 - t * 0.27 + dot.phase * 1.7) * 1.15;
-        dot.angle += (field - dot.angle) * Math.min(1, dt * 1.8);
+        // Global orbital drift: the resting position turns slowly around the
+        // centre of the hero, so the whole field feels suspended in a globe.
+        const rx = dot.x0 - cx;
+        const ry = dot.y0 - cy;
+        let x = cx + rx * cos - ry * sin;
+        let y = cy + rx * sin + ry * cos;
 
-        // Soft edge steering: turn inward before reaching the border instead of
-        // reflecting off it, so the motion never boomerangs.
-        let vx = Math.cos(dot.angle);
-        let vy = Math.sin(dot.angle);
-        if (dot.x < EDGE) vx += (1 - dot.x / EDGE) * 1.8;
-        if (dot.x > width - EDGE) vx -= (1 - (width - dot.x) / EDGE) * 1.8;
-        if (dot.y < EDGE) vy += (1 - dot.y / EDGE) * 1.8;
-        if (dot.y > height - EDGE) vy -= (1 - (height - dot.y) / EDGE) * 1.8;
-        dot.angle = Math.atan2(vy, vx);
+        // Two sine/cosine waves per axis: a gentle sway with no straight lines.
+        x += dot.amp * Math.sin(t * dot.w1 + dot.p1) + dot.amp * 0.55 * Math.cos(t * dot.w2 + dot.p2);
+        y += dot.amp * Math.cos(t * dot.w1 + dot.p1 * 1.3) + dot.amp * 0.55 * Math.sin(t * dot.w2 + dot.p2 * 1.7);
 
-        dot.x += Math.cos(dot.angle) * dot.speed * dt;
-        dot.y += Math.sin(dot.angle) * dot.speed * dt;
-        dot.x = Math.min(width - 6, Math.max(6, dot.x));
-        dot.y = Math.min(height - 6, Math.max(6, dot.y));
+        x = Math.min(width - 3, Math.max(3, x));
+        y = Math.min(height - 3, Math.max(3, y));
 
-        const opacity = 0.5 + 0.28 * Math.sin(t * dot.twinkle + dot.phase);
-        dot.el.style.transform = `translate3d(${dot.x.toFixed(2)}px, ${dot.y.toFixed(2)}px, 0)`;
+        // Staggered breathing opacity.
+        const opacity = dot.opacity * (0.75 + 0.25 * Math.sin(t * dot.breathe + dot.p3));
+
+        dot.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
         dot.el.style.opacity = opacity.toFixed(3);
       }
 
@@ -120,7 +171,6 @@ export function HeroDots() {
 
     const start = () => {
       if (raf) return;
-      last = performance.now();
       raf = requestAnimationFrame(tick);
     };
     const stop = () => {
@@ -131,10 +181,6 @@ export function HeroDots() {
     const onResize = () => {
       width = wrap.clientWidth;
       height = wrap.clientHeight;
-      dots.forEach((dot) => {
-        dot.x = Math.min(width - 6, Math.max(6, dot.x));
-        dot.y = Math.min(height - 6, Math.max(6, dot.y));
-      });
     };
 
     // Only animate while the hero is on screen.
@@ -163,10 +209,12 @@ export function HeroDots() {
           ref={(el) => { dotRefs.current[index] = el; }}
           style={
             {
-              "--size": `${dot.size}px`,
+              "--size": `${dot.size.toFixed(2)}px`,
               "--dot-color": dot.color,
+              "--glow": `${dot.glow}px`,
               left: `${dot.x}%`,
               top: `${dot.y}%`,
+              opacity: dot.opacity,
             } as CSSProperties
           }
         />

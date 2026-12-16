@@ -26,7 +26,6 @@ export function Home() {
   return (
     <main className="shantipur-home" id="main-content" tabIndex={-1}>
       <section aria-labelledby="apon-hero-title" className="home-intro shantipur-hero">
-        <div aria-hidden="true" className="hero-star-field" />
         <HeroDots />
         <div aria-hidden="true" className="hero-medallion-wrap">
           <WeaveMedallion className="hero-medallion" />
