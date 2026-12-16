@@ -1,29 +1,47 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { catalogue, priceWithMarkup } from "../../shared/catalogue";
+import { catalogue, patterns, priceWithMarkup } from "../../shared/catalogue";
 import { normalizeCart } from "./cart";
 import { formatRupees, subtotalPaise } from "./money";
 import { buildOrderMessage, buildWhatsAppUrl, createOrderDraft, createOrderReference } from "./order";
 import { validateMobile, validatePin, type CheckoutDetails } from "./validate";
 
 describe("Apon catalogue prices", () => {
-  it("keeps the ten demo amounts as integer paise", () => {
-    expect(catalogue.map((product) => product.pricePaise)).toEqual([
-      70599, 80699, 80699, 75649, 60499, 60499, 90799, 70599, 75649, 90799,
-    ]);
-    expect(catalogue).toHaveLength(10);
-    expect(catalogue.every((product) => Number.isSafeInteger(product.pricePaise))).toBe(true);
-    expect([69900, 79900, 79900, 74900, 59900, 59900, 89900, 69900, 74900, 89900].map(priceWithMarkup))
-      .toEqual(catalogue.map((product) => product.pricePaise));
+  it("keeps every demo amount as integer paise with the A-1.01 markup", () => {
+    expect(catalogue).toHaveLength(52);
+    expect(catalogue.every((colourway) => Number.isSafeInteger(colourway.pricePaise))).toBe(true);
+    expect(catalogue.every((colourway) => colourway.pricePaise === priceWithMarkup(colourway.sourcePricePaise))).toBe(true);
   });
 
-  it("groups five Everyday and five Festive prototype concepts with sourced stories", () => {
-    expect(catalogue.filter((product) => product.group === "Everyday")).toHaveLength(5);
-    expect(catalogue.filter((product) => product.group === "Festive")).toHaveLength(5);
-    expect(catalogue.every((product) => product.prototype)).toBe(true);
-    expect(catalogue.every((product) => product.story.length > 0 && product.artNote.length > 0)).toBe(true);
-    expect(catalogue.every((product) => product.storySourceUrl.startsWith("https://"))).toBe(true);
-    expect(catalogue.every((product) => product.image !== undefined)).toBe(true);
-    expect(catalogue.every((product) => (product.imageAlt ?? "").length > 0)).toBe(true);
+  it("keeps sixteen patterns, each with sourced stories and at least one colourway", () => {
+    expect(patterns).toHaveLength(16);
+    expect(patterns.every((pattern) => pattern.colourways.length > 0)).toBe(true);
+    expect(patterns.every((pattern) => pattern.story.length > 0 && pattern.artNote.length > 0)).toBe(true);
+    expect(patterns.every((pattern) => pattern.storySourceUrl.startsWith("https://"))).toBe(true);
+    expect(patterns.filter((pattern) => pattern.group === "Everyday").length).toBeGreaterThan(0);
+    expect(patterns.filter((pattern) => pattern.group === "Festive").length).toBeGreaterThan(0);
+  });
+
+  it("keeps every colourway inside exactly one pattern, awaiting supplier confirmation", () => {
+    const ids = catalogue.map((colourway) => colourway.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const pattern of patterns) {
+      for (const colourway of pattern.colourways) {
+        expect(colourway.patternId).toBe(pattern.id);
+        expect(colourway.availability).toBe("awaiting-supplier-confirmation");
+        expect(colourway.prototype).toBe(true);
+      }
+    }
+  });
+
+  it("resolves every catalogue image file and alt text", () => {
+    for (const colourway of catalogue) {
+      expect(colourway.imageAlt.length).toBeGreaterThan(0);
+      for (const image of colourway.images) {
+        expect(image.alt.length).toBeGreaterThan(0);
+        expect(existsSync(`public${image.src}`)).toBe(true);
+      }
+    }
   });
 
   it("calculates subtotals in paise and formats rupees", () => {

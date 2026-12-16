@@ -51,17 +51,19 @@ $env:VITE_BASE="/apon/"; $env:VITE_SELLER_WHATSAPP="919999999999"; npm run build
 
 ## Phase 1 boundaries
 
-- Product data lives in `src/data/products.json`; the client imports it through `shared/catalogue.ts`.
+- Product data lives in `src/data/catalogue.json`: sixteen patterns, each holding its colourways. The client flattens it through `shared/catalogue.ts`, where a colourway is the purchasable SKU.
 - Prices are calculated as source price × 1.01 and rounded to integer paise.
 - Shipping, availability and payment are confirmed on WhatsApp; no payment is collected here.
 - The bag is stored in `localStorage`; checkout details and the order preview are stored in `sessionStorage`.
-- Product imagery uses distinct, colour-matched Pexels stock photos as illustrative styling, not photographs of the listed sarees. The storefront labels them as illustrative; sources and creators are recorded in [`public/images/SOURCES.md`](public/images/SOURCES.md). Each photo ships as 600/900/1200-wide WebP variants used through `srcset`/`sizes`; the untouched Pexels originals live in `docs/originals/` and are not part of the build. Replace the imagery with actual product photos only when the owner has permission to use those photos and has confirmed that they accurately represent the items.
+- Product imagery is either a genuine supplier catalogue photograph or an AI-generated catalogue image; neither is a verified photograph of the listed saree. The storefront labels each image with its kind, and the source archive and the per-colourway mapping are recorded in [`public/images/SOURCES.md`](public/images/SOURCES.md). Each image ships as 600/900/1200-wide WebP variants used through `srcset`/`sizes`; the untouched originals live in `docs/originals/` and are not part of the build. Replace the imagery with actual product photos only when the owner has permission to use those photos and has confirmed that they accurately represent the items.
+- Every colourway starts as `awaiting-supplier-confirmation`. Nothing is presented as in stock.
 - Missing policy details are described on the site as “Confirmed on WhatsApp before payment.”
 
 ## Catalogue exports
 
-- `catalogue.html` at the repo root is a standalone, self-contained catalogue of all ten SKUs with search, a group filter and a print layout. It opens directly from disk (images resolve through `public/images/...`) and is copied to `dist/catalogue.html` at build time, so it is also served at `/catalogue.html`.
-- `catalogue.csv` uses Shopify's product-import columns and is generated from `src/data/products.json` with `node scripts/build-catalogue-csv.mjs`. Rows are drafts (`Published = FALSE`, `Status = draft`) and `Image Src` holds a site-relative path; replace it with a public URL before importing images.
+- `catalogue.html` at the repo root is a standalone, self-contained catalogue of every pattern and colourway with search, a group filter and a print layout. It is generated from `src/data/catalogue.json` with `node scripts/build-catalogue-html.mjs`, opens directly from disk (images resolve through `public/images/...`) and is copied to `dist/catalogue.html` at build time, so it is also served at `/catalogue.html`.
+- `catalogue.csv` uses Shopify's product-import columns and is generated from `src/data/catalogue.json` with `node scripts/build-catalogue-csv.mjs`, one row per colourway. Rows are drafts (`Published = FALSE`, `Status = draft`) and `Image Src` holds a site-relative path; replace it with a public URL before importing images.
+- Both generators run as part of `npm run build`, so the exports cannot drift from the data.
 
 ## Before going live
 
@@ -69,7 +71,9 @@ The owner must confirm:
 
 - Supply/resale permission and that the listed source prices/products are still valid.
 - Product availability and final product details.
-- Confirm that illustrative stock photography is appropriate for the live storefront; replace it with licensed, accurate product photos when available.
+- Confirm that AI-generated catalogue imagery is appropriate for the live storefront; replace it with licensed, accurate product photos when available.
+- Confirm each colourway's supplier availability, price and fabric details before any colourway leaves `awaiting-supplier-confirmation`.
+- Proofread every supplier-supplied name, description and claim before publishing, without changing its meaning.
 - Shipping destinations, dispatch process, delivery estimates and charges.
 - Return, exchange and refund eligibility and process.
 - Payment method and timing.

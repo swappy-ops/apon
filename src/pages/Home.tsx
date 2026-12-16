@@ -1,5 +1,5 @@
-import { catalogue, type MerchandisingGroup } from "../../shared/catalogue";
-import { ProductCard } from "../components/ProductCard";
+import { patterns, type MerchandisingGroup } from "../../shared/catalogue";
+import { PatternCard } from "../components/PatternCard";
 import { WeaveMedallion } from "../components/WeaveMedallion";
 import { WovenBorder } from "../components/WovenBorder";
 
@@ -40,12 +40,13 @@ export function Home() {
             <p className="intro-kicker">The Apon collection</p>
             <h2 id="collection-title">Sarees, considered</h2>
           </div>
-          <span>{catalogue.length} prototype pieces</span>
+          <span>{patterns.length} patterns · {patterns.reduce((total, pattern) => total + pattern.colourways.length, 0)} colourways</span>
         </div>
         <p className="collection-note">
-          Ten prototype concepts for a clickable store: illustrative Pexels stock styling and demo
-          amounts, not verified stock or photographs of the listed sarees. Everyday and Festive are
-          storefront groupings for browsing — not historic textile categories.
+          A pattern-first prototype catalogue: each card is a pattern, and its colourways sit inside
+          it. Imagery is supplier catalogue photography or AI-generated catalogue imagery, never a
+          photograph of the listed saree; amounts are demo values, not sale prices. Everyday and
+          Festive are storefront groupings for browsing — not historic textile categories.
         </p>
         {GROUPS.map((group) => (
           <section aria-labelledby={`group-${group.toLowerCase()}`} className="collection-group" key={group}>
@@ -54,9 +55,9 @@ export function Home() {
               <p>{GROUP_NOTES[group]}</p>
             </div>
             <div className="product-grid">
-              {catalogue
-                .filter((product) => product.group === group)
-                .map((product) => <ProductCard key={product.id} product={product} />)}
+              {patterns
+                .filter((pattern) => pattern.group === group)
+                .map((pattern) => <PatternCard key={pattern.id} pattern={pattern} />)}
             </div>
           </section>
         ))}

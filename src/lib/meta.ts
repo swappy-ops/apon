@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getProduct } from "../../shared/catalogue";
+import { getPatternFor } from "../../shared/catalogue";
 import { assetUrl } from "./asset";
 
 /**
@@ -29,12 +29,13 @@ interface RouteMeta {
 function metaFor(pathname: string): RouteMeta {
   const productMatch = pathname.match(/^\/saree\/([^/]+)\/?$/);
   if (productMatch) {
-    const product = getProduct(decodeURIComponent(productMatch[1]));
-    if (product) {
+    const pattern = getPatternFor(decodeURIComponent(productMatch[1]));
+    if (pattern) {
+      const count = pattern.colourways.length;
       return {
-        title: `${product.name} — ${SITE_NAME}`,
-        description: `${product.name}: a prototype ${product.group.toLowerCase()} concept in ${product.colour.toLowerCase()}. Illustrative stock styling, demo amount, not verified stock.`,
-        image: product.image,
+        title: `${pattern.name} — ${SITE_NAME}`,
+        description: `${pattern.name}: a prototype ${pattern.group.toLowerCase()} pattern with ${count} colourway${count === 1 ? "" : "s"}. Catalogue imagery, demo amounts, not verified stock.`,
+        image: pattern.colourways[0].image,
         type: "product",
         canonical: true,
       };
@@ -144,7 +145,7 @@ export function useDocumentMeta(pathname: string): void {
     upsertMeta("property", "og:type", meta.type);
     upsertMeta("property", "og:url", url);
     upsertMeta("property", "og:image", image);
-    upsertMeta("property", "og:image:alt", image ? `Illustrative stock styling for ${meta.title}` : null);
+    upsertMeta("property", "og:image:alt", image ? `Catalogue image for ${meta.title}` : null);
 
     upsertMeta("name", "twitter:card", image ? "summary_large_image" : "summary");
     upsertMeta("name", "twitter:title", meta.title);

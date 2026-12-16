@@ -1,9 +1,10 @@
 // Generates catalogue.csv (Shopify product-import columns) from the same
-// records the storefront reads. Run with: node scripts/build-catalogue-csv.mjs
+// records the storefront reads. One row per colourway, because each colourway
+// is its own SKU. Run with: node scripts/build-catalogue-csv.mjs
 import { readFile, writeFile } from "node:fs/promises";
 
-const products = JSON.parse(
-  await readFile(new URL("../src/data/products.json", import.meta.url), "utf8"),
+const catalogue = JSON.parse(
+  await readFile(new URL("../src/data/catalogue.json", import.meta.url), "utf8"),
 );
 
 const COLUMNS = [
@@ -37,93 +38,71 @@ const COLUMNS = [
   "Status",
 ];
 
-const HANDLES = {
-  c01: "plain-ground-santipuri",
-  c02: "dure",
-  c03: "bhomra-par",
-  c04: "benki-par",
-  c05: "nilambari",
-  c06: "ganga-jamuna",
-  c07: "chandmala",
-  c08: "anshpar",
-  c09: "apon-edit-09",
-  c10: "apon-edit-10",
-};
-
-const IMAGE_FILES = {
-  c01: "plain-ground-santipuri.webp",
-  c02: "dure.webp",
-  c03: "bhomra-par.webp",
-  c04: "benki-par.webp",
-  c05: "nilambari.webp",
-  c06: "ganga-jamuna.webp",
-  c07: "chandmala.webp",
-  c08: "anshpar.webp",
-  c09: "apon-edit-09.webp",
-  c10: "apon-edit-10.webp",
-};
-
 const escapeHtml = (value) =>
   value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-const bodyHtml = (product) =>
+const bodyHtml = (pattern, colourway) =>
   [
-    `<p>${escapeHtml(product.story)}</p>`,
-    `<p><em>${escapeHtml(product.artNote)}</em></p>`,
-    "<p><strong>Prototype concept.</strong> The photo is illustrative Pexels stock styling, not a photograph of this saree. The amount is a demo value, not a sale price. Availability, shipping and payment are confirmed on WhatsApp before payment.</p>",
-    `<p>Source: <a href="${product.storySourceUrl}">${escapeHtml(product.storySourceLabel)}</a></p>`,
+    `<p>${escapeHtml(pattern.summary)}</p>`,
+    `<p><em>${escapeHtml(pattern.artNote)}</em></p>`,
+    `<p><strong>Prototype colourway.</strong> ${escapeHtml(colourway.name)} is one colourway of the ${escapeHtml(pattern.name)} pattern. The image is ${colourway.images[0].kind === "photo" ? "a supplier catalogue photograph" : "AI-generated catalogue imagery"}, not a verified photograph of this saree. The amount is a demo value, not a sale price. Availability is awaiting supplier confirmation; shipping and payment are confirmed on WhatsApp before payment.</p>`,
+    `<p>Source: <a href="${pattern.storySourceUrl}">${escapeHtml(pattern.storySourceLabel)}</a></p>`,
   ].join("");
 
 const price = (paise) => (paise / 100).toFixed(2);
-
 const priceWithMarkup = (sourcePricePaise) => Math.round((sourcePricePaise * 101) / 100);
 
-const rows = products.map((product) => {
-  const handle = HANDLES[product.id];
-  const image = IMAGE_FILES[product.id];
-  if (!handle || !image) throw new Error(`Missing handle or image for ${product.id}`);
+const rows = catalogue.patterns.flatMap((pattern) =>
+  pattern.colourways.map((colourway) => {
+    const handle =
+      pattern.colourways.length === 1 ? pattern.slug : `${pattern.slug}-${colourway.id}`;
+    const image = colourway.images[0].src.split("/").pop();
+    const title = `${pattern.name} · ${colourway.name}`;
 
-  return [
-    handle,
-    product.name,
-    bodyHtml(product),
-    "Apon",
-    "Apparel & Accessories > Clothing > Traditional & Ceremonial Clothing > Saris & Lehengas > Saris",
-    "Saree",
-    [
-      product.group,
-      `colour:${product.colour}`,
-      `swatch:${product.swatch}`,
-      "prototype",
-      "illustrative styling",
-      "demo amount",
-    ].join(", "),
-    "FALSE",
-    "Title",
-    "Default Title",
-    product.id,
-    "500",
-    "shopify",
-    "0",
-    "deny",
-    "manual",
-    price(priceWithMarkup(product.sourcePricePaise)),
-    "",
-    "TRUE",
-    "TRUE",
-    "",
-    `images/apon/${image}`,
-    "1",
-    product.imageAlt,
-    "FALSE",
-    `${product.name} — Apon prototype concept`,
-    `${product.name}: a prototype ${product.group.toLowerCase()} concept in ${product.colour.toLowerCase()}. Illustrative stock styling, demo amount, not verified stock.`,
-    "draft",
-  ];
-});
+    return [
+      handle,
+      title,
+      bodyHtml(pattern, colourway),
+      "Apon",
+      "Apparel & Accessories > Clothing > Traditional & Ceremonial Clothing > Saris & Lehengas > Saris",
+      "Saree",
+      [
+        pattern.group,
+        `pattern:${pattern.name}`,
+        `colour:${colourway.colour}`,
+        `swatch:${colourway.swatch}`,
+        "prototype",
+        colourway.images[0].kind === "photo" ? "supplier photo" : "AI-generated image",
+        "awaiting supplier confirmation",
+        "demo amount",
+      ].join(", "),
+      "FALSE",
+      "Colour",
+      colourway.name,
+      colourway.id,
+      "500",
+      "shopify",
+      "0",
+      "deny",
+      "manual",
+      price(priceWithMarkup(colourway.sourcePricePaise)),
+      "",
+      "TRUE",
+      "TRUE",
+      "",
+      `images/apon/${image}`,
+      "1",
+      colourway.images[0].alt,
+      "FALSE",
+      `${title} — Apon prototype colourway`,
+      `${title}: a prototype ${pattern.group.toLowerCase()} colourway of the ${pattern.name} pattern. Catalogue imagery, demo amount, not verified stock.`,
+      "draft",
+    ];
+  }),
+);
 
 const csvCell = (value) => `"${String(value).replaceAll('"', '""')}"`;
 const csv = [COLUMNS, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
 
 await writeFile(new URL("../catalogue.csv", import.meta.url), `${csv}\r\n`);
-console.log(`catalogue.csv written with ${rows.length} products`);
+console.log(`catalogue.csv written with ${rows.length} colourways`);

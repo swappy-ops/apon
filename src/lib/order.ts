@@ -70,7 +70,7 @@ export function buildOrderMessage(order: OrderDraft): string {
   const items = getCartProducts(order.items);
   const lines = items.map(({ product, qty }, index) => {
     const linePaise = product.pricePaise * qty;
-    return `${index + 1}. ${product.name} [${product.id}]\n   ${qty} x ${formatRupees(product.pricePaise)} = ${formatRupees(linePaise)}`;
+    return `${index + 1}. ${product.displayName} [${product.id}]\n   ${qty} x ${formatRupees(product.pricePaise)} = ${formatRupees(linePaise)}`;
   });
   const subtotal = subtotalPaise(items.map(({ product, qty }) => ({ pricePaise: product.pricePaise, qty })));
   const { customer } = order;

@@ -1,24 +1,46 @@
-# Illustrative stock photo sources
+# Catalogue image sources
 
-The storefront uses these colour-matched Pexels stock photos as **illustrative styling only**. They are not concept art, not photographs of the listed sarees, and the people shown do not endorse Apon. Every product image carries a visible “Illustrative styling · prototype” badge, and the alt text repeats that the photo is not the listed saree.
+The storefront uses images from the supplier's textile archive. Each image is either a **genuine supplier catalogue photograph** or an **AI-generated catalogue image**. Neither is a verified photograph of the listed saree, and the person shown does not endorse Apon. Every image carries a visible badge saying which kind it is, and the alt text repeats it.
 
-All images are from Pexels and were checked against the [Pexels License](https://www.pexels.com/license/). The license permits commercial use without attribution; do not imply endorsement by the people shown.
+## Where the images come from
 
-The Pexels originals are kept outside the build in `docs/originals/` as `c01-photo.webp` … `c10-photo.webp`, so they no longer ship in `dist/`. The storefront reads the semantic copies in `public/images/apon/`:
+The source is `textile_archive_database.html`, the supplier's standalone catalogue database (59 records, `IMG-001` … `IMG-059`), plus the 65 WhatsApp files supplied on 6 December 2026.
 
-| Product | File in `public/images/apon/` | Copied from | Colour reference | Creator | Source |
-| --- | --- | --- | --- | --- | --- |
-| Plain-ground Santipuri | `plain-ground-santipuri.webp` | `docs/originals/c05-photo.webp` | Lavender | Sameer M. Nadkarni | [Pexels photo 29286435](https://www.pexels.com/photo/29286435/) |
-| Dure | `dure.webp` | `docs/originals/c02-photo.webp` | Pink | Sourov Sarker | [Pexels photo 33067055](https://www.pexels.com/photo/33067055/) |
-| Bhomra par | `bhomra-par.webp` | `docs/originals/c03-photo.webp` | Yellow | Mahadev Mandal | [Pexels photo 39007409](https://www.pexels.com/photo/39007409/) |
-| Benki par | `benki-par.webp` | `docs/originals/c04-photo.webp` | Green | Rohit Sharma | [Pexels photo 26587830](https://www.pexels.com/photo/26587830/) |
-| Nilambari | `nilambari.webp` | `docs/originals/c01-photo.webp` | Deep blue | Mahadev Mandal | [Pexels photo 38935727](https://www.pexels.com/photo/38935727/) |
-| Ganga-Jamuna | `ganga-jamuna.webp` | `docs/originals/c06-photo.webp` | Maroon | Sohani Kamat | [Pexels photo 10534134](https://www.pexels.com/photo/10534134/) |
-| Chandmala | `chandmala.webp` | `docs/originals/c07-photo.webp` | Blue | Swarup Photography | [Pexels photo 13408311](https://www.pexels.com/photo/13408311/) |
-| Anshpar | `anshpar.webp` | `docs/originals/c08-photo.webp` | Peach | Faisal Islam | [Pexels photo 9256829](https://www.pexels.com/photo/9256829/) |
-| Apon Edit 09 | `apon-edit-09.webp` | `docs/originals/c09-photo.webp` | Orange | Manish Jangid | [Pexels photo 28943477](https://www.pexels.com/photo/28943477/) |
-| Apon Edit 10 | `apon-edit-10.webp` | `docs/originals/c10-photo.webp` | Red and white | Sourov Sarker | [Pexels photo 30656951](https://www.pexels.com/photo/30656951/) |
+- **59 of the 65 WhatsApp files are byte-identical to the archive records** (SHA-256). The archive was built from exactly this set.
+- One WhatsApp pair is a duplicate of itself, so the 65 files hold **64 unique images**.
+- **10 are genuine photographs:** six flat lays carrying a `vivo X90 | ZEISS` watermark and a `Nov 24, 2023` timestamp, three studio model shots, and one phone video still.
+- **54 are AI-generated:** every one carries the Google sparkle watermark and shares one model, one stool, one potted plant, one backdrop and one floor.
 
-Each semantic file is the largest `src`. Next to it sit WebP variants at 600, 900 and 1200 pixels wide (`<name>-600.webp`, `<name>-900.webp`, `<name>-1200.webp`, quality 80), used through `srcset`/`sizes` so a phone downloads the small file. Regenerate them from the semantic file with any WebP encoder at those widths; the originals in `docs/originals/` are the untouched Pexels downloads.
+The archive's own header calls these "the real WhatsApp catalogue files". That is true of the 10 genuine images and false of the 54 generated ones. Do not describe a generated image as a supplier photograph, and do not remove the watermark.
+
+The full per-image classification, including the eight probable duplicate colourways that were merged, is in [`docs/catalogue/image-classification.md`](../../docs/catalogue/image-classification.md).
+
+## Coverage
+
+| Pattern | Colourways | Images | Genuine photos | AI images |
+| --- | --- | --- | --- | --- |
+| p01 Plain-ground Santipuri | 1 | 1 | 0 | 1 |
+| p02 Dure | 1 | 2 | 0 | 2 |
+| p03 Bhomra par | 1 | 2 | 2 | 0 |
+| p04 Benki par | 1 | 1 | 1 | 0 |
+| p05 Nilambari | 1 | 1 | 0 | 1 |
+| p06 Ganga-Jamuna | 1 | 1 | 0 | 1 |
+| p07 Chandmala | 1 | 1 | 1 | 0 |
+| p08 Anshpar | 1 | 1 | 1 | 0 |
+| p09 Apon Edit 09 | 1 | 2 | 0 | 2 |
+| p10 Apon Edit 10 | 1 | 2 | 2 | 0 |
+| p11 Buti field, magenta and orange border | 1 | 2 | 2 | 0 |
+| p12 Buti field, contrast border, diamond-grid pallu | 23 | 27 | 1 | 26 |
+| p13 Ikat diamond grid | 7 | 7 | 0 | 7 |
+| p14 Square grid | 3 | 3 | 0 | 3 |
+| p15 Chevron | 3 | 3 | 0 | 3 |
+| p16 Buti field, temple border | 6 | 8 | 0 | 8 |
+| **Total** | **53** | **64** | **10** | **54** |
+
+## Files
+
+Each image ships as a semantic WebP plus 600, 900 and 1200 pixel wide variants (`<name>-600.webp`, `<name>-900.webp`, `<name>-1200.webp`, quality 80), used through `srcset`/`sizes` so a phone downloads the small file. A second view of the same saree is `<name>-2.webp` with the same variants.
+
+The untouched source JPEGs are kept outside the build in `docs/originals/` under their archive keys (`IMG-001.jpg` … `IMG-059.jpg`, `REAL-*.jpg`), so they do not ship in `dist/`.
 
 The tiny `c01.webp` … `c10.webp` files are unused colour placeholders kept for reference.

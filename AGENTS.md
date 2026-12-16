@@ -14,6 +14,15 @@ Standing rules for this repository. Commands, deployment and Phase 1 boundaries:
 - Preserve the order flow: bag in `localStorage`, checkout details in `sessionStorage`, order handoff as a prefilled WhatsApp message the customer sends. No payment collection, no backend.
 - The personal WhatsApp test recipient exists only in local, uncommitted configuration. It is compiled into the client build — never commit it to source, docs, or env files.
 
+## Catalogue publishing
+
+- The catalogue is **pattern-first**: a pattern is the parent card, a colourway is the SKU. Never flatten colourways into duplicate pattern cards, and never split one colourway across two patterns.
+- Every colourway stays `awaiting-supplier-confirmation` until the supplier confirms availability, price and fabric. Do not invent stock, composition, price or availability.
+- Supplier-supplied names, descriptions and claims must be **proofread before publishing, without changing their meaning**. Fix spelling and grammar; never rewrite a claim into a stronger one.
+- Imagery is either a genuine supplier photograph or an AI-generated catalogue image. Label each one for what it is, never present generated imagery as a supplier photograph, and never remove a provenance watermark.
+- Provisional pattern names describe visible construction only. No historic, regional or motif claim may be attached to a pattern that has no source.
+- Regenerate `catalogue.html` and `catalogue.csv` whenever the data changes; `npm run build` does it.
+
 ## Visual work
 
 - Typography, palette and motion rules: [src/README.md](src/README.md).

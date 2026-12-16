@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/copy-catalogue.mjs",
+    "build": "tsc -b && node scripts/build-catalogue-html.mjs && node scripts/build-catalogue-csv.mjs && vite build && node scripts/copy-catalogue.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
@@ -33,3 +33,4 @@
     "ws": "^8.23.1"
   }
 }
+

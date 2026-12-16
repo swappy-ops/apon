@@ -190,6 +190,19 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
 .product-detail-copy h1 { max-width: 520px; font-size: clamp(44px, 5.3vw, 66px); line-height: 0.98; }
 .detail-price { margin: 22px 0 24px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .detail-rule { height: 1px; background: var(--gold); }
+.detail-sku { margin: -14px 0 20px; color: var(--muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.product-detail-media { display: grid; gap: 12px; }
+.gallery-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gallery-thumb { display: block; width: 72px; aspect-ratio: 4 / 5; padding: 0; border: 1px solid var(--line); background: var(--paper); cursor: pointer; overflow: hidden; }
+.gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery-thumb[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.colourway-picker { margin: 22px 0 6px; padding: 0; border: 0; }
+.colourway-picker legend { padding: 0; color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.colourway-picker legend span { margin-left: 8px; letter-spacing: 0; text-transform: none; }
+.colourway-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.colourway-option { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 12px; cursor: pointer; }
+.colourway-option[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.colourway-swatch { width: 14px; height: 14px; border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 50%; }
 .product-facts { margin: 5px 0 0; }
 .product-facts > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .product-facts dt { color: var(--muted); font-size: 13px; }
@@ -764,7 +777,7 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
   .hero-medallion { display: none; }
 }
 
-/* Bag thumbnails carry the illustrative-photo disclosure as a compact corner badge. */
+/* Bag thumbnails carry the AI-generated-image disclosure as a compact corner badge. */
 .bag-item-image .photo-disclaimer {
   right: auto;
   bottom: 4px;
