@@ -26,7 +26,8 @@ Standing rules for this repository. Commands, deployment and Phase 1 boundaries:
 ## Visual work
 
 - Typography, palette and motion rules: [src/README.md](src/README.md).
-- Apply visual changes to every storefront route — home, product, bag, checkout, confirmation — so the screens stay consistent, and never change commerce behavior, product data, or the order flow as part of visual work.
+- The current storefront direction is the target. The Figma file `kVokGqXTIVBgTxFZPn5GmB` (Apon — Saree Storefront) is an earlier wireframe reference, not a spec: do not restyle the site to match its nav labels, light hero or collection panels unless the owner asks for that redesign explicitly.
+- Apply visual changes to every storefront route — home, product, bag, checkout, confirmation, tracking — so the screens stay consistent, and never change commerce behavior, product data, or the order flow as part of visual work.
 
 ## Server and payments
 
