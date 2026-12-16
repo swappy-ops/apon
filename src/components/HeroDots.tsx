@@ -8,10 +8,11 @@ import { useEffect, useRef, type CSSProperties } from "react";
  *   midground   warm ivory / lavender    medium, tranquil
  *   background  soft cyan / periwinkle   tiny distant specks, ultra-slow
  *
- * Motion is fluid, never linear: each dot sways on two sine/cosine waves, the
- * whole field turns on a very slow orbital drift around the hero centre, and
- * every dot breathes on its own staggered opacity cycle. `prefers-reduced-
- * motion` leaves the field at rest.
+ * Motion is smooth value noise, not a sine: every dot samples the noise field
+ * at its own frequency and seed, so no two dots share a rhythm and none of
+ * them traces a recognisable wave. A very slow orbital drift turns the whole
+ * field around the hero centre, and each dot breathes on its own staggered
+ * opacity cycle. `prefers-reduced-motion` leaves the field at rest.
  */
 type LayerSpec = {
   colors: string[];
@@ -32,7 +33,7 @@ const LAYERS: LayerSpec[] = [
     opacity: 0.8,
     glow: 9,
     count: 14,
-    amp: 18,
+    amp: 22,
     breathe: [0.5, 0.9],
   },
   {
@@ -42,7 +43,7 @@ const LAYERS: LayerSpec[] = [
     opacity: 0.5,
     glow: 6,
     count: 26,
-    amp: 13,
+    amp: 16,
     breathe: [0.35, 0.7],
   },
   {
@@ -52,7 +53,7 @@ const LAYERS: LayerSpec[] = [
     opacity: 0.3,
     glow: 3,
     count: 80,
-    amp: 8,
+    amp: 10,
     breathe: [0.2, 0.45],
   },
 ];
@@ -65,12 +66,12 @@ type Dot = {
   opacity: number;
   glow: number;
   amp: number;
-  w1: number;
-  w2: number;
-  p1: number;
-  p2: number;
-  p3: number;
+  fx: number;
+  fy: number;
+  sx: number;
+  sy: number;
   breathe: number;
+  phase: number;
 };
 
 /** Deterministic spread so the field looks the same on every load. */
@@ -91,12 +92,14 @@ function buildDots(): Dot[] {
         opacity: layer.opacity,
         glow: layer.glow,
         amp: layer.amp * (0.7 + rand() * 0.6),
-        w1: 0.18 + rand() * 0.22,
-        w2: 0.1 + rand() * 0.16,
-        p1: rand() * Math.PI * 2,
-        p2: rand() * Math.PI * 2,
-        p3: rand() * Math.PI * 2,
+        // Every dot gets its own noise frequency and seed: different rhythms,
+        // so the field reads as polyrhythmic rather than one shared wave.
+        fx: 0.035 + rand() * 0.09,
+        fy: 0.04 + rand() * 0.11,
+        sx: rand() * 1000,
+        sy: rand() * 1000,
         breathe: layer.breathe[0] + rand() * (layer.breathe[1] - layer.breathe[0]),
+        phase: rand() * Math.PI * 2,
       });
     }
   }
@@ -108,6 +111,19 @@ const DOTS = buildDots();
 /** A very slow turn of the whole field around the hero centre. */
 const GLOBAL_SWAY = 0.05;
 const GLOBAL_SPEED = 0.05;
+
+/** Smooth 1D value noise in [0, 1): no period, no visible sine. */
+function hash(n: number): number {
+  const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return s - Math.floor(s);
+}
+
+function noise1(x: number): number {
+  const i = Math.floor(x);
+  const f = x - i;
+  const u = f * f * (3 - 2 * f);
+  return hash(i) * (1 - u) + hash(i + 1) * u;
+}
 
 export function HeroDots() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -152,15 +168,21 @@ export function HeroDots() {
         let x = cx + rx * cos - ry * sin;
         let y = cy + rx * sin + ry * cos;
 
-        // Two sine/cosine waves per axis: a gentle sway with no straight lines.
-        x += dot.amp * Math.sin(t * dot.w1 + dot.p1) + dot.amp * 0.55 * Math.cos(t * dot.w2 + dot.p2);
-        y += dot.amp * Math.cos(t * dot.w1 + dot.p1 * 1.3) + dot.amp * 0.55 * Math.sin(t * dot.w2 + dot.p2 * 1.7);
+        // Two octaves of value noise per axis, sampled at this dot's own
+        // frequency and seed. The sum is smooth but never repeats, and no two
+        // dots share a rhythm.
+        const nx = noise1(t * dot.fx + dot.sx) * 2 - 1;
+        const ny = noise1(t * dot.fy + dot.sy) * 2 - 1;
+        const nx2 = noise1(t * dot.fx * 2.7 + dot.sx * 1.9) * 2 - 1;
+        const ny2 = noise1(t * dot.fy * 2.3 + dot.sy * 1.3) * 2 - 1;
+        x += dot.amp * (0.72 * nx + 0.28 * nx2);
+        y += dot.amp * (0.72 * ny + 0.28 * ny2);
 
         x = Math.min(width - 3, Math.max(3, x));
         y = Math.min(height - 3, Math.max(3, y));
 
         // Staggered breathing opacity.
-        const opacity = dot.opacity * (0.75 + 0.25 * Math.sin(t * dot.breathe + dot.p3));
+        const opacity = dot.opacity * (0.75 + 0.25 * Math.sin(t * dot.breathe + dot.phase));
 
         dot.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
         dot.el.style.opacity = opacity.toFixed(3);
