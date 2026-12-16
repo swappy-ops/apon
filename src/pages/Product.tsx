@@ -76,18 +76,19 @@ export function Product() {
           ) : null}
         </div>
         <section className="product-detail-copy">
-          <p className="intro-kicker">
-            {pattern.kind === "researched" ? "Researched concept" : "Provisional pattern"}
-          </p>
+          <p className="intro-kicker">{pattern.group}</p>
           <h1>{pattern.name}</h1>
-          <p className="detail-price">{formatRupees(selected.pricePaise)}</p>
-          <p className="detail-sku">SKU {selected.id.toUpperCase()} · {selected.colour}</p>
+          <p className="detail-price">
+            {formatRupees(selected.pricePaise)}
+            {selected.priceConfirmed ? null : (
+              <span className="price-status"> · confirmed with the seller before payment</span>
+            )}
+          </p>
+          <p className="detail-sku">SKU {selected.id.toUpperCase()}</p>
           <div className="detail-rule" />
 
           <fieldset className="colourway-picker">
-            <legend>
-              Colourway <span>{pattern.colourways.length} available</span>
-            </legend>
+            <legend>Colourway</legend>
             <div className="colourway-options">
               {pattern.colourways.map((colourway) => (
                 <button
@@ -127,9 +128,7 @@ export function Product() {
             story={pattern.story}
           />
           <p className="availability-note">
-            Prototype concept item: the amount shown is a demo value, not a sale price, and this
-            colourway is awaiting supplier confirmation. Product details, availability, shipping and
-            payment are confirmed with you on WhatsApp before payment.
+            Availability, fabric and dispatch are confirmed with you on WhatsApp before payment.
           </p>
           <button className="button button-primary add-button" onClick={addToBag} type="button">
             <span>Add to bag</span>

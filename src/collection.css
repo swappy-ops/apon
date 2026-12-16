@@ -2,8 +2,8 @@
  * Apon — storefront design layer.
  * Loaded after styles.css; refines the existing palette and components
  * without replacing them. New styles: collection pages, header behaviour,
- * collection tiles, card swatch rows. No new colours are introduced: every
- * rule reuses the custom properties already defined in styles.css.
+ * collection tiles, product-card framing, the colour filter. No new colours
+ * are introduced: every rule reuses the custom properties in styles.css.
  */
 
 /* ---- Sticky, translucent header ---- */
@@ -32,29 +32,13 @@
 
 .collection-head .intro-kicker { margin-bottom: 8px; }
 
-.collection-head-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 24px;
-}
-
-.collection-head-row h1 {
+.collection-head h1 {
   margin: 0;
   font-family: var(--display);
   font-size: clamp(46px, 6vw, 72px);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 0.98;
-}
-
-.collection-count {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .collection-head-note {
@@ -65,16 +49,20 @@
   line-height: 1.7;
 }
 
+/* ---- Colour filter: swatches first, names on hover or focus ---- */
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 28px 0 10px;
+  gap: 10px 14px;
+  margin: 26px 0 30px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .filter-label {
-  margin-right: 6px;
   color: var(--muted);
   font-size: 11px;
   font-weight: 600;
@@ -82,35 +70,117 @@
   text-transform: uppercase;
 }
 
-.filter-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 6px 13px;
+.filter-all {
+  min-height: 34px;
+  padding: 0 13px;
   border: 1px solid var(--line);
   background: var(--paper);
   color: var(--ink);
   font-size: 12px;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 
-.filter-chip:hover { border-color: var(--muted); }
-.filter-chip[aria-pressed="true"] {
+.filter-all:hover { border-color: var(--muted); }
+
+.filter-all[aria-pressed="true"] {
   border-color: var(--ink);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
 }
 
-.chip-dot {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 12px;
-  border: 1px solid rgba(0, 0, 0, 0.18);
+.filter-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filter-swatch {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.filter-swatch-dot {
+  width: 21px;
+  height: 21px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface);
+  transition: box-shadow 160ms ease, transform 160ms ease;
 }
 
-.collection-meta { margin: 0 0 26px; color: var(--muted); font-size: 12px; }
+.filter-swatch:hover .filter-swatch-dot { transform: scale(1.12); }
+
+.filter-swatch[aria-pressed="true"] .filter-swatch-dot {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink);
+}
+
+/* The name is a tooltip, so the row stays compact and never reflows. Touch
+   devices get the name from the active-filter readout instead of a stuck hover. */
+.filter-swatch-name {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 3px 7px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.filter-swatch:focus-visible .filter-swatch-name { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .filter-swatch:hover .filter-swatch-name { opacity: 1; }
+}
+
+.filter-active {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-active::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sindoor);
+  content: "";
+}
+
+.filter-clear {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.filter-clear:hover { border-color: var(--ink); color: var(--ink); }
 
 .collection-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
@@ -132,30 +202,36 @@
   line-height: 1.7;
 }
 
-/* ---- Pattern cards: colourway swatch row ---- */
+/* ---- Pattern cards: name and dominant colour on one line ---- */
 
-.product-card-swatches {
+.product-card-heading {
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.product-card-colour {
+  flex: 0 0 auto;
+  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin: 7px 0 2px;
+  padding-top: 4px;
 }
 
 .product-card-swatch {
-  width: 12px;
-  height: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.14);
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
   border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--surface);
 }
 
-.product-card-swatch-more {
-  width: auto;
-  padding: 0 6px;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 9px;
-  line-height: 16px;
+.product-card-price { margin-top: auto; }
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover { border-color: #B9AE9F; box-shadow: 0 12px 28px rgba(31, 27, 24, 0.07); }
+  .product-card-link:hover .product-art-image { transform: scale(1.07); }
 }
 
 /* ---- Home: collection tiles ---- */
@@ -163,7 +239,7 @@
 .collection-tiles {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: clamp(14px, 2vw, 22px);
   max-width: 1420px;
   margin: 0 auto;
   padding: clamp(28px, 5vw, 56px) clamp(20px, 6vw, 88px) 0;
@@ -174,6 +250,7 @@
   display: block;
   aspect-ratio: 5 / 3;
   overflow: hidden;
+  border: 1px solid rgba(27, 35, 80, 0.22);
   background: var(--indigo);
   color: var(--ivory);
   text-decoration: none;
@@ -186,26 +263,49 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
-  transition: transform 320ms var(--ease-out);
+  object-position: center 68%;
+  transition: transform 420ms var(--ease-out);
 }
 
+.collection-tile[data-group="Festive"] .collection-tile-image { object-position: center 64%; }
+
+/* A soft scrim keeps the copy legible without hiding the weave. */
 .collection-tile::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(75deg, rgba(27, 35, 80, 0.86) 0%, rgba(27, 35, 80, 0.55) 46%, rgba(27, 35, 80, 0.12) 100%);
+  background:
+    linear-gradient(180deg, rgba(27, 35, 80, 0) 34%, rgba(27, 35, 80, 0.78) 100%),
+    linear-gradient(90deg, rgba(27, 35, 80, 0.5) 0%, rgba(27, 35, 80, 0) 58%);
   content: "";
+}
+
+/* A hairline inside the frame gives the tile depth without a heavy border. */
+.collection-tile::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 1px solid rgba(250, 247, 242, 0.16);
+  content: "";
+  pointer-events: none;
 }
 
 .collection-tile-copy {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 4px;
   padding: clamp(18px, 3vw, 34px);
+}
+
+.collection-tile-kicker {
+  color: rgba(250, 247, 242, 0.72);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .collection-tile-copy h2 {
@@ -216,8 +316,6 @@
   letter-spacing: -0.02em;
   line-height: 1;
 }
-
-.collection-tile-copy p { margin: 0; max-width: 320px; color: var(--ivory); font-size: 12px; line-height: 1.6; }
 
 .collection-tile-cta {
   margin-top: 8px;
@@ -236,11 +334,18 @@
 .collection-tile:focus-visible { outline: 3px solid var(--sindoor); outline-offset: 3px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .collection-tile:hover .collection-tile-image { transform: scale(1.03); }
+  .collection-tile:hover .collection-tile-image { transform: scale(1.035); }
   .collection-tile:hover .collection-tile-cta::after { translate: 4px 0; }
 }
 
-.view-all-line { margin: 26px 0 0; }
+/* ---- Home: view-all link sits under the group divider ---- */
+
+/* Four previews fill one row instead of leaving a fifth column empty. */
+@media (min-width: 641px) {
+  .shantipur-home .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.view-all-line { margin: 14px 0 24px; }
 
 .view-all-link { display: inline-flex; align-items: center; gap: 8px; }
 .view-all-link::after { content: "→"; }
@@ -261,20 +366,20 @@
 
 @media (max-width: 640px) {
   .collection-page { padding: 30px 16px 70px; }
-  .collection-head-row h1 { font-size: 44px; }
-  .filter-bar { gap: 7px; }
-  .filter-chip { min-height: 40px; }
-  /* With five nav links, keep only Shop all and Bag on phones; Policies
-     stays reachable from the footer. */
-  .main-nav a:nth-child(2),
-  .main-nav a:nth-child(3),
-  .main-nav a:nth-child(4) { display: none; }
+  .collection-head h1 { font-size: 44px; }
+  .filter-bar { gap: 8px 10px; padding: 10px 11px; }
+  .filter-swatch { width: 38px; height: 38px; }
+  .filter-swatch-dot { width: 23px; height: 23px; }
+  .filter-active { margin-left: 0; }
   .collection-tiles { grid-template-columns: 1fr; gap: 14px; padding: 24px 16px 0; }
+  .collection-tile { aspect-ratio: 4 / 3; }
   .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
   .collection-honesty { margin-top: 44px; }
+  .product-card-heading { min-height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .collection-tile-image,
-  .collection-tile-cta::after { transition: none; }
+  .collection-tile-cta::after,
+  .product-art-image { transition: none; }
 }

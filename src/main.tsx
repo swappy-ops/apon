@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { CartProvider, useCart } from "./components/CartProvider";
 import { Header } from "./components/Header";
 import { MobileBagBar } from "./components/MobileBagBar";
@@ -11,8 +11,8 @@ import { Collection } from "./pages/Collection";
 import { Checkout } from "./pages/Checkout";
 import { Confirm } from "./pages/Confirm";
 import { Home } from "./pages/Home";
+import { HowToOrder } from "./pages/HowToOrder";
 import { NotFound } from "./pages/NotFound";
-import { Policies } from "./pages/Policies";
 import { Product } from "./pages/Product";
 import { Track } from "./pages/Track";
 import "./styles.css";
@@ -56,14 +56,16 @@ function StoreLayout() {
         <Route element={<Checkout />} path="/checkout" />
         <Route element={<Confirm />} path="/confirm" />
         <Route element={<Track />} path="/track/:id" />
-        <Route element={<Policies />} path="/policies" />
+        <Route element={<HowToOrder />} path="/how-to-order" />
+        {/* The old Policies page became How to Order; keep the address working. */}
+        <Route element={<Navigate replace to="/how-to-order" />} path="/policies" />
         <Route element={<NotFound />} path="*" />
       </Routes>
       {toast ? <div className="store-toast" key={toast} role="status">{toast}</div> : null}
       <footer className="site-footer">
         <Link className="footer-wordmark" to="/">Apon<span className="wordmark-period">.</span><span className="wordmark-bn" lang="bn">আপন</span></Link>
         <p>A design tribute to Shantipur, Nadia.</p>
-        <Link to="/policies">Policies & contact</Link>
+        <Link to="/how-to-order">How to Order</Link>
       </footer>
       {showMobileBar ? <MobileBagBar cart={cart} /> : null}
     </div>

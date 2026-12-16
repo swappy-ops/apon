@@ -17,16 +17,16 @@ export function Header() {
         <NavLink to="/sarees"><LoomIcon className="nav-icon" />Shop all</NavLink>
         <NavLink to="/everyday"><ShuttleIcon className="nav-icon" />Everyday</NavLink>
         <NavLink to="/festive"><SpindleIcon className="nav-icon" />Festive</NavLink>
-        <NavLink to="/policies">Policies</NavLink>
-        <Link
-          aria-current={pathname === "/bag" ? "page" : undefined}
-          aria-label={`Bag${count ? `, ${count} ${count === 1 ? "item" : "items"}` : ""}`}
-          className="bag-link"
-          to="/bag"
-        >
-          Bag <span className="bag-count" key={count}>{count}</span>
-        </Link>
+        <NavLink to="/how-to-order">How to Order</NavLink>
       </nav>
+      <Link
+        aria-current={pathname === "/bag" ? "page" : undefined}
+        aria-label={`Bag${count ? `, ${count} ${count === 1 ? "item" : "items"}` : ""}`}
+        className="bag-link"
+        to="/bag"
+      >
+        Bag <span className="bag-count" key={count}>{count}</span>
+      </Link>
     </header>
   );
 }

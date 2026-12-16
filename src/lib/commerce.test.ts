@@ -1,16 +1,21 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { catalogue, patterns, priceWithMarkup } from "../../shared/catalogue";
+import { catalogue, patterns, pricing } from "../../shared/catalogue";
 import { normalizeCart } from "./cart";
 import { formatRupees, subtotalPaise } from "./money";
 import { buildOrderMessage, buildWhatsAppUrl, createOrderDraft, createOrderReference } from "./order";
 import { validateMobile, validatePin, type CheckoutDetails } from "./validate";
 
 describe("Apon catalogue prices", () => {
-  it("keeps every demo amount as integer paise with the A-1.01 markup", () => {
+  it("applies the selling price to every colourway and keeps supplier cost separate", () => {
     expect(catalogue).toHaveLength(52);
+    expect(pricing.sellingPricePaise).toBe(165000);
     expect(catalogue.every((colourway) => Number.isSafeInteger(colourway.pricePaise))).toBe(true);
-    expect(catalogue.every((colourway) => colourway.pricePaise === priceWithMarkup(colourway.sourcePricePaise))).toBe(true);
+    expect(catalogue.every((colourway) => colourway.pricePaise === pricing.sellingPricePaise)).toBe(true);
+    expect(catalogue.every((colourway) => colourway.priceConfirmed === pricing.confirmed)).toBe(true);
+    // Supplier cost is still recorded per colourway and is not the selling price.
+    expect(catalogue.every((colourway) => Number.isSafeInteger(colourway.sourcePricePaise))).toBe(true);
+    expect(catalogue.some((colourway) => colourway.sourcePricePaise !== colourway.pricePaise)).toBe(true);
   });
 
   it("keeps sixteen patterns, each with sourced stories and at least one colourway", () => {
@@ -49,7 +54,8 @@ describe("Apon catalogue prices", () => {
       { pricePaise: catalogue[0].pricePaise, qty: 2 },
       { pricePaise: catalogue[6].pricePaise, qty: 1 },
     ];
-    expect(subtotalPaise(products)).toBe(231997);
+    expect(subtotalPaise(products)).toBe(495000);
+    expect(formatRupees(495000)).toBe("₹4,950");
     expect(formatRupees(231997)).toBe("₹2,319.97");
   });
 
@@ -122,6 +128,6 @@ describe("order reference and WhatsApp message", () => {
     expect(message).toContain("Hello Apon, I'd like to order.");
     expect(message).not.toContain("Cott");
     expect(message).toContain("12 & 4 # Road\nWing ₹");
-    expect(message).toContain("1 x ₹705.99 = ₹705.99");
+    expect(message).toContain("1 x ₹1,650 = ₹1,650");
   });
 });

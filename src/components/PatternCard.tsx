@@ -3,6 +3,10 @@ import type { Pattern } from "../../shared/catalogue";
 import { formatRupees } from "../lib/money";
 import { ProductArt } from "./ProductArt";
 
+/**
+ * One card per pattern. The name and the dominant colour sit on one line, and
+ * the price holds the same position on every card so a grid reads as a grid.
+ */
 export function PatternCard({ pattern }: { pattern: Pattern }) {
   const first = pattern.colourways[0];
   const prices = pattern.colourways.map((colourway) => colourway.pricePaise);
@@ -16,14 +20,20 @@ export function PatternCard({ pattern }: { pattern: Pattern }) {
           <ProductArt product={first} />
         </div>
         <div className="product-card-copy">
-          <h4>{pattern.name}</h4>
-          <div aria-hidden="true" className="product-card-swatches">
-            <span
-              className="product-card-swatch"
-              style={{ background: first.swatch || "#D8D0C4" }}
-            />
+          <div className="product-card-heading">
+            <h4>{pattern.name}</h4>
+            <span className="product-card-colour" title={first.colour}>
+              <span
+                aria-hidden="true"
+                className="product-card-swatch"
+                style={{ background: first.swatch || "#D8D0C4" }}
+              />
+              <span className="sr-only">Colour: {first.colour}</span>
+            </span>
           </div>
-          <strong>{low === high ? formatRupees(low) : `${formatRupees(low)} – ${formatRupees(high)}`}</strong>
+          <strong className="product-card-price">
+            {low === high ? formatRupees(low) : `${formatRupees(low)} – ${formatRupees(high)}`}
+          </strong>
         </div>
       </Link>
     </article>

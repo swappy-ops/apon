@@ -163,7 +163,7 @@ export function Checkout() {
           {errors.consent ? <p className="field-error consent-error" id="consent-error" role="alert">{errors.consent}</p> : null}
           <p className="privacy-note">
             Your details are sent to the store to record the order and are included only in the message you choose to send.
-            <Link to="/policies#privacy"> Read privacy notes</Link>
+            <Link to="/how-to-order#privacy"> Read privacy notes</Link>
           </p>
           {submitError ? <p className="field-error" role="alert">{submitError}</p> : null}
           <button className="button button-primary checkout-submit" disabled={submitting} type="submit">

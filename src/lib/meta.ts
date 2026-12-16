@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getPatternFor, patterns } from "../../shared/catalogue";
+import { getPatternFor } from "../../shared/catalogue";
 import { assetUrl } from "./asset";
 
 /**
@@ -15,7 +15,6 @@ import { assetUrl } from "./asset";
 const SITE_NAME = "Apon (আপন)";
 const DEFAULT_DESCRIPTION =
   "A considered edit of sarees from Apon (আপন). Browse the collection and confirm availability with us on WhatsApp.";
-
 interface RouteMeta {
   title: string;
   description: string;
@@ -31,10 +30,9 @@ function metaFor(pathname: string): RouteMeta {
   if (productMatch) {
     const pattern = getPatternFor(decodeURIComponent(productMatch[1]));
     if (pattern) {
-      const count = pattern.colourways.length;
       return {
         title: `${pattern.name} — ${SITE_NAME}`,
-        description: `${pattern.name}: a prototype ${pattern.group.toLowerCase()} pattern with ${count} colourway${count === 1 ? "" : "s"}. Catalogue imagery, demo amounts, not verified stock.`,
+        description: `${pattern.name}: a ${pattern.group.toLowerCase()} saree from the Apon collection. Availability and price are confirmed with the seller before payment.`,
         image: pattern.colourways[0].image,
         type: "product",
         canonical: true,
@@ -42,7 +40,7 @@ function metaFor(pathname: string): RouteMeta {
     }
     return {
       title: `Saree not found — ${SITE_NAME}`,
-      description: "This saree is not part of the Apon prototype collection.",
+      description: "This saree is not part of the Apon collection.",
       type: "website",
       canonical: false,
       noindex: true,
@@ -60,21 +58,22 @@ function metaFor(pathname: string): RouteMeta {
     case "/sarees":
       return {
         title: `Shop all sarees — ${SITE_NAME}`,
-        description: `Every pattern in the Apon collection: ${patterns.length} patterns and ${patterns.reduce((total, pattern) => total + pattern.colourways.length, 0)} colourways, filterable by colour.`,
+        description: "Every saree in the Apon collection, filterable by colour.",
         type: "website",
         canonical: true,
       };
     case "/everyday":
       return {
         title: `Everyday sarees — ${SITE_NAME}`,
-        description: `The Everyday grouping: ${patterns.filter((pattern) => pattern.group === "Everyday").length} low-ornament patterns, browsable by colour.`,
+        description: "Celebrate beauty in everyday dressing: the Apon Everyday collection, browsable by colour.",
         type: "website",
         canonical: true,
       };
     case "/festive":
       return {
         title: `Festive sarees — ${SITE_NAME}`,
-        description: `The Festive grouping: ${patterns.filter((pattern) => pattern.group === "Festive").length} border-and-body patterns, browsable by colour.`,
+        description:
+          "A little more colour for the moments worth celebrating: the Apon Festive collection, browsable by colour.",
         type: "website",
         canonical: true,
       };
@@ -99,18 +98,19 @@ function metaFor(pathname: string): RouteMeta {
         type: "website",
         canonical: false,
       };
+    case "/how-to-order":
     case "/policies":
       return {
-        title: `Policies & contact — ${SITE_NAME}`,
+        title: `How to Order — ${SITE_NAME}`,
         description:
-          "Shipping, returns, payment and privacy for the Apon prototype storefront, confirmed on WhatsApp before payment.",
+          "The weaving tradition, how a Santipuri saree is put together, and how an order is confirmed, paid for and delivered.",
         type: "website",
         canonical: true,
       };
     default:
       return {
         title: `Page not found — ${SITE_NAME}`,
-        description: "This page is not part of the Apon prototype storefront.",
+        description: "This page is not part of the Apon storefront.",
         type: "website",
         canonical: false,
         noindex: true,

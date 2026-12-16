@@ -3,10 +3,13 @@ export function formatRupees(paise: number): string {
     throw new TypeError("Money must be a safe integer amount in paise.");
   }
 
+  // Whole-rupee amounts read as ₹1,650; only show paise when there are any.
+  const hasPaise = paise % 100 !== 0;
+
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
-    minimumFractionDigits: 2,
+    minimumFractionDigits: hasPaise ? 2 : 0,
     maximumFractionDigits: 2,
   }).format(paise / 100);
 }

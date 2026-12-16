@@ -45,12 +45,14 @@ const bodyHtml = (pattern, colourway) =>
   [
     `<p>${escapeHtml(pattern.summary)}</p>`,
     `<p><em>${escapeHtml(pattern.artNote)}</em></p>`,
-    `<p><strong>Prototype colourway.</strong> ${escapeHtml(colourway.name)} is one colourway of the ${escapeHtml(pattern.name)} pattern. The image is ${colourway.images[0].kind === "photo" ? "a supplier catalogue photograph" : "AI-generated catalogue imagery"}, not a verified photograph of this saree. The amount is a demo value, not a sale price. Availability is awaiting supplier confirmation; shipping and payment are confirmed on WhatsApp before payment.</p>`,
+    `<p><strong>Colourway.</strong> ${escapeHtml(colourway.name)} is one colourway of the ${escapeHtml(pattern.name)} pattern. The image is ${colourway.images[0].kind === "photo" ? "a supplier catalogue photograph" : "AI-generated catalogue imagery"}, not a verified photograph of this saree. The price is confirmed with the seller before payment. Availability is awaiting supplier confirmation; shipping and payment are confirmed on WhatsApp before payment.</p>`,
     `<p>Source: <a href="${pattern.storySourceUrl}">${escapeHtml(pattern.storySourceLabel)}</a></p>`,
   ].join("");
 
 const price = (paise) => (paise / 100).toFixed(2);
-const priceWithMarkup = (sourcePricePaise) => Math.round((sourcePricePaise * 101) / 100);
+// The storefront's selling price lives in the catalogue's pricing block; the
+// supplier cost on each colourway stays separate.
+const sellingPricePaise = catalogue.pricing?.sellingPricePaise ?? 165000;
 
 const rows = catalogue.patterns.flatMap((pattern) =>
   pattern.colourways.map((colourway) => {
@@ -74,7 +76,7 @@ const rows = catalogue.patterns.flatMap((pattern) =>
         "prototype",
         colourway.images[0].kind === "photo" ? "supplier photo" : "AI-generated image",
         "awaiting supplier confirmation",
-        "demo amount",
+        "price confirmed with seller",
       ].join(", "),
       "FALSE",
       "Colour",
@@ -85,7 +87,7 @@ const rows = catalogue.patterns.flatMap((pattern) =>
       "0",
       "deny",
       "manual",
-      price(priceWithMarkup(colourway.sourcePricePaise)),
+      price(sellingPricePaise),
       "",
       "TRUE",
       "TRUE",
@@ -94,8 +96,8 @@ const rows = catalogue.patterns.flatMap((pattern) =>
       "1",
       colourway.images[0].alt,
       "FALSE",
-      `${title} — Apon prototype colourway`,
-      `${title}: a prototype ${pattern.group.toLowerCase()} colourway of the ${pattern.name} pattern. Catalogue imagery, demo amount, not verified stock.`,
+      `${title} — Apon colourway`,
+      `${title}: a ${pattern.group.toLowerCase()} colourway of the ${pattern.name} pattern. Catalogue imagery, price confirmed with the seller before payment.`,
       "draft",
     ];
   }),

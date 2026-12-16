@@ -1,4 +1,9 @@
 {
+ "pricing": {
+  "sellingPricePaise": 165000,
+  "confirmed": false,
+  "note": "The requested selling price is ₹1,650 per saree and is confirmed with the seller before payment."
+ },
  "patterns": [
   {
    "id": "p01",
@@ -326,7 +331,7 @@
   },
   {
    "id": "p11",
-   "name": "Buti field, magenta and orange border",
+   "name": "Buti Field",
    "kind": "provisional",
    "group": "Everyday",
    "slug": "buti-magenta-border",
@@ -362,7 +367,7 @@
   },
   {
    "id": "p12",
-   "name": "Buti field, contrast border, diamond-grid pallu",
+   "name": "Diamond Pallu",
    "kind": "provisional",
    "group": "Everyday",
    "slug": "buti-contrast-border",
@@ -758,7 +763,7 @@
   },
   {
    "id": "p13",
-   "name": "Ikat diamond grid",
+   "name": "Ikat Diamond",
    "kind": "provisional",
    "group": "Everyday",
    "slug": "ikat-diamond-grid",
@@ -882,7 +887,7 @@
   },
   {
    "id": "p14",
-   "name": "Square grid",
+   "name": "Square Grid",
    "kind": "provisional",
    "group": "Festive",
    "slug": "square-grid",
@@ -1006,7 +1011,7 @@
   },
   {
    "id": "p16",
-   "name": "Buti field, temple border",
+   "name": "Temple Border",
    "kind": "provisional",
    "group": "Everyday",
    "slug": "buti-temple-border",

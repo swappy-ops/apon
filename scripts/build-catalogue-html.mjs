@@ -17,7 +17,8 @@ const escapeHtml = (value) =>
 const rupees = (paise) =>
   `₹${(paise / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-const priceWithMarkup = (paise) => Math.round((paise * 101) / 100);
+// The storefront's selling price lives in the catalogue's pricing block.
+const sellingPricePaise = catalogue.pricing?.sellingPricePaise ?? 165000;
 
 const badge = (kind) => (kind === "photo" ? "Supplier photo · prototype" : "AI-generated image · prototype");
 
@@ -25,7 +26,7 @@ const card = (pattern) => {
   const first = pattern.colourways[0];
   const image = first.images[0];
   const base = image.src.replace(/\.webp$/, "");
-  const prices = pattern.colourways.map((colourway) => priceWithMarkup(colourway.sourcePricePaise));
+  const prices = pattern.colourways.map(() => sellingPricePaise);
   const low = Math.min(...prices);
   const high = Math.max(...prices);
   const count = pattern.colourways.length;
@@ -67,7 +68,7 @@ const card = (pattern) => {
             </ul>
             <h2>${escapeHtml(pattern.name)}</h2>
             <p class="price">${low === high ? rupees(low) : `${rupees(low)} – ${rupees(high)}`}</p>
-            <p class="demo">Demo amount, not a sale price</p>
+            <p class="demo">Price confirmed with the seller before payment</p>
             <p class="story">${escapeHtml(pattern.summary)}</p>
             <p class="art-note">${escapeHtml(pattern.artNote)}</p>
             <p class="source">
@@ -93,17 +94,17 @@ let html = await readFile(new URL("../catalogue.html", import.meta.url), "utf8")
 
 html = html.replace(
   /<p class="masthead-meta">[\s\S]*?<\/p>/,
-  `<p class="masthead-meta">Prototype catalogue · ${catalogue.patterns.length} patterns · ${colourwayCount} colourways · demo amounts</p>`,
+  `<p class="masthead-meta">Catalogue · ${catalogue.patterns.length} patterns · ${colourwayCount} colourways · ₹${(sellingPricePaise / 100).toLocaleString("en-IN")} each</p>`,
 );
 html = html.replace(/<h1>[\s\S]*?<\/h1>/, "<h1>Patterns, considered</h1>");
 html = html.replace(
   /<p class="lede">[\s\S]*?<\/p>/,
   `      <p class="lede">
-        A clickable prototype, not verified stock. Each card is a pattern; its colourways sit inside
+        A clickable catalogue. Each card is a pattern; its colourways sit inside
         it. Imagery is <strong>supplier catalogue photography or AI-generated catalogue imagery</strong>
-        — never a photograph of the listed saree. Prices are <strong>demo amounts</strong>, never sale
-        prices, and every colourway is awaiting supplier confirmation. Everyday and Festive are
-        storefront groupings for browsing, not historic textile categories.
+        — never a photograph of the listed saree. Prices are <strong>confirmed with the seller
+        before payment</strong>, and every colourway is awaiting supplier confirmation. Everyday and
+        Festive are storefront groupings for browsing, not historic textile categories.
       </p>`,
 );
 html = html.replace(

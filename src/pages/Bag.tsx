@@ -27,10 +27,11 @@ export function Bag() {
             {products.map(({ product, qty }) => (
               <article className="bag-item" key={product.id}>
                 <Link aria-label={`View ${product.displayName}`} className="bag-item-image" to={`/saree/${product.id}`}>
-                  <ProductArt compact product={product} />
+                  <ProductArt product={product} />
                 </Link>
                 <div className="bag-item-copy">
-                  <Link className="bag-item-title" to={`/saree/${product.id}`}>{product.displayName}</Link>
+                  <Link className="bag-item-title" to={`/saree/${product.id}`}>{product.patternName}</Link>
+                  <p className="bag-item-colour">{product.name}</p>
                   <p>{formatRupees(product.pricePaise)}</p>
                   <QtyStepper name={product.displayName} quantity={qty} onChange={(value) => setQuantity(product.id, value)} />
                 </div>

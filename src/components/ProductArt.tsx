@@ -5,8 +5,8 @@ import { assetUrl } from "../lib/asset";
 /**
  * Product imagery is either a genuine supplier catalogue photograph or an
  * AI-generated catalogue image. Neither is a photograph of the listed saree.
- * The visible badge and the alt text both say which one it is; the fallback
- * keeps the colour reference readable if a file is missing.
+ * The alt text says which one it is, and the product page repeats it in the
+ * facts list; the image itself carries no overlay so the textile stays visible.
  *
  * Each image ships as 600/900/1200-wide WebP variants next to the original, so a
  * phone fetches the small file instead of the full-size one.
@@ -20,21 +20,14 @@ function imageSrcSet(image: string): string {
   return `${base}-600.webp 600w, ${base}-900.webp 900w, ${base}-1200.webp 1200w`;
 }
 
-function badgeFor(kind: CatalogueImage["kind"], compact: boolean): string {
-  if (kind === "photo") return compact ? "Supplier photo" : "Supplier photo · prototype";
-  return compact ? "AI-generated image" : "AI-generated image · prototype";
-}
-
 export function ProductArt({
   product,
   image,
-  compact = false,
   priority = false,
   sizes = CARD_SIZES,
 }: {
   product: Product;
   image?: CatalogueImage;
-  compact?: boolean;
   priority?: boolean;
   sizes?: string;
 }) {
@@ -55,9 +48,6 @@ export function ProductArt({
           src={assetUrl(shown.src)}
           srcSet={imageSrcSet(shown.src)}
         />
-        <span aria-hidden="true" className="photo-disclaimer">
-          {badgeFor(shown.kind, compact)}
-        </span>
       </div>
     );
   }

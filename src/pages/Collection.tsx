@@ -6,15 +6,14 @@ import { PatternCard } from "../components/PatternCard";
 /**
  * Collection pages: Shop All (/sarees), Everyday (/everyday), Festive (/festive).
  *
- * The only merchandising data shown here is derived from
- * src/data/catalogue.json at build time: pattern counts, colourway counts and
- * the colour filter list (which is exactly the set of colour names present in
- * the scoped catalogue). Nothing is presented as in stock.
+ * The colour filter list is exactly the set of colour names present in the
+ * scoped catalogue, with the first swatch found for each. Nothing is presented
+ * as in stock.
  */
 
 const GROUP_NOTES: Record<MerchandisingGroup, string> = {
-  Everyday: "Low-ornament concepts, grouped for everyday browsing.",
-  Festive: "Border-and-body concepts, grouped for festive browsing.",
+  Everyday: "Celebrate beauty in everyday dressing.",
+  Festive: "A little more colour for the moments worth celebrating.",
 };
 
 function scopeCopy(group?: MerchandisingGroup) {
@@ -28,7 +27,7 @@ function scopeCopy(group?: MerchandisingGroup) {
   return {
     kicker: "The collection",
     title: "Shop all sarees",
-    note: "Every pattern in the catalogue, browsable as one edit. Everyday and Festive are storefront groupings for browsing — not historic textile categories.",
+    note: "Every saree in the Apon collection, in one place.",
   };
 }
 
@@ -57,19 +56,12 @@ export function Collection({ group }: { group?: MerchandisingGroup }) {
   const visible = colour
     ? scope.filter((pattern) => pattern.colourways.some((c) => c.colour === colour))
     : scope;
-  const visibleColourways = visible.reduce((total, p) => total + p.colourways.length, 0);
 
   return (
     <main className="collection-page" id="main-content" tabIndex={-1}>
       <header className="collection-head">
         <p className="intro-kicker">{copy.kicker}</p>
-        <div className="collection-head-row">
-          <h1>{copy.title}</h1>
-          <p className="collection-count">
-            {scope.length} pattern{scope.length === 1 ? "" : "s"} ·{" "}
-            {scope.reduce((total, p) => total + p.colourways.length, 0)} colourways
-          </p>
-        </div>
+        <h1>{copy.title}</h1>
         <p className="collection-head-note">{copy.note}</p>
       </header>
 
@@ -78,36 +70,51 @@ export function Collection({ group }: { group?: MerchandisingGroup }) {
           <span className="filter-label">Colour</span>
           <button
             aria-pressed={colour === null}
-            className="filter-chip"
+            className="filter-all"
             onClick={() => setColour(null)}
             type="button"
           >
             All colours
           </button>
-          {colourOptions.map(([name, swatch]) => (
-            <button
-              aria-pressed={colour === name}
-              className="filter-chip"
-              key={name}
-              onClick={() => setColour(colour === name ? null : name)}
-              type="button"
-            >
-              {swatch ? (
-                <span
-                  aria-hidden="true"
-                  className="chip-dot"
-                  style={{ background: swatch }}
-                />
-              ) : null}
-              {name}
-            </button>
-          ))}
+          <ul className="filter-swatches">
+            {colourOptions.map(([name, swatch]) => (
+              <li key={name}>
+                <button
+                  aria-label={name}
+                  aria-pressed={colour === name}
+                  className="filter-swatch"
+                  onClick={() => setColour(colour === name ? null : name)}
+                  title={name}
+                  type="button"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="filter-swatch-dot"
+                    style={{ background: swatch }}
+                  />
+                  <span aria-hidden="true" className="filter-swatch-name">{name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {colour ? (
+            <span className="filter-active">
+              {colour}
+              <button
+                aria-label={`Clear the ${colour} filter`}
+                className="filter-clear"
+                onClick={() => setColour(null)}
+                type="button"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </span>
+          ) : null}
         </div>
       ) : null}
 
-      <p aria-live="polite" className="collection-meta">
-        Showing {visible.length} pattern{visible.length === 1 ? "" : "s"} ·{" "}
-        {visibleColourways} colourway{visibleColourways === 1 ? "" : "s"}
+      <p aria-live="polite" className="sr-only">
+        {visible.length} {visible.length === 1 ? "saree" : "sarees"}
         {colour ? ` in ${colour}` : ""}
       </p>
 
@@ -125,9 +132,7 @@ export function Collection({ group }: { group?: MerchandisingGroup }) {
       )}
 
       <p className="collection-honesty">
-        Catalogue imagery is supplier photography or AI-generated imagery — never a
-        photograph of the listed saree. Amounts are demo values, not sale prices, and
-        every colourway is awaiting supplier confirmation.
+        Every saree is confirmed with the seller before payment.
       </p>
     </main>
   );
