@@ -89,14 +89,14 @@ export function Home() {
           return (
             <section aria-labelledby={`group-${group.toLowerCase()}`} className="collection-group" key={group}>
               <div className="group-heading">
-                <h3 id={`group-${group.toLowerCase()}`}>{group}</h3>
-                <p>{GROUP_NOTES[group]}</p>
-              </div>
-              <p className="view-all-line">
+                <div className="group-heading-copy">
+                  <h3 id={`group-${group.toLowerCase()}`}>{group}</h3>
+                  <p>{GROUP_NOTES[group]}</p>
+                </div>
                 <Link className="view-all-link text-link" to={href}>
                   View all {group.toLowerCase()} sarees
                 </Link>
-              </p>
+              </div>
               <div className="product-grid">
                 {preview.map((pattern) => <PatternCard key={pattern.id} pattern={pattern} />)}
               </div>

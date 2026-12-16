@@ -25,10 +25,10 @@
 .collection-page {
   width: min(1420px, 100%);
   margin: 0 auto;
-  padding: 46px clamp(20px, 6vw, 88px) 96px;
+  padding: 34px clamp(20px, 6vw, 88px) 96px;
 }
 
-.collection-head { border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+.collection-head { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
 
 .collection-head .intro-kicker { margin-bottom: 8px; }
 
@@ -56,7 +56,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
-  margin: 26px 0 30px;
+  margin: 18px 0 22px;
   padding: 11px 14px;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -338,16 +338,14 @@
   .collection-tile:hover .collection-tile-cta::after { translate: 4px 0; }
 }
 
-/* ---- Home: view-all link sits under the group divider ---- */
+/* ---- Home: view-all link sits on the group header's bottom baseline ---- */
 
 /* Four previews fill one row instead of leaving a fifth column empty. */
 @media (min-width: 641px) {
   .shantipur-home .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-.view-all-line { margin: 14px 0 24px; }
-
-.view-all-link { display: inline-flex; align-items: center; gap: 8px; }
+.view-all-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding-bottom: 2px; }
 .view-all-link::after { content: "→"; }
 
 /* ---- Product detail: breadcrumb gains the collection trail ---- */

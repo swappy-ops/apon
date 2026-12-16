@@ -21,7 +21,7 @@
           "id": "c01",
           "name": "Lavender",
           "colour": "Lavender",
-          "swatch": "#857980",
+          "swatch": "#A0788C",
           "sourcePricePaise": 69900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -51,7 +51,7 @@
           "id": "c02",
           "name": "Pink",
           "colour": "Pink",
-          "swatch": "#55A980",
+          "swatch": "#C0276A",
           "sourcePricePaise": 79900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -87,7 +87,7 @@
           "id": "c03",
           "name": "Yellow",
           "colour": "Yellow",
-          "swatch": "#25D980",
+          "swatch": "#DED37A",
           "sourcePricePaise": 79900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -123,7 +123,7 @@
           "id": "c04",
           "name": "Green",
           "colour": "Green",
-          "swatch": "#3AC480",
+          "swatch": "#9CC46B",
           "sourcePricePaise": 74900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -153,7 +153,7 @@
           "id": "c05",
           "name": "Deep blue",
           "colour": "Deep blue",
-          "swatch": "#748A80",
+          "swatch": "#2E4FA8",
           "sourcePricePaise": 59900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -183,7 +183,7 @@
           "id": "c06",
           "name": "Maroon",
           "colour": "Maroon",
-          "swatch": "#7F7F80",
+          "swatch": "#8E1B26",
           "sourcePricePaise": 59900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -213,7 +213,7 @@
           "id": "c07",
           "name": "Sky blue",
           "colour": "Sky blue",
-          "swatch": "#857980",
+          "swatch": "#57ACD0",
           "sourcePricePaise": 89900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -243,7 +243,7 @@
           "id": "c08",
           "name": "Beige",
           "colour": "Beige",
-          "swatch": "#35C980",
+          "swatch": "#CFB298",
           "sourcePricePaise": 69900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -273,7 +273,7 @@
           "id": "c09",
           "name": "Orange",
           "colour": "Orange",
-          "swatch": "#15E980",
+          "swatch": "#E07A1F",
           "sourcePricePaise": 74900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -309,7 +309,7 @@
           "id": "c10",
           "name": "White",
           "colour": "White",
-          "swatch": "#AC5280",
+          "swatch": "#F0EBE2",
           "sourcePricePaise": 89900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -345,7 +345,7 @@
           "id": "c11",
           "name": "Grey",
           "colour": "Grey",
-          "swatch": "#8D7180",
+          "swatch": "#8A8580",
           "sourcePricePaise": 59900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -381,7 +381,7 @@
           "id": "c12",
           "name": "Blue · white zigzag border",
           "colour": "Blue",
-          "swatch": "#44BA80",
+          "swatch": "#2A4FA8",
           "sourcePricePaise": 59900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -777,7 +777,7 @@
           "id": "c34",
           "name": "Brown",
           "colour": "Brown",
-          "swatch": "#6A9480",
+          "swatch": "#6E3A3E",
           "sourcePricePaise": 59900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -866,7 +866,8 @@
               "alt": "AI-generated catalogue image of a model in a blue-lavender saree with blue diamond grid pallu. Not a photograph of the listed saree; product details are unverified.",
               "kind": "ai"
             }
-          ]
+          ],
+          "swatch": "#8B8CCB"
         },
         {
           "id": "c40",
@@ -881,7 +882,8 @@
               "alt": "AI-generated catalogue image of a model in a white and blue saree with diamond grid border. Not a photograph of the listed saree; product details are unverified.",
               "kind": "ai"
             }
-          ]
+          ],
+          "swatch": "#EDE8DC"
         }
       ]
     },
@@ -901,7 +903,7 @@
           "id": "c41",
           "name": "Black and red",
           "colour": "Black and red",
-          "swatch": "#4DB180",
+          "swatch": "#1C1A17",
           "sourcePricePaise": 59900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -963,7 +965,7 @@
           "id": "c44",
           "name": "Red",
           "colour": "Red",
-          "swatch": "#7F7F80",
+          "swatch": "#A82A33",
           "sourcePricePaise": 59900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
@@ -1025,7 +1027,7 @@
           "id": "c47",
           "name": "White · green border",
           "colour": "White",
-          "swatch": "#26D880",
+          "swatch": "#EDE6D6",
           "sourcePricePaise": 59900,
           "availability": "awaiting-supplier-confirmation",
           "images": [

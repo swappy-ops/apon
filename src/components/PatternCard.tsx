@@ -22,13 +22,14 @@ export function PatternCard({ pattern }: { pattern: Pattern }) {
         <div className="product-card-copy">
           <div className="product-card-heading">
             <h4>{pattern.name}</h4>
-            <span className="product-card-colour" title={first.colour}>
+            <span className="product-card-colour">
               <span
-                aria-hidden="true"
+                aria-label={`Primary color: ${first.colour}`}
                 className="product-card-swatch"
+                role="img"
                 style={{ background: first.swatch || "#D8D0C4" }}
+                title={`Primary color: ${first.colour}`}
               />
-              <span className="sr-only">Colour: {first.colour}</span>
             </span>
           </div>
           <strong className="product-card-price">
