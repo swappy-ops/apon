@@ -1,17 +1,17 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 
 /**
- * Ambient hero dots, one per saree in the catalogue: each dot carries that
- * saree's body colour and wanders the hero on its own heading, so no two
- * colours follow the same path or speed. A little random steering each frame
- * keeps the motion free-flowing — a snowglobe rather than a fixed loop — and
- * the dots bounce softly off the hero edges. Opacity twinkles on its own
- * rhythm. `prefers-reduced-motion` leaves every dot at its resting position.
+ * Ambient hero dots: a multicoloured snowglobe. Every saree in the catalogue
+ * contributes its body colour, twice, and each dot follows a slowly turning
+ * flow field rather than a fixed line — so paths curve, cross and never repeat.
+ * Near an edge a dot is steered gently back inward instead of bouncing, which
+ * is what made the earlier version look like a boomerang. Opacity twinkles on
+ * its own rhythm. `prefers-reduced-motion` leaves every dot at rest.
  *
  * The darkest saree colours are lifted a step so they still read against the
  * indigo hero; the rest are the exact body colours used by the swatch dots.
  */
-const DOTS = [
+const PALETTE = [
   { x: 6, y: 22, size: 4, speed: 170, color: "#A0788C" }, // Plain-ground Santipuri · plum
   { x: 14, y: 72, size: 3, speed: 95, color: "#C0276A" }, // Dure · magenta
   { x: 24, y: 38, size: 3, speed: 150, color: "#DED37A" }, // Bhomra par · pale yellow
@@ -30,7 +30,20 @@ const DOTS = [
   { x: 44, y: 92, size: 4, speed: 95, color: "#EDE6D6" }, // Temple Border · ivory
 ];
 
-const MARGIN = 14;
+/** Two dots per colour, the second offset and a little slower, so the field
+ *  reads as a snowglobe rather than one dot per hue. */
+const DOTS = PALETTE.flatMap((dot) => [
+  dot,
+  {
+    ...dot,
+    x: (dot.x + 47) % 100,
+    y: (dot.y + 53) % 100,
+    size: dot.size > 3 ? 3 : 2,
+    speed: Math.round(dot.speed * 0.8),
+  },
+]);
+
+const EDGE = 120;
 
 export function HeroDots() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -46,19 +59,24 @@ export function HeroDots() {
 
     const dots = DOTS.map((dot, index) => {
       const el = dotRefs.current[index];
+      if (!el) return null;
+      const x = (dot.x / 100) * width;
+      const y = (dot.y / 100) * height;
+      // Switch from the percentage resting position to transform-driven motion
+      // in the same frame, so nothing jumps.
+      el.style.left = "0";
+      el.style.top = "0";
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       return {
         el,
-        baseX: (dot.x / 100) * width,
-        baseY: (dot.y / 100) * height,
-        dx: 0,
-        dy: 0,
+        x,
+        y,
         angle: Math.random() * Math.PI * 2,
         speed: dot.speed,
-        turn: 0.9 + Math.random() * 1.1,
         phase: Math.random() * Math.PI * 2,
         twinkle: 0.5 + Math.random() * 1.3,
       };
-    }).filter((dot) => dot.el);
+    }).filter((dot) => dot !== null);
 
     let raf = 0;
     let last = performance.now();
@@ -69,25 +87,32 @@ export function HeroDots() {
       const t = now / 1000;
 
       for (const dot of dots) {
-        // Free-flowing wander: the heading turns a little every frame, so the
-        // path curves instead of repeating a fixed line.
-        dot.angle += (Math.random() - 0.5) * dot.turn * dt * 2;
-        dot.dx += Math.cos(dot.angle) * dot.speed * dt;
-        dot.dy += Math.sin(dot.angle) * dot.speed * dt;
+        // A slowly turning flow field: the target heading depends on where the
+        // dot is and on time, so no two dots trace the same curve and none of
+        // them loops back on a fixed line.
+        const field =
+          Math.sin(dot.x * 0.0032 + t * 0.33 + dot.phase) * 1.15 +
+          Math.cos(dot.y * 0.0041 - t * 0.27 + dot.phase * 1.7) * 1.15;
+        dot.angle += (field - dot.angle) * Math.min(1, dt * 1.8);
 
-        // Soft bounce off the hero edges, with a touch of randomness.
-        const minX = MARGIN - dot.baseX;
-        const maxX = width - MARGIN - dot.baseX;
-        const minY = MARGIN - dot.baseY;
-        const maxY = height - MARGIN - dot.baseY;
-        if (dot.dx < minX) { dot.dx = minX; dot.angle = Math.PI - dot.angle + (Math.random() - 0.5) * 0.5; }
-        if (dot.dx > maxX) { dot.dx = maxX; dot.angle = Math.PI - dot.angle + (Math.random() - 0.5) * 0.5; }
-        if (dot.dy < minY) { dot.dy = minY; dot.angle = -dot.angle + (Math.random() - 0.5) * 0.5; }
-        if (dot.dy > maxY) { dot.dy = maxY; dot.angle = -dot.angle + (Math.random() - 0.5) * 0.5; }
+        // Soft edge steering: turn inward before reaching the border instead of
+        // reflecting off it, so the motion never boomerangs.
+        let vx = Math.cos(dot.angle);
+        let vy = Math.sin(dot.angle);
+        if (dot.x < EDGE) vx += (1 - dot.x / EDGE) * 1.8;
+        if (dot.x > width - EDGE) vx -= (1 - (width - dot.x) / EDGE) * 1.8;
+        if (dot.y < EDGE) vy += (1 - dot.y / EDGE) * 1.8;
+        if (dot.y > height - EDGE) vy -= (1 - (height - dot.y) / EDGE) * 1.8;
+        dot.angle = Math.atan2(vy, vx);
+
+        dot.x += Math.cos(dot.angle) * dot.speed * dt;
+        dot.y += Math.sin(dot.angle) * dot.speed * dt;
+        dot.x = Math.min(width - 6, Math.max(6, dot.x));
+        dot.y = Math.min(height - 6, Math.max(6, dot.y));
 
         const opacity = 0.5 + 0.28 * Math.sin(t * dot.twinkle + dot.phase);
-        dot.el!.style.transform = `translate3d(${dot.dx.toFixed(2)}px, ${dot.dy.toFixed(2)}px, 0)`;
-        dot.el!.style.opacity = opacity.toFixed(3);
+        dot.el.style.transform = `translate3d(${dot.x.toFixed(2)}px, ${dot.y.toFixed(2)}px, 0)`;
+        dot.el.style.opacity = opacity.toFixed(3);
       }
 
       raf = requestAnimationFrame(tick);
@@ -106,9 +131,9 @@ export function HeroDots() {
     const onResize = () => {
       width = wrap.clientWidth;
       height = wrap.clientHeight;
-      dots.forEach((dot, index) => {
-        dot.baseX = (DOTS[index].x / 100) * width;
-        dot.baseY = (DOTS[index].y / 100) * height;
+      dots.forEach((dot) => {
+        dot.x = Math.min(width - 6, Math.max(6, dot.x));
+        dot.y = Math.min(height - 6, Math.max(6, dot.y));
       });
     };
 
