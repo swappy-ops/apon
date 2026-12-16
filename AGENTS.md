@@ -23,6 +23,10 @@ Standing rules for this repository. Commands, deployment and Phase 1 boundaries:
 
 Run `npm test`, `npm run typecheck`, and `npm run build` (details in README).
 
+## Delegation and token budget
+
+Default to one session. Spawn a subagent only for work in a directory no other workstream touches, and give it a compact brief — never "read AGENTS.md, README.md, ...". Run the checks once, at the end, and do one verification pass. Protocol and brief template: [docs/agents/delegation.md](docs/agents/delegation.md).
+
 ## Agent skills
 
 ### Issue tracker
