@@ -33,6 +33,7 @@ jobs:
         run: npm run build
         env:
           VITE_BASE: /aponfinal/
+          VITE_SELLER_WHATSAPP_NUMBER: ${{ secrets.VITE_SELLER_WHATSAPP_NUMBER }}
 
       # GitHub Pages has no SPA rewrite, so a deep link such as
       # /aponfinal/saree/p01 is served this copy of the app and the client

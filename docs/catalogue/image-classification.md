@@ -45,6 +45,8 @@ Sources inspected:
 | Beige, magenta/orange border | `REAL-beige-flat` (flat lay) |
 | Blue with yellow pallu | `REAL-blueyellow` (model) |
 
+The published Benki par image is an AI recolour of `IMG-003`: the green body became yellow and the orange pallu became red so the card matches Bhomra par's palette. The source record above remains green, and the recolour must not be described as a genuine supplier photograph.
+
 **AI-generated (54 images):** every remaining `IMG-0xx` record. All carry the sparkle watermark and share one model, one stool, one potted plant, one backdrop and one floor.
 
 The archive's own header calls these "the real WhatsApp catalogue files". That is true of the 10 genuine images and false of the 54 generated ones.
@@ -98,7 +100,7 @@ P1 is the only pattern with genuine supplier photographs. P2 is the largest fami
 | Pattern | Colourway | Images | Kind | Views | Status |
 | --- | --- | --- | --- | --- | --- |
 | P1 | Sky blue | IMG-001 | photo | flat lay | unique |
-| P1 | Green | IMG-003 | photo | flat lay | unique |
+| P1 | Yellow (AI recolour of IMG-003) | IMG-003 | ai | flat lay | unique |
 | P1 | White | IMG-005 + REAL-white-model | photo | flat lay + model | unique |
 | P1 | Grey | IMG-030 + REAL-grey-model | photo | flat lay + model | unique |
 | P1 | Yellow | REAL-yellow-flat + IMG-028 | photo | flat lay + video still | unique |
@@ -168,7 +170,7 @@ The existing catalogue is ten researched Santipuri concepts, each with one image
 | Plain-ground Santipuri | IMG-023 | P7 | **poor** — the concept is a plain body and plain border; the image is a striped body |
 | Dure | IMG-048 | P2 | fair — coloured threads, but the image shows a pink body with a green border |
 | Bhomra par | REAL-yellow-flat | P1 | fair — border name only; the image shows a magenta/orange border, not a bee motif |
-| Benki par | IMG-003 | P1 | fair — border name only; no spiral motif visible |
+| Benki par | IMG-003 (published as a yellow/red AI recolour) | P1 | fair — border name only; no spiral motif visible |
 | Nilambari | IMG-057 | P2 | fair — deep blue body, but the documented pallu stripes are not visible |
 | Ganga-Jamuna | IMG-036 | P5 | **poor** — the concept is two differently coloured sides; the image is a single maroon chevron |
 | Chandmala | IMG-001 | P1 | fair — blue body, but no moon-like border forms |

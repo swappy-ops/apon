@@ -101,6 +101,38 @@ export function buildWhatsAppUrl(sellerNumber: string, message: string): string 
   return `https://wa.me/${sellerNumber}?text=${encodeURIComponent(message)}`;
 }
 
+/** Accepts a 10-digit Indian number or one already prefixed with 91. */
+export function staticWhatsappNumber(value: string | undefined): string | null {
+  const digits = String(value ?? "").replace(/\D/g, "");
+  if (/^91[6-9]\d{9}$/.test(digits)) return digits;
+  if (/^[6-9]\d{9}$/.test(digits)) return `91${digits}`;
+  return null;
+}
+
+/**
+ * Offline handoff for a static deployment with no API. Nothing is recorded by
+ * the store: the buyer sends the prepared message to place the order.
+ */
+export function buildStaticOrder(draft: OrderDraft, sellerNumber?: string): CreatedOrder {
+  const lines = getCartProducts(draft.items);
+  const whatsappText = buildOrderMessage(draft);
+  const number = staticWhatsappNumber(sellerNumber);
+  return {
+    id: draft.reference,
+    total: subtotalPaise(lines.map(({ product, qty }) => ({ pricePaise: product.pricePaise, qty }))),
+    items: lines.map(({ id, qty, product }) => ({ id, name: product.displayName, price: product.pricePaise, qty })),
+    whatsapp: number ?? "",
+    whatsappText,
+    whatsappUrl: number ? buildWhatsAppUrl(number, whatsappText) : null,
+    trackingUrl: "",
+    checkout: null,
+    checkoutError: null,
+    status: "awaiting-whatsapp",
+    paymentStatus: "not-started",
+    localOrder: true,
+  };
+}
+
 export function saveOrderDraft(order: OrderDraft): void {
   try {
     sessionStorage.setItem(ORDER_SESSION_KEY, JSON.stringify(order));

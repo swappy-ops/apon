@@ -15,6 +15,7 @@ export function Confirm() {
   const order = readCreatedOrder();
 
   if (!order) return <Navigate replace to="/checkout" />;
+  const localOrder = Boolean(order.localOrder);
 
   const itemCount = order.items.reduce((total, item) => total + item.qty, 0);
   const proof = order.trackingUrl.includes("p=") ? order.trackingUrl.split("p=").pop() ?? "" : "";
@@ -66,16 +67,20 @@ export function Confirm() {
   return (
     <main className="page-main confirm-page" id="main-content" tabIndex={-1}>
       <div className="page-title">
-        <p className="intro-kicker">Order recorded</p>
-        <h1>Thank you — your order is saved</h1>
+        <p className="intro-kicker">{localOrder ? "Ready to send" : "Order recorded"}</p>
+        <h1>{localOrder ? "Your order is ready to send" : "Thank you — your order is saved"}</h1>
       </div>
       <div className="not-placed-note" role="note">
-        <strong>Your order is recorded with the store.</strong>
-        <span>Pay online now, or send the WhatsApp message so the seller can confirm availability, shipping and payment.</span>
+        <strong>{localOrder ? "This order is not recorded with the store yet." : "Your order is recorded with the store."}</strong>
+        <span>
+          {localOrder
+            ? "Send the WhatsApp message to place it. The seller confirms availability, shipping and payment there."
+            : "Pay online now, or send the WhatsApp message so the seller can confirm availability, shipping and payment."}
+        </span>
       </div>
       <section aria-label="Order reference summary" className="reference-summary">
         <div>
-          <span className="reference-label">Order ID</span>
+          <span className="reference-label">{localOrder ? "Reference" : "Order ID"}</span>
           <strong className="order-reference">{order.id}</strong>
         </div>
         <div className="reference-total">
@@ -118,9 +123,15 @@ export function Confirm() {
       <span aria-live="polite" className="sr-only">
         {copied ? "WhatsApp order message copied to clipboard." : ""}
       </span>
-      <p className="privacy-note">
-        Keep your order ID. You can check payment and delivery status any time on the <Link to={trackPath}>tracking page</Link>.
-      </p>
+      {localOrder ? (
+        <p className="privacy-note">
+          Keep this reference until the seller confirms the order on WhatsApp. Tracking becomes available once the order is recorded.
+        </p>
+      ) : (
+        <p className="privacy-note">
+          Keep your order ID. You can check payment and delivery status any time on the <Link to={trackPath}>tracking page</Link>.
+        </p>
+      )}
       <button className="clear-bag-button" onClick={finish} type="button">
         Done — clear bag
       </button>

@@ -3,7 +3,14 @@ import { describe, expect, it } from "vitest";
 import { catalogue, patterns, pricing } from "../../shared/catalogue";
 import { normalizeCart } from "./cart";
 import { formatRupees, subtotalPaise } from "./money";
-import { buildOrderMessage, buildWhatsAppUrl, createOrderDraft, createOrderReference } from "./order";
+import {
+  buildOrderMessage,
+  buildStaticOrder,
+  buildWhatsAppUrl,
+  createOrderDraft,
+  createOrderReference,
+  staticWhatsappNumber,
+} from "./order";
 import { validateMobile, validatePin, type CheckoutDetails } from "./validate";
 
 describe("Apon catalogue prices", () => {
@@ -129,5 +136,37 @@ describe("order reference and WhatsApp message", () => {
     expect(message).not.toContain("Cott");
     expect(message).toContain("12 & 4 # Road\nWing ₹");
     expect(message).toContain("1 x ₹1,650 = ₹1,650");
+  });
+
+  it("accepts a 10 or 12 digit seller number for the static handoff", () => {
+    expect(staticWhatsappNumber("7982523582")).toBe("917982523582");
+    expect(staticWhatsappNumber("+91 79825 23582")).toBe("917982523582");
+    expect(staticWhatsappNumber("12345")).toBeNull();
+  });
+
+  it("builds a local WhatsApp handoff without claiming an order was recorded", () => {
+    const draft = createOrderDraft(
+      [{ id: "c04", qty: 2 }],
+      details,
+      null,
+      new Date(2026, 11, 3),
+      new Uint8Array([0, 1, 2, 3]),
+    );
+    const order = buildStaticOrder(draft, "7982523582");
+
+    expect(order.localOrder).toBe(true);
+    expect(order.total).toBe(330000);
+    expect(order.items).toEqual([{ id: "c04", name: "Benki par · Yellow", price: 165000, qty: 2 }]);
+    expect(order.trackingUrl).toBe("");
+    expect(order.checkout).toBeNull();
+    expect(new URL(order.whatsappUrl!).pathname).toBe("/917982523582");
+    expect(order.whatsappText).toContain("2 x ₹1,650 = ₹3,300");
+  });
+
+  it("still prepares copyable text when no seller number is configured", () => {
+    const draft = createOrderDraft([{ id: "c04", qty: 1 }], details);
+    const order = buildStaticOrder(draft, undefined);
+    expect(order.whatsappUrl).toBeNull();
+    expect(order.whatsappText).toContain("Benki par · Yellow");
   });
 });
