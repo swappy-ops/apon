@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { isApiUnavailableStatus } from "./api";
 import { catalogue, patterns, pricing } from "../../shared/catalogue";
 import { normalizeCart } from "./cart";
 import { formatRupees, subtotalPaise } from "./money";
@@ -69,6 +70,13 @@ describe("Apon catalogue prices", () => {
   it("normalizes persisted bag quantities to one through five", () => {
     expect(normalizeCart([{ id: "c01", qty: 8 }, { id: "missing", qty: 1 }, { id: "c02", qty: 0 }]))
       .toEqual([{ id: "c01", qty: 5 }, { id: "c02", qty: 1 }]);
+  });
+});
+
+describe("static hosting detection", () => {
+  it("treats missing routes and rejected POSTs as an unavailable API", () => {
+    for (const status of [404, 405, 501, 500, 503]) expect(isApiUnavailableStatus(status)).toBe(true);
+    for (const status of [200, 201, 400, 401, 403, 422]) expect(isApiUnavailableStatus(status)).toBe(false);
   });
 });
 

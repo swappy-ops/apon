@@ -70,6 +70,11 @@ export class ApiUnavailableError extends Error {
   }
 }
 
+/** Static hosts answer an unknown POST route with 404, 405 or 501. */
+export function isApiUnavailableStatus(status: number): boolean {
+  return status === 404 || status === 405 || status === 501 || status >= 500;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
@@ -82,7 +87,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
   const body = (await response.json().catch(() => ({}))) as { error?: string } & T;
   if (!response.ok) {
-    if (response.status === 404 || response.status >= 500) throw new ApiUnavailableError();
+    if (isApiUnavailableStatus(response.status)) throw new ApiUnavailableError();
     throw new Error(body.error || "Something went wrong. Please try again.");
   }
   return body;
