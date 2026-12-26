@@ -121,17 +121,17 @@
       "colourways": [
         {
           "id": "c04",
-          "name": "Green",
-          "colour": "Green",
-          "swatch": "#9CC46B",
+          "name": "Yellow",
+          "colour": "Yellow",
+          "swatch": "#CEC469",
           "sourcePricePaise": 74900,
           "availability": "awaiting-supplier-confirmation",
           "images": [
             {
-              "key": "IMG-003",
+              "key": "IMG-003-recoloured",
               "src": "/images/apon/benki-par.webp",
-              "alt": "Supplier catalogue photograph of a green saree with orange top stripe. Product details are unverified.",
-              "kind": "photo"
+              "alt": "AI recolour of a supplier catalogue photograph: a yellow saree with a magenta border and red pallu. Product details are unverified.",
+              "kind": "ai"
             }
           ]
         }

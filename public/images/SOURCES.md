@@ -22,7 +22,7 @@ The full per-image classification, including the eight probable duplicate colour
 | p01 Plain-ground Santipuri | 1 | 1 | 0 | 1 |
 | p02 Dure | 1 | 2 | 0 | 2 |
 | p03 Bhomra par | 1 | 2 | 2 | 0 |
-| p04 Benki par | 1 | 1 | 1 | 0 |
+| p04 Benki par | 1 | 1 | 0 | 1 |
 | p05 Nilambari | 1 | 1 | 0 | 1 |
 | p06 Ganga-Jamuna | 1 | 1 | 0 | 1 |
 | p07 Chandmala | 1 | 1 | 1 | 0 |
@@ -35,7 +35,9 @@ The full per-image classification, including the eight probable duplicate colour
 | p14 Square grid | 3 | 3 | 0 | 3 |
 | p15 Chevron | 3 | 3 | 0 | 3 |
 | p16 Buti field, temple border | 6 | 8 | 0 | 8 |
-| **Total** | **53** | **64** | **10** | **54** |
+| **Total** | **53** | **64** | **9** | **55** |
+
+Benki par's shipped image is an AI recolour of the genuine photograph `IMG-003` (green body changed to yellow, orange pallu changed to red). The untouched original remains in `docs/originals/IMG-003.jpg`; the recolour is counted as an AI image, not a supplier photograph.
 
 ## Files
 

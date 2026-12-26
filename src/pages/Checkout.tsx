@@ -2,8 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useCart } from "../components/CartProvider";
 import { Summary } from "../components/Summary";
-import { createOrder } from "../lib/api";
+import { ApiUnavailableError, createOrder } from "../lib/api";
 import {
+  buildStaticOrder,
   composeAddress,
   createOrderDraft,
   readOrderDraft,
@@ -95,6 +96,13 @@ export function Checkout() {
       saveCreatedOrder(order);
       navigate("/confirm");
     } catch (error) {
+      if (error instanceof ApiUnavailableError) {
+        const localOrder = buildStaticOrder(draft, import.meta.env.VITE_SELLER_WHATSAPP_NUMBER);
+        saveCreatedOrder(localOrder);
+        setSubmitting(false);
+        navigate("/confirm");
+        return;
+      }
       setSubmitError(error instanceof Error ? error.message : "Your order could not be placed. Please try again.");
       setSubmitting(false);
     }

@@ -22,6 +22,8 @@ export interface CreatedOrder {
   checkoutError: string | null;
   status: string;
   paymentStatus: string;
+  /** Built in the browser because the API was unreachable; not stored by the store. */
+  localOrder?: boolean;
 }
 
 export interface TrackedOrder {
@@ -60,13 +62,34 @@ export interface CreateOrderInput {
   items: Array<{ id: string; qty: number }>;
 }
 
+/** The API is not reachable, for example on a static GitHub Pages deployment. */
+export class ApiUnavailableError extends Error {
+  constructor() {
+    super("The order service is unavailable. You can still send your order on WhatsApp.");
+    this.name = "ApiUnavailableError";
+  }
+}
+
+/** Static hosts answer an unknown POST route with 404, 405 or 501. */
+export function isApiUnavailableStatus(status: number): boolean {
+  return status === 404 || status === 405 || status === 501 || status >= 500;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
-    ...init,
-    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
-  });
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      ...init,
+      headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+    });
+  } catch {
+    throw new ApiUnavailableError();
+  }
   const body = (await response.json().catch(() => ({}))) as { error?: string } & T;
-  if (!response.ok) throw new Error(body.error || "Something went wrong. Please try again.");
+  if (!response.ok) {
+    if (isApiUnavailableStatus(response.status)) throw new ApiUnavailableError();
+    throw new Error(body.error || "Something went wrong. Please try again.");
+  }
   return body;
 }
 

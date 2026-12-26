@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { patterns, type MerchandisingGroup } from "../../shared/catalogue";
+import { ColourFilter } from "../components/ColourFilter";
 import { PatternCard } from "../components/PatternCard";
 
 /**
@@ -66,51 +67,7 @@ export function Collection({ group }: { group?: MerchandisingGroup }) {
       </header>
 
       {colourOptions.length > 1 ? (
-        <div className="filter-bar" role="group" aria-label="Filter by colour">
-          <span className="filter-label">Colour</span>
-          <button
-            aria-pressed={colour === null}
-            className="filter-all"
-            onClick={() => setColour(null)}
-            type="button"
-          >
-            All colours
-          </button>
-          <ul className="filter-swatches">
-            {colourOptions.map(([name, swatch]) => (
-              <li key={name}>
-                <button
-                  aria-label={name}
-                  aria-pressed={colour === name}
-                  className="filter-swatch"
-                  onClick={() => setColour(colour === name ? null : name)}
-                  title={name}
-                  type="button"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="filter-swatch-dot"
-                    style={{ background: swatch }}
-                  />
-                  <span aria-hidden="true" className="filter-swatch-name">{name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          {colour ? (
-            <span className="filter-active">
-              {colour}
-              <button
-                aria-label={`Clear the ${colour} filter`}
-                className="filter-clear"
-                onClick={() => setColour(null)}
-                type="button"
-              >
-                <span aria-hidden="true">×</span>
-              </button>
-            </span>
-          ) : null}
-        </div>
+        <ColourFilter onChange={setColour} options={colourOptions} value={colour} />
       ) : null}
 
       <p aria-live="polite" className="sr-only">

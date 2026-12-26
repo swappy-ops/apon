@@ -171,7 +171,7 @@ h1, h2, h3, .product-card-copy h4 { text-wrap: balance; }
 }
 .product-card-link:focus-visible .product-image-wrap::after { opacity: 0.42; transform: scaleX(1); }
 .placeholder-note { position: absolute; bottom: 10px; left: 10px; padding: 5px 8px; background: rgba(250, 247, 242, 0.9); color: #514A43; font-size: 10px; letter-spacing: 0.015em; }
-.product-card-copy { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 12px 13px 14px; }
+.product-card-copy { display: flex; flex: 1 0 auto; flex-direction: column; gap: 8px; padding: 12px 13px 14px; }
 .product-card-copy h2, .product-card-copy h4 { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 500; line-height: 1.12; }
 .product-card-copy p { margin: 0 0 5px; color: var(--muted); font-size: 11px; }
 .product-card-copy strong { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
